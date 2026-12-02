@@ -117,6 +117,9 @@ import { isMac } from '@/utils/PlatformConstants'
 import { invokeSilently } from '@/utils/TauriInvokeHandler.ts'
 import { useI18n } from 'vue-i18n'
 
+/** 是否启用自动更新检查：私有部署保持 false，更新源不可达且缺少签名私钥无法升级 */
+const UPDATER_ENABLED = false
+
 const settingStore = useSettingStore()
 const { t } = useI18n()
 const { createWebviewWindow, resizeWindow, setResizable } = useWindow()
@@ -215,6 +218,11 @@ const dismissUpdate = async () => {
 }
 
 const checkUpdate = async () => {
+  // 私有部署：更新源（官方 UpgradeLink / Gitee）不可达且缺少签名私钥，跳过检查
+  if (!UPDATER_ENABLED) {
+    text.value = t('message.check_update.current_version')
+    return
+  }
   await check()
     .then(async (e) => {
       if (!e?.available) {

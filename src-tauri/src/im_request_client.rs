@@ -10,6 +10,40 @@ use crate::{
     vo::vo::{LoginReq, LoginResp},
 };
 
+/// 将任意 serde::Serialize 的查询参数规范化为可安全序列化的键值对。
+///
+/// reqwest 的 query() 依赖 serde_urlencoded，它不接受 JSON 的 null 值或 NaN/Infinity；
+/// 前端在坐标未就绪时可能传入 undefined（序列化为 null）或 NaN，直接传给 query() 会
+/// 导致整个请求变成 builder error。这里过滤掉空值并把数字转为普通字符串。
+fn sanitize_query_params<C: serde::Serialize>(params: &C) -> Vec<(String, String)> {
+    let value = match serde_json::to_value(params) {
+        Ok(v) => v,
+        Err(_) => return Vec::new(),
+    };
+    let obj = match value.as_object() {
+        Some(o) => o,
+        None => return Vec::new(),
+    };
+    let mut out = Vec::with_capacity(obj.len());
+    for (key, val) in obj {
+        match val {
+            serde_json::Value::Null => {
+                tracing::warn!("[query] 丢弃空值参数: {}", key);
+                continue;
+            }
+            serde_json::Value::Number(n) => {
+                // NaN/Infinity 在 serde_json 中不会是 Number，这里只处理有限数字
+                out.push((key.clone(), n.to_string()));
+            }
+            serde_json::Value::String(s) => out.push((key.clone(), s.clone())),
+            serde_json::Value::Bool(b) => out.push((key.clone(), b.to_string())),
+            // 数组/对象等复杂值无法用 serde_urlencoded 表达为单值，序列化为 JSON 字符串
+            other => out.push((key.clone(), other.to_string())),
+        }
+    }
+    out
+}
+
 #[derive(Debug)]
 pub struct ImRequestClient {
     client: reqwest::Client,
@@ -25,6 +59,8 @@ impl ImRequestClient {
             header::CONTENT_TYPE,
             header::HeaderValue::from_static("application/json"),
         );
+        // 默认租户ID（单体部署唯一租户），服务端租户拦截器依赖此头
+        headers.insert("tenantId", header::HeaderValue::from_static("1"));
         // 凭证不再硬编码：优先从环境变量 HULA_IM_BASIC_AUTH (格式 user:pass) 读取
         let credentials = std::env::var("HULA_IM_BASIC_AUTH").unwrap_or_else(|_| {
             tracing::warn!(
@@ -95,8 +131,15 @@ impl ImRequestClient {
         }
 
         // 设置查询参数
+        // 注意: reqwest::RequestBuilder::query 内部用 serde_urlencoded 序列化，
+        // 当 serde_json::Value 中出现 null / NaN / 非有限浮点数时会抛 "unsupported value"，
+        // 使整个请求变成 builder error（表现为 network_error: builder error）。
+        // 这里先把 params 规范化：丢弃 null/NaN，数字统一转为字符串，保证 query 一定能序列化。
         if let Some(params) = params {
-            request_builder = request_builder.query(params);
+            let clean = sanitize_query_params(params);
+            if !clean.is_empty() {
+                request_builder = request_builder.query(&clean);
+            }
         }
 
         request_builder

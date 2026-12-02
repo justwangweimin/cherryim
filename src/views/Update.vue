@@ -43,6 +43,9 @@ import { NCarousel, NCarouselItem } from 'naive-ui'
 import { changeColor } from 'seemly'
 import { useI18n } from 'vue-i18n'
 
+/** 是否启用自动更新检查：私有部署保持 false */
+const UPDATER_ENABLED = false
+
 const list = ref<string[]>([])
 const updating = ref(false)
 const percentage = ref(0)
@@ -100,6 +103,11 @@ const setupCommitList = async (version: string) => {
 }
 
 const doUpdate = async () => {
+  // 私有部署：更新源不可达且缺少签名私钥，无法完成升级
+  if (!UPDATER_ENABLED) {
+    window.$message?.info?.(t('message.check_update.current_version'))
+    return
+  }
   await check()
     .then(async (e) => {
       if (!e?.available) {

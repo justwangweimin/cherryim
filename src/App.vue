@@ -660,8 +660,8 @@ onMounted(() => {
   // 只在桌面端处理窗口相关事件
   if (isDesktop()) {
     useMitt.on(MittEnum.CHECK_UPDATE, async () => {
-      const checkUpdateWindow = await WebviewWindow.getByLabel('checkupdate')
-      await checkUpdateWindow?.show()
+      // 私有部署：未启用更新功能时忽略该事件，不弹出更新窗口
+      console.debug('updater disabled, ignore CHECK_UPDATE')
     })
     useMitt.on(MittEnum.DO_UPDATE, async (event) => {
       await createWebviewWindow('更新', 'update', 490, 335, '', false, 490, 335, false, true)

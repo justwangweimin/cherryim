@@ -7,6 +7,9 @@ import { useWindow } from '@/hooks/useWindow.ts'
 import { useSettingStore } from '@/stores/setting'
 import * as ImRequestUtils from '@/utils/ImRequestUtils'
 
+/** 是否启用更新相关入口：私有部署保持 false（无签名私钥、更新源不可达） */
+const UPDATER_ENABLED = false
+
 /**
  * 这里的顶部的操作栏使用pinia写入了localstorage中
  */
@@ -63,15 +66,21 @@ const useMoreList = () => {
   const { logout, resetLoginState } = useLogin()
 
   return computed<OPT.L.MoreList[]>(() => [
-    {
-      label: t('menu.check_update'),
-      icon: 'arrow-circle-up',
-      click: () => {
-        useMitt.emit(MittEnum.LEFT_MODAL_SHOW, {
-          type: ModalEnum.CHECK_UPDATE
-        })
-      }
-    },
+    // 私有部署：隐藏"检查更新"入口。更新源（官方 UpgradeLink / Gitee）不可达，
+    // 且缺少签名私钥无法验证更新包，手动检查只会报错。
+    ...(UPDATER_ENABLED
+      ? [
+          {
+            label: t('menu.check_update'),
+            icon: 'arrow-circle-up',
+            click: () => {
+              useMitt.emit(MittEnum.LEFT_MODAL_SHOW, {
+                type: ModalEnum.CHECK_UPDATE
+              })
+            }
+          }
+        ]
+      : []),
     {
       label: t('menu.lock_screen'),
       icon: 'lock',

@@ -5,7 +5,7 @@ edition = "2024"
 license = ""
 name = "hula"
 repository = ""
-version = "3.0.9"
+version = "3.0.10"
 
 [workspace]
 members = [".", "entity", "migration"]

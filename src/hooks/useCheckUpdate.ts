@@ -6,6 +6,12 @@ import { useMitt } from './useMitt'
 import { isMobile } from '@/utils/PlatformConstants'
 
 /**
+ * 是否启用自动更新检查
+ * 私有部署环境请保持 false：更新源不可达且缺少签名私钥，无法完成升级。
+ */
+const UPDATER_ENABLED = false
+
+/**
  * 检查更新
  */
 export const useCheckUpdate = () => {
@@ -23,6 +29,13 @@ export const useCheckUpdate = () => {
    */
   const checkUpdate = async (closeWin: string, initialCheck: boolean = false) => {
     if (import.meta.env.DEV) {
+      return
+    }
+
+    // 私有部署：关闭自动更新检查。
+    // 更新源指向官方 UpgradeLink / Gitee，私有部署环境无法访问，且缺少签名私钥无法完成升级，
+    // 因此直接跳过，避免产生 "failed to check for updates" 报错。
+    if (!UPDATER_ENABLED) {
       return
     }
 
