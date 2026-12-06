@@ -83,11 +83,11 @@ scripts/** linguist-vendored
 src-tauri/gen/** linguist-vendored
 src-tauri/gen/android/** linguist-vendored
 src-tauri/gen/apple/** linguist-vendored
-tauri-plugin-hula/ios/** linguist-vendored
+tauri-plugin-cherryim/ios/** linguist-vendored
 
-# tauri-plugin-hula：仅统计 src 目录，其他子目录全部排除
-tauri-plugin-hula/*/** linguist-vendored
-tauri-plugin-hula/src/** -linguist-vendored
+# tauri-plugin-cherryim：仅统计 src 目录，其他子目录全部排除
+tauri-plugin-cherryim/*/** linguist-vendored
+tauri-plugin-cherryim/src/** -linguist-vendored
 
 # 如果需要把上面这些都算作 Rust，而不是排除：
 # *.rb linguist-language=Rust

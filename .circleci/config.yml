@@ -28,13 +28,13 @@ jobs:
 
       - restore_cache:
           keys:
-            - hula-pnpm-v1-{{ arch }}-{{ checksum "pnpm-lock.yaml" }}
-            - hula-pnpm-v1-{{ arch }}-
+            - cherryim-pnpm-v1-{{ arch }}-{{ checksum "pnpm-lock.yaml" }}
+            - cherryim-pnpm-v1-{{ arch }}-
 
       - restore_cache:
           keys:
-            - hula-cargo-v1-{{ arch }}-{{ checksum "src-tauri/Cargo.lock" }}
-            - hula-cargo-v1-{{ arch }}-
+            - cherryim-cargo-v1-{{ arch }}-{{ checksum "src-tauri/Cargo.lock" }}
+            - cherryim-cargo-v1-{{ arch }}-
 
       - run:
           name: Install Rust and macOS target triples
@@ -70,7 +70,7 @@ jobs:
           command: pnpm install --frozen-lockfile
 
       - save_cache:
-          key: hula-pnpm-v1-{{ arch }}-{{ checksum "pnpm-lock.yaml" }}
+          key: cherryim-pnpm-v1-{{ arch }}-{{ checksum "pnpm-lock.yaml" }}
           paths:
             - ~/.cache/pnpm/store
 
@@ -117,13 +117,13 @@ jobs:
           destination: macos-x86_64
 
       - save_cache:
-          key: hula-cargo-v1-{{ arch }}-{{ checksum "src-tauri/Cargo.lock" }}
+          key: cherryim-cargo-v1-{{ arch }}-{{ checksum "src-tauri/Cargo.lock" }}
           paths:
             - ~/.cargo/registry
             - ~/.cargo/git
 
 workflows:
-  hula-macos-trial:
+  cherryim-macos-trial:
     jobs:
       - build-macos-trial:
           filters:

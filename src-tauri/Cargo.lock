@@ -2887,7 +2887,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
 
 [[package]]
-name = "hula"
+name = "cherryim"
 version = "3.0.10"
 dependencies = [
  "anyhow",
@@ -2938,7 +2938,7 @@ dependencies = [
  "tauri-plugin-fs",
  "tauri-plugin-global-shortcut",
  "tauri-plugin-http",
- "tauri-plugin-hula",
+ "tauri-plugin-cherryim",
  "tauri-plugin-log",
  "tauri-plugin-mic-recorder",
  "tauri-plugin-notification",
@@ -7507,7 +7507,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "tauri-plugin-hula"
+name = "tauri-plugin-cherryim"
 version = "0.1.0"
 dependencies = [
  "serde",

@@ -339,7 +339,7 @@ const sessionList = computed(() => {
           ...item,
           avatar: latestAvatar,
           name: displayName, // 使用可能修改过的显示名称
-          lastMsg: displayMsg || '欢迎使用HuLa',
+          lastMsg: displayMsg || '欢迎使用CherryIM',
           lastMsgTime: formatTimestamp(item?.activeTime),
           isAtMe
         }
@@ -593,7 +593,7 @@ const intoRoom = (item: any) => {
   const foundedUser = allUserMap.value.get(item.detailId)
 
   setTimeout(() => {
-    // 如果找到用户，就表示该会话属于好友，那就传入好友的uid;同时排除id为1的hula小管家
+    // 如果找到用户，就表示该会话属于好友，那就传入好友的uid;同时排除id为1的cherryim小管家
     if (foundedUser && foundedUser.uid !== '1') {
       router.push({
         name: 'mobileChatMain',

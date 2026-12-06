@@ -69,8 +69,8 @@
 
     <div class="bot-content">
       <n-loading-bar-provider ref="loadingBarRef" :to="false" :container-style="loadingBarContainerStyle">
-        <!-- HuLa 小管家 3D 模型 -->
-        <HuLaAssistant
+        <!-- CherryIM 小管家 3D 模型 -->
+        <CherryIMAssistant
           v-if="isAssistantView"
           :active="isAssistantView"
           :custom-model="customModelPath"
@@ -108,7 +108,7 @@ import { open } from '@tauri-apps/plugin-dialog'
 import { isDesktop } from '@/utils/PlatformConstants'
 import { useBotStore } from '@/stores/bot'
 import { useAssistantModelPresets, type AssistantModelPreset } from '@/hooks/useAssistantModelPresets'
-import HuLaAssistant from './HuLaAssistant.vue'
+import CherryIMAssistant from './CherryIMAssistant.vue'
 
 // 当前语言
 const currentLang = ref<'zh' | 'en'>('zh')
@@ -341,7 +341,7 @@ const handleAssistantReady = () => {
 }
 
 const handleAssistantError = async (error: unknown) => {
-  console.error('加载 HuLa 小管家失败:', error)
+  console.error('加载 CherryIM 小管家失败:', error)
   customModelPath.value = null
   selectedModelKey.value = null
   applyFirstPreset({ force: true })

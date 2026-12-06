@@ -252,7 +252,7 @@ async function main() {
 
   // 在 Windows 上执行额外检查
   if (isWindows) {
-    console.log(chalk.blue(`\n[HuLa ${new Date().toLocaleTimeString()}] 正在检查 Windows 开发环境...\n`))
+    console.log(chalk.blue(`\n[CherryIM ${new Date().toLocaleTimeString()}] 正在检查 Windows 开发环境...\n`))
     for (const check of windowsChecks) {
       const result = await checkWindowsDependency(check)
       results.push(result)

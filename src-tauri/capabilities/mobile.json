@@ -136,7 +136,7 @@
       ]
     },
     {
-      "identifier": "hula:default",
+      "identifier": "cherryim:default",
       "scope": {
         "allow": ["*"]
       }

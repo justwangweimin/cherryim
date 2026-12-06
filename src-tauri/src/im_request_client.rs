@@ -61,12 +61,12 @@ impl ImRequestClient {
         );
         // 默认租户ID（单体部署唯一租户），服务端租户拦截器依赖此头
         headers.insert("tenantId", header::HeaderValue::from_static("1"));
-        // 凭证不再硬编码：优先从环境变量 HULA_IM_BASIC_AUTH (格式 user:pass) 读取
-        let credentials = std::env::var("HULA_IM_BASIC_AUTH").unwrap_or_else(|_| {
+        // 凭证不再硬编码：优先从环境变量 CHERRYIM_IM_BASIC_AUTH (格式 user:pass) 读取
+        let credentials = std::env::var("CHERRYIM_IM_BASIC_AUTH").unwrap_or_else(|_| {
             tracing::warn!(
-                "HULA_IM_BASIC_AUTH not set; falling back to in-source default credentials (insecure). Override via env in production."
+                "CHERRYIM_IM_BASIC_AUTH not set; falling back to in-source default credentials (insecure). Override via env in production."
             );
-            "luohuo_web_pro:luohuo_web_pro_secret".to_string()
+            "cherryim_web_pro:cherryim_web_pro_secret".to_string()
         });
         let basic_auth = BASE64_STANDARD.encode(credentials);
         let basic_auth_value = header::HeaderValue::from_str(&basic_auth)

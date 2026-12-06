@@ -4,11 +4,11 @@
 use dotenv::dotenv;
 
 #[cfg(target_os = "linux")]
-use hula_app_lib::utils::linux_runtime_guard as runtime_guard;
+use cherryim_app_lib::utils::linux_runtime_guard as runtime_guard;
 #[cfg(target_os = "macos")]
-use hula_app_lib::utils::macos_runtime_guard as runtime_guard;
+use cherryim_app_lib::utils::macos_runtime_guard as runtime_guard;
 #[cfg(target_os = "windows")]
-use hula_app_lib::utils::win_runtime_guard as runtime_guard;
+use cherryim_app_lib::utils::win_runtime_guard as runtime_guard;
 
 fn main() -> std::io::Result<()> {
     dotenv().ok();
@@ -16,6 +16,6 @@ fn main() -> std::io::Result<()> {
     {
         runtime_guard::apply_runtime_guards();
     }
-    hula_app_lib::run();
+    cherryim_app_lib::run();
     Ok(())
 }

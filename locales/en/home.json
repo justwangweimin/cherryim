@@ -297,7 +297,7 @@
     "modal": {
       "add_friend": "Add friend request"
     },
-    "developer_badge": "HuLa Developer"
+    "developer_badge": "CherryIM Developer"
   },
   "profile_edit": {
     "title": "Edit profile",
@@ -348,7 +348,7 @@
   "about": {
     "version": "Version: {version} ({arch})",
     "device": "Device: {type}{version}",
-    "copyright": "Copyright © {start}-{end} HuLaSpark",
+    "copyright": "Copyright © {start}-{end} CherryIM",
     "rights": "All Rights Reserved."
   },
   "apply_list": {

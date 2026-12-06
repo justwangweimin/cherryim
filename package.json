@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package",
-  "name": "hula",
+  "name": "cherryim",
   "type": "module",
   "version": "3.0.10",
   "license": "Apache-2.0",
@@ -9,21 +9,21 @@
     "pnpm": ">=10"
   },
   "repository": {
-    "url": "https://github.com/HuLaSpark/HuLa.git"
+    "url": "https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM.git"
   },
   "author": {
-    "name": "HuLaSpark团队",
+    "name": "CherryIM团队",
     "email": "2439646234@qq.com",
-    "url": "https://github.com/HuLaSpark"
+    "url": "https://github.com/CherryIM"
   },
   "scripts": {
     "========= 启动vue(tauri项目会连带执行不需要单独执行) =========": "",
     "dev": "vite",
     "========= 打包vue(tauri项目会连带执行不需要单独执行) =========": "",
     "build": "vue-tsc --noEmit && vite build",
-    "========= 启动HuLa桌面应用程序 =========": "",
+    "========= 启动CherryIM桌面应用程序 =========": "",
     "tauri:dev": "tauri dev",
-    "========= 启动HuLa桌面应用程序(简化命令) =========": "",
+    "========= 启动CherryIM桌面应用程序(简化命令) =========": "",
     "td": "tauri dev",
     "========= windows中启动安卓纯前端(简化命令) =========": "",
     "adev:win": "set TAURI_ENV_PLATFORM=android&& vite",
@@ -37,9 +37,9 @@
     "tb": "node scripts/interactive-build-inquirer.js",
     "========= 打包桌面应用程序 =========": "",
     "tauri:build": "node scripts/interactive-build-inquirer.js",
-    "========= 启动HuLa ios 程序 =========": "",
+    "========= 启动CherryIM ios 程序 =========": "",
     "tauri:ios:dev": "tauri ios dev",
-    "========= 启动HuLa android 程序 =========": "",
+    "========= 启动CherryIM android 程序 =========": "",
     "tauri:android:dev": "tauri android dev",
     "========= 生成icon =========": "",
     "tauri:icon": "tauri icon public/light.png",
@@ -71,7 +71,7 @@
     "test:ui": "vitest --ui --coverage.enabled=true",
     "========= 测试覆盖率 =========": "",
     "coverage": "vitest run --coverage",
-    "========= 链接HuLa skill =========": "",
+    "========= 链接CherryIM skill =========": "",
     "skill": "node scripts/link-skills.js",
     "========= 单独提交 =========": "",
     "gitcz": "git-cz"
@@ -111,7 +111,7 @@
     "es-toolkit": "^1.46.1",
     "file-type": "^22.0.1",
     "grapheme-splitter": "^1.0.4",
-    "hula-emojis": "^1.3.1",
+    "CHERRYIM_PROTECT_UPSTREAM_npm": "^1.3.1",
     "internal-ip": "^9.0.0",
     "markstream-vue": "2.0.26",
     "mermaid": "^11.14.0",

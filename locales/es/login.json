@@ -10,10 +10,10 @@
   },
   "input": {
     "account": {
-      "placeholder": "Correo / cuenta de HuLa"
+      "placeholder": "Correo / cuenta de CherryIM"
     },
     "pass": {
-      "placeholder": "Introduce la contraseña de HuLa"
+      "placeholder": "Introduce la contraseña de CherryIM"
     }
   },
   "option": {
@@ -43,7 +43,7 @@
   },
   "qr_code_expired": "El código QR ha caducado",
   "qr_code_expired_hint": "Inténtalo de nuevo más tarde",
-  "qr_code_scan_hint": "Escanea el código QR con la app HuLa",
+  "qr_code_scan_hint": "Escanea el código QR con la app CherryIM",
   "qr_code_gen_fail_hint": "No se pudo generar el código QR",
   "qr_code_scan_success_hint": "Escaneado correctamente, esperando autorización",
   "wait_auth_hint": "Esperando autorización...",
@@ -71,7 +71,7 @@
     "load_text": {
       "loading": "Cargando...",
       "refreshing": "Actualizando...",
-      "scan_hint": "Escanea con la app HuLa",
+      "scan_hint": "Escanea con la app CherryIM",
       "login": "Iniciando sesión...",
       "retry": "Inténtalo de nuevo más tarde",
       "auth_pending": "Esperando autorización..."
@@ -84,20 +84,20 @@
   },
   "guide": {
     "welcome": {
-      "title": "🎉 Te damos la bienvenida a HuLa",
-      "desc": "HuLa está desarrollado con Tauri y es compatible con Windows, macOS, Linux, iOS y Android"
+      "title": "🎉 Te damos la bienvenida a CherryIM",
+      "desc": "CherryIM está desarrollado con Tauri y es compatible con Windows, macOS, Linux, iOS y Android"
     },
     "privacy": {
       "title": "🤔 Privacidad y condiciones del servicio",
-      "desc": "Revisa primero la política de privacidad y las condiciones del servicio de HuLa"
+      "desc": "Revisa primero la política de privacidad y las condiciones del servicio de CherryIM"
     },
     "network": {
       "title": "⚙️ Ajustes de red",
-      "desc": "HuLa te permite usar un servidor personalizado en lugar del oficial"
+      "desc": "CherryIM te permite usar un servidor personalizado en lugar del oficial"
     },
     "register": {
       "title": "🤓 Cómo iniciar sesión",
-      "desc": "Regístrate y completa tu perfil antes de usar HuLa"
+      "desc": "Regístrate y completa tu perfil antes de usar CherryIM"
     },
     "actions": {
       "next": "Siguiente",
@@ -119,7 +119,7 @@
       "suffix": "Sufijo"
     },
     "placeholder": {
-      "host": "127.0.0.1 o hulaspark.com",
+      "host": "127.0.0.1 o cherryim.com",
       "port": "443",
       "api_suffix": "api",
       "ws_suffix": "websocket"
@@ -159,7 +159,7 @@
       "login": "Iniciar sesión"
     },
     "input": {
-      "account_placeholder": "Introduce tu cuenta de HuLa",
+      "account_placeholder": "Introduce tu cuenta de CherryIM",
       "code_placeholder": "Introduce la contraseña"
     },
     "register": {

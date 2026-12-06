@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img width="350px" height="150px" src="public/hula.png"/>
+  <img width="350px" height="150px" src="public/cherryim.png"/>
 </p>
 
 <p align="center">An instant messaging system built with Tauri, Vite 7, Vue 3, and TypeScript</p>
@@ -8,7 +8,7 @@
 <!-- 🌟 Featured -->
 <div align="center">
   <a href="https://trendshift.io/repositories/15187" target="_blank">
-    <img src="https://trendshift.io/api/badge/repositories/15187" alt="HuLaSpark%2FHuLa | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
+    <img src="https://trendshift.io/api/badge/repositories/15187" alt="CherryIM%2FCherryIM | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
   </a>
   <a href="https://hellogithub.com/repository/743b101346c54f6cb5c20eed2edbaa40" target="_blank">
     <img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=743b101346c54f6cb5c20eed2edbaa40&claim_uid=WsQaY6SlnL7qxG3&theme=neutral" alt="Featured｜HelloGitHub" style="width: 250px; height: 54px;" width="250" height="54" />
@@ -19,17 +19,17 @@
 
 <div align="center">
   <p>
-    <a href="https://gitee.com/HulaSpark/HuLa/stargazers">
-      <img src="https://gitee.com/HulaSpark/HuLa/badge/star.svg?theme=gvp" alt="Gitee Stars">
+    <a href="https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM/stargazers">
+      <img src="https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM/badge/star.svg?theme=gvp" alt="Gitee Stars">
     </a>
-    <a href="https://github.com/HulaSpark/HuLa/stargazers">
-      <img src="https://img.shields.io/github/stars/HulaSpark/HuLa?style=social" alt="GitHub Stars">
+    <a href="https://CHERRYIM_PROTECT_UPSTREAM_gh2/CherryIM/stargazers">
+      <img src="https://img.shields.io/github/stars/CherryIM/CherryIM?style=social" alt="GitHub Stars">
     </a>
-    <a href="https://gitcode.com/HuLaSpark/HuLa">
-      <img src="https://gitcode.com/HuLaSpark/HuLa/star/badge.svg" alt="GitCode Stars">
+    <a href="https://gitcode.com/CherryIM/CherryIM">
+      <img src="https://gitcode.com/CherryIM/CherryIM/star/badge.svg" alt="GitCode Stars">
     </a>
-    <a href="https://gitcode.com/HuLaSpark/HuLa">
-      <img src="https://atomgit.com/HuLaSpark/HuLa/star/2025top.svg" alt="2025 Top 100 Open Source Projects">
+    <a href="https://gitcode.com/CherryIM/CherryIM">
+      <img src="https://atomgit.com/CherryIM/CherryIM/star/2025top.svg" alt="2025 Top 100 Open Source Projects">
     </a>
   </p>
 </div>
@@ -38,17 +38,17 @@
 
 <div align="center">
   <p>
-    <a href="https://deepwiki.com/HuLaSpark/HuLa">
+    <a href="https://deepwiki.com/CherryIM/CherryIM">
       <img src="https://img.shields.io/badge/DeepWiki-Explore-1848A0?logo=readthedocs&logoColor=white" alt="DeepWiki">
     </a>
-    <a href="https://app.fossa.com/projects/git%2Bgithub.com%2FHuLaSpark%2FHuLa?ref=badge_shield">
-      <img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2FHuLaSpark%2FHuLa.svg?type=shield" alt="FOSSA Status">
+    <a href="https://app.fossa.com/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM?ref=badge_shield">
+      <img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM.svg?type=shield" alt="FOSSA Status">
     </a>
     <a href="https://www.bestpractices.dev/en/projects/9692">
       <img src="https://bestpractices.coreinfrastructure.org/projects/9692/badge" alt="CII Best Practices">
     </a>
-    <a href="https://hulaspark.com">
-      <img src="public/hulaspark-badge.svg" alt="HuLaSpark">
+    <a href="https://cherryim.com">
+      <img src="public/cherryim-badge.svg" alt="CherryIM">
     </a>
     <a href="https://discord.gg/WhSkvhNEeE">
       <img src="https://img.shields.io/badge/-Discord-5865F2?logo=discord&logoColor=white&labelColor=555555" alt="Discord">
@@ -78,9 +78,9 @@
   <h3>🔗 Quick Links</h3>
 
   <p>
-    💻 <strong>Website:</strong><a href="https://hulaspark.com">HuLaSpark</a> |
+    💻 <strong>Website:</strong><a href="https://cherryim.com">CherryIM</a> |
     📝 <strong>document：</strong><a href="docs/project_guide.md">Configuration and Tutorials</a> |
-    ☕️ <strong>Server:</strong><a href="https://github.com/HulaSpark/HuLa-Server">GitHub</a> / <a href="https://gitee.com/HulaSpark/HuLa-Server">Gitee</a> |
+    ☕️ <strong>Server:</strong><a href="https://CHERRYIM_PROTECT_UPSTREAM_gh2/CherryIM-Server">GitHub</a> / <a href="https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM-Server">Gitee</a> |
     💬 <strong>WeChat:</strong><code>cy2439646234</code>
   </p>
 </div>
@@ -89,13 +89,13 @@
   <a href="README.md">中文</a> |
   English |
   <!-- Keep these links. Translations will automatically update with the README. -->
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=de">Deutsch</a> |
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=es">Español</a> |
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=fr">français</a> |
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=ja">日本語</a> |
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=ko">한국어</a> |
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=pt">Português</a> |
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=ru">Русский</a>
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=de">Deutsch</a> |
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=es">Español</a> |
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=fr">français</a> |
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=ja">日本語</a> |
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=ko">한국어</a> |
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=pt">Português</a> |
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=ru">Русский</a>
 </p>
 
 ## 🌐 Supported Platforms
@@ -111,7 +111,7 @@
 
 ## 📝 Project Introduction
 
-HuLa is an instant messaging system built with Tauri, Vite 7, Vue 3, and TypeScript. It leverages Tauri's cross-platform capabilities and Vue 3's reactive design, combined with TypeScript's type safety features and Vite 7's fast build process, providing users with an efficient, secure, and user-friendly communication solution.
+CherryIM is an instant messaging system built with Tauri, Vite 7, Vue 3, and TypeScript. It leverages Tauri's cross-platform capabilities and Vue 3's reactive design, combined with TypeScript's type safety features and Vite 7's fast build process, providing users with an efficient, secure, and user-friendly communication solution.
 
 ## 🛠️ Tech Stack
 
@@ -274,37 +274,37 @@ HuLa is an instant messaging system built with Tauri, Vite 7, Vue 3, and TypeScr
 
 ### Infistar.cc
 
-<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-banner-en.jpg" alt="HuLa × Infistar.cc" width="100%" /></a>
+<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-banner-en.jpg" alt="CherryIM × Infistar.cc" width="100%" /></a>
 
 <p align="center"><strong>Claude, GPT, Gemini, Grok, DeepSeek &amp; more with one key, at a fraction of official prices</strong><br />
 💥 Up to 99% off　·　✅ 100% genuine official models　·　⚡ 1,000+ routes with automatic failover<br />
 🧩 200+ models from 16 brands　·　🏆 Recommended by 100+ open-source projects, up to 100k+ stars<br />
-🎯 Try multiple providers in HuLa AI Chat with one key<br />
-🎁 <a href="https://infistar.cc/register?aff=R5GA55AM&amp;ref_source=link">HuLa users: sign up for CNY 5 credit</a></p>
+🎯 Try multiple providers in CherryIM AI Chat with one key<br />
+🎁 <a href="https://infistar.cc/register?aff=R5GA55AM&amp;ref_source=link">CherryIM users: sign up for CNY 5 credit</a></p>
 
 > **Sponsored · AI Chat recommendation (disabled by default)**<br>
 > [Infistar.cc | Use Claude, GPT, Gemini &amp; more with one key. Sign up for CNY 5 in credit](https://infistar.cc/register?aff=R5GA55AM&ref_source=link)
 
 ## 👏 Thanks to all Contributors!
 
-<a href="https://openomy.com/HuLaSpark/HuLa" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.com/svg?repo=HuLaSpark/HuLa&chart=bubble&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
+<a href="https://openomy.com/CherryIM/CherryIM" target="_blank" style="display: block; width: 100%;" align="center">
+  <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=bubble&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
 </a>
 
 <br/>
 
-<a href="https://openomy.com/HuLaSpark/HuLa" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.com/svg?repo=HuLaSpark/HuLa&chart=list&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
+<a href="https://openomy.com/CherryIM/CherryIM" target="_blank" style="display: block; width: 100%;" align="center">
+  <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=list&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
 </a>
 
 <br/>
 
-<a href="https://openomy.com/HuLaSpark/HuLa" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.com/svg?repo=HuLaSpark/HuLa&chart=podium&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
+<a href="https://openomy.com/CherryIM/CherryIM" target="_blank" style="display: block; width: 100%;" align="center">
+  <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=podium&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
 </a>
 
-<!-- <a href="https://github.com/HuLaSpark/HuLa/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=HuLaSpark/HuLa" />
+<!-- <a href="https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=CherryIM/CherryIM" />
 </a> -->
 
 <br/>
@@ -316,12 +316,12 @@ HuLa is an instant messaging system built with Tauri, Vite 7, Vue 3, and TypeScr
 
 ```bash
 # Clone the project
-git clone https://gitee.com/HulaSpark/HuLa.git
+git clone https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM.git
 # or
-git clone https://github.com/HulaSpark/HuLa.git
+git clone https://CHERRYIM_PROTECT_UPSTREAM_gh2/CherryIM.git
 
 # Enter project directory
-cd HuLa
+cd CherryIM
 
 # Install dependencies
 pnpm install
@@ -371,7 +371,7 @@ Execute **pnpm run commit** to invoke _git commit_ interaction, complete informa
 ## 🎁 Support the Project
 
 <h3>💝 Sponsor Support</h3>
-<p><em>If you find HuLa helpful, welcome to sponsor and support us. Your support is our motivation to keep moving forward!</em></p>
+<p><em>If you find CherryIM helpful, welcome to sponsor and support us. Your support is our motivation to keep moving forward!</em></p>
 
 <div>
  <img src="preview/zs.jpg" height="240" alt="WeChat Code">
@@ -385,15 +385,15 @@ Execute **pnpm run commit** to invoke _git commit_ interaction, complete informa
 ## 💬 Join Community
 
 <div align="center">
-  <h3>🤝 HuLa Community Discussion Group</h3>
+  <h3>🤝 CherryIM Community Discussion Group</h3>
   <p><em>Join developers and users for discussions, get the latest news and technical support</em></p>
 
-  <p><em>Use the HuLa mobile app to scan the Issues group QR code below and share feedback anytime.</em></p>
+  <p><em>Use the CherryIM mobile app to scan the Issues group QR code below and share feedback anytime.</em></p>
 
   <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
     <img src="preview/wx.png" width="260" height="340" alt="WeChat Group QR Code">
     <img src="preview/qq.jpg" width="260" height="340" alt="QQ Group QR Code">
-    <img src="preview/HuLa-QR.png" width="315" height="315" alt="HuLa Issues Group QR Code">
+    <img src="preview/CherryIM-QR.png" width="315" height="315" alt="CherryIM Issues Group QR Code">
   </div>
 </div>
 
@@ -401,7 +401,7 @@ Execute **pnpm run commit** to invoke _git commit_ interaction, complete informa
 
 <div align="center">
   <h3>💎 Contributors Hall of Fame</h3>
-  <p><em>Thanks to the following friends for their generous support of the HuLa project!</em></p>
+  <p><em>Thanks to the following friends for their generous support of the CherryIM project!</em></p>
 </div>
 
 ### 💎 Diamond Sponsors (￥1000+)
@@ -458,7 +458,7 @@ Execute **pnpm run commit** to invoke _git commit_ interaction, complete informa
 
   > 📝 **Friendly Reminder**
   > This list is manually updated. If you have sponsored but are not listed, please contact us:
-  > 🐛 [GitHub Issue](https://github.com/HuLaSpark/HuLa/issues) | 📧 Email: `2439646234@qq.com` | 💬 WeChat: `cy2439646234`
+  > 🐛 [GitHub Issue](https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM/issues) | 📧 Email: `2439646234@qq.com` | 💬 WeChat: `cy2439646234`
 
   <br>
 </div>
@@ -471,8 +471,8 @@ Execute **pnpm run commit** to invoke _git commit_ interaction, complete informa
   <h3>⚖️ License Information</h3>
 
   <p>
-    <a href="https://app.fossa.com/projects/git%2Bgithub.com%2FHuLaSpark%2FHuLa?ref=badge_large">
-      <img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2FHuLaSpark%2FHuLa.svg?type=large" alt="FOSSA Status" style="max-width: 100%; border-radius: 8px;">
+    <a href="https://app.fossa.com/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM?ref=badge_large">
+      <img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM.svg?type=large" alt="FOSSA Status" style="max-width: 100%; border-radius: 8px;">
     </a>
   </p>
 
@@ -484,7 +484,7 @@ Execute **pnpm run commit** to invoke _git commit_ interaction, complete informa
 <div align="center">
   <h3>🌟 Thank You for Your Attention</h3>
   <p>
-    <em>If you find HuLa valuable, please give us a ⭐ Star, which is the greatest encouragement for us!</em>
+    <em>If you find CherryIM valuable, please give us a ⭐ Star, which is the greatest encouragement for us!</em>
   </p>
   <p>
     <strong>Let's build a better instant messaging experience together 🚀</strong>

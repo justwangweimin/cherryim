@@ -1,14 +1,14 @@
 {
   "privacy": {
     "header": {
-      "title": "Directrices de protección de la privacidad de HuLa",
+      "title": "Directrices de protección de la privacidad de CherryIM",
       "updatedAt": "Última actualización: 3 de septiembre de 2025"
     },
     "sections": [
       {
         "title": "Introducción",
         "paragraphs": [
-          "HuLa (en adelante, «nosotros») es plenamente consciente de la importancia que tiene para ti tu información personal y hará todo lo posible por mantenerla segura y protegida. Para ganarnos y conservar tu confianza, cumplimos estrictamente principios como la correspondencia entre derechos y responsabilidades, la finalidad explícita, el consentimiento informado, el mínimo necesario, la garantía de seguridad, la participación del interesado y la apertura y transparencia. Asimismo, nos comprometemos a adoptar medidas de seguridad estándar del sector para proteger tu información personal.",
+          "CherryIM (en adelante, «nosotros») es plenamente consciente de la importancia que tiene para ti tu información personal y hará todo lo posible por mantenerla segura y protegida. Para ganarnos y conservar tu confianza, cumplimos estrictamente principios como la correspondencia entre derechos y responsabilidades, la finalidad explícita, el consentimiento informado, el mínimo necesario, la garantía de seguridad, la participación del interesado y la apertura y transparencia. Asimismo, nos comprometemos a adoptar medidas de seguridad estándar del sector para proteger tu información personal.",
           "Antes de usar nuestros productos o servicios, lee con atención estas Directrices de protección de la privacidad y asegúrate de comprenderlas."
         ]
       },
@@ -21,9 +21,9 @@
           {
             "subtitle": "1.1 Cuándo recopilamos tu información personal",
             "paragraphs": [
-              "(1) Registro de la cuenta: cuando registras una cuenta de HuLa, recopilamos tu número de móvil, tu dirección de correo electrónico y otros datos para crear la cuenta.",
+              "(1) Registro de la cuenta: cuando registras una cuenta de CherryIM, recopilamos tu número de móvil, tu dirección de correo electrónico y otros datos para crear la cuenta.",
               "(2) Verificación de identidad: para garantizar la seguridad de la cuenta, es posible que te pidamos que aportes documentos de identidad para verificar tu identidad real.",
-              "(3) Uso del servicio: mientras usas los servicios de HuLa, recopilamos tu historial de chat, tus relaciones de amistad, la información de tus grupos, etc.",
+              "(3) Uso del servicio: mientras usas los servicios de CherryIM, recopilamos tu historial de chat, tus relaciones de amistad, la información de tus grupos, etc.",
               "(4) Información del dispositivo: recopilamos datos como el modelo del dispositivo, la versión del sistema operativo y los identificadores del dispositivo para ofrecerte una mejor experiencia de servicio."
             ]
           },
@@ -51,10 +51,10 @@
           {
             "subtitle": "3.1 Uso compartido",
             "paragraphs": [
-              "No compartimos tu información personal con empresas, organizaciones o particulares ajenos a HuLa, salvo en las siguientes circunstancias:",
+              "No compartimos tu información personal con empresas, organizaciones o particulares ajenos a CherryIM, salvo en las siguientes circunstancias:",
               "(1) Con tu consentimiento o autorización explícitos;",
               "(2) Cuando así lo exijan las leyes aplicables, los procedimientos legales o las solicitudes obligatorias de las autoridades gubernamentales o judiciales;",
-              "(3) En la medida en que lo permita la ley, para proteger los derechos, la propiedad o la seguridad de HuLa, de los usuarios de HuLa o del público;",
+              "(3) En la medida en que lo permita la ley, para proteger los derechos, la propiedad o la seguridad de CherryIM, de los usuarios de CherryIM o del público;",
               "(4) Con nuestras empresas afiliadas: podemos compartir tu información personal con empresas afiliadas."
             ]
           },
@@ -162,20 +162,20 @@
   },
   "server": {
     "header": {
-      "title": "Acuerdo de servicio de HuLa",
+      "title": "Acuerdo de servicio de CherryIM",
       "updatedAt": "Última actualización: 3 de septiembre de 2025"
     },
     "sections": [
       {
         "title": "1. Confirmación y aceptación de las condiciones del servicio",
         "paragraphs": [
-          "¡Te damos la bienvenida a HuLa! Todos los servicios electrónicos de HuLa son propiedad de HuLa, que se encarga de gestionarlos. Los usuarios deben aceptar íntegramente todas las condiciones del servicio y completar el proceso de registro para convertirse en usuarios oficiales de HuLa."
+          "¡Te damos la bienvenida a CherryIM! Todos los servicios electrónicos de CherryIM son propiedad de CherryIM, que se encarga de gestionarlos. Los usuarios deben aceptar íntegramente todas las condiciones del servicio y completar el proceso de registro para convertirse en usuarios oficiales de CherryIM."
         ]
       },
       {
         "title": "2. Descripción del servicio",
         "paragraphs": [
-          "HuLa es una aplicación de mensajería instantánea gratuita que permite a los usuarios chatear mediante texto, voz y vídeo, así como compartir imágenes y archivos. HuLa se compromete a ofrecer servicios de comunicación seguros, estables y prácticos."
+          "CherryIM es una aplicación de mensajería instantánea gratuita que permite a los usuarios chatear mediante texto, voz y vídeo, así como compartir imágenes y archivos. CherryIM se compromete a ofrecer servicios de comunicación seguros, estables y prácticos."
         ]
       },
       {
@@ -183,14 +183,14 @@
         "paragraphs": [
           "3.1 Los usuarios deben proporcionar información personal verídica, precisa y completa al registrarse.",
           "3.2 Los usuarios son responsables de la seguridad de sus contraseñas y cuentas. Cualquier pérdida o daño derivado de las actividades realizadas a través de la cuenta correrá exclusivamente a cargo del usuario.",
-          "3.3 Los usuarios aceptan recibir información de HuLa, incluidas, entre otras, actualizaciones del producto, anuncios del servicio y ofertas especiales."
+          "3.3 Los usuarios aceptan recibir información de CherryIM, incluidas, entre otras, actualizaciones del producto, anuncios del servicio y ofertas especiales."
         ]
       },
       {
         "title": "4. Conducta de los usuarios",
         "paragraphs": [
-          "4.1 Los usuarios deben cumplir las leyes y normativas aplicables de la República Popular China al utilizar los servicios de HuLa.",
-          "4.2 Se prohíbe a los usuarios utilizar los servicios de HuLa para actividades ilícitas.",
+          "4.1 Los usuarios deben cumplir las leyes y normativas aplicables de la República Popular China al utilizar los servicios de CherryIM.",
+          "4.2 Se prohíbe a los usuarios utilizar los servicios de CherryIM para actividades ilícitas.",
           "4.3 Los usuarios no pueden publicar ni difundir contenido ilícito, dañino, amenazante, abusivo, acosador, infractor, difamatorio, vulgar, obsceno o censurable por cualquier otro motivo.",
           "4.4 Los usuarios no pueden publicar ni difundir contenido que infrinja los derechos de propiedad intelectual u otros derechos de terceros.",
           "4.5 Los usuarios no pueden propagar de forma malintencionada virus, troyanos ni otros programas maliciosos."
@@ -199,46 +199,46 @@
       {
         "title": "5. Protección de la privacidad",
         "paragraphs": [
-          "5.1 HuLa concede gran importancia a la privacidad de los usuarios. Salvo que la ley exija lo contrario, HuLa no divulgará ni transferirá la información de los usuarios a terceros sin su consentimiento.",
-          "5.2 HuLa adopta medidas de seguridad estándar del sector para proteger la información de los usuarios frente a accesos, usos o divulgaciones no autorizados.",
-          "5.3 Los usuarios entienden y aceptan que HuLa puede recopilar y usar la información pertinente para ofrecer mejores servicios."
+          "5.1 CherryIM concede gran importancia a la privacidad de los usuarios. Salvo que la ley exija lo contrario, CherryIM no divulgará ni transferirá la información de los usuarios a terceros sin su consentimiento.",
+          "5.2 CherryIM adopta medidas de seguridad estándar del sector para proteger la información de los usuarios frente a accesos, usos o divulgaciones no autorizados.",
+          "5.3 Los usuarios entienden y aceptan que CherryIM puede recopilar y usar la información pertinente para ofrecer mejores servicios."
         ]
       },
       {
         "title": "6. Propiedad intelectual",
         "paragraphs": [
-          "6.1 HuLa y sus tecnologías, marcas comerciales y derechos de autor relacionados son propiedad de HuLa.",
-          "6.2 Sin la autorización por escrito de HuLa, los usuarios no pueden aplicar ingeniería inversa al software, ni desensamblarlo ni descompilarlo.",
-          "6.3 Los usuarios conservan los derechos de propiedad intelectual sobre el contenido que publican a través de HuLa, pero conceden a HuLa una licencia mundial, libre de regalías y no exclusiva para usar dicho contenido."
+          "6.1 CherryIM y sus tecnologías, marcas comerciales y derechos de autor relacionados son propiedad de CherryIM.",
+          "6.2 Sin la autorización por escrito de CherryIM, los usuarios no pueden aplicar ingeniería inversa al software, ni desensamblarlo ni descompilarlo.",
+          "6.3 Los usuarios conservan los derechos de propiedad intelectual sobre el contenido que publican a través de CherryIM, pero conceden a CherryIM una licencia mundial, libre de regalías y no exclusiva para usar dicho contenido."
         ]
       },
       {
         "title": "7. Exención de responsabilidad",
         "paragraphs": [
-          "7.1 Los usuarios aceptan que utilizan los servicios de HuLa exclusivamente por su cuenta y riesgo.",
-          "7.2 HuLa no garantiza que el servicio vaya a satisfacer los requisitos de los usuarios ni que vaya a prestarse sin interrupciones.",
-          "7.3 HuLa no asume ninguna responsabilidad por las interrupciones o deficiencias del servicio de red causadas por fuerza mayor o por motivos ajenos al control de HuLa."
+          "7.1 Los usuarios aceptan que utilizan los servicios de CherryIM exclusivamente por su cuenta y riesgo.",
+          "7.2 CherryIM no garantiza que el servicio vaya a satisfacer los requisitos de los usuarios ni que vaya a prestarse sin interrupciones.",
+          "7.3 CherryIM no asume ninguna responsabilidad por las interrupciones o deficiencias del servicio de red causadas por fuerza mayor o por motivos ajenos al control de CherryIM."
         ]
       },
       {
         "title": "8. Cambios, interrupciones o cese del servicio",
         "paragraphs": [
-          "8.1 HuLa se reserva el derecho a modificar, suspender o dar por terminados, total o parcialmente, sus servicios en función de las necesidades del negocio.",
-          "8.2 Si es necesario interrumpir temporalmente los servicios por tareas de mantenimiento o actualización, HuLa avisará con antelación siempre que sea posible.",
-          "8.3 Si un usuario incumple cualquiera de las condiciones de este acuerdo, HuLa podrá dejar de prestarle el servicio."
+          "8.1 CherryIM se reserva el derecho a modificar, suspender o dar por terminados, total o parcialmente, sus servicios en función de las necesidades del negocio.",
+          "8.2 Si es necesario interrumpir temporalmente los servicios por tareas de mantenimiento o actualización, CherryIM avisará con antelación siempre que sea posible.",
+          "8.3 Si un usuario incumple cualquiera de las condiciones de este acuerdo, CherryIM podrá dejar de prestarle el servicio."
         ]
       },
       {
         "title": "9. Modificaciones del acuerdo",
         "paragraphs": [
-          "HuLa puede modificar cualquier condición de este acuerdo en cualquier momento. Cuando se produzcan cambios, HuLa los notificará a los usuarios de la forma adecuada. Si no estás de acuerdo con los cambios, puedes dejar de usar los servicios. El uso continuado de los servicios implica la aceptación de las modificaciones."
+          "CherryIM puede modificar cualquier condición de este acuerdo en cualquier momento. Cuando se produzcan cambios, CherryIM los notificará a los usuarios de la forma adecuada. Si no estás de acuerdo con los cambios, puedes dejar de usar los servicios. El uso continuado de los servicios implica la aceptación de las modificaciones."
         ]
       },
       {
         "title": "10. Legislación aplicable y resolución de controversias",
         "paragraphs": [
           "10.1 La formalización, ejecución e interpretación de este acuerdo, así como la resolución de las controversias relacionadas con él, se rigen por las leyes de la República Popular China.",
-          "10.2 En caso de controversia, ambas partes deberán intentar resolverla mediante una negociación amistosa. Si la negociación no prospera, cualquiera de las partes podrá presentar una demanda ante el Tribunal Popular de la jurisdicción en la que se encuentre HuLa."
+          "10.2 En caso de controversia, ambas partes deberán intentar resolverla mediante una negociación amistosa. Si la negociación no prospera, cualquiera de las partes podrá presentar una demanda ante el Tribunal Popular de la jurisdicción en la que se encuentre CherryIM."
         ]
       },
       {

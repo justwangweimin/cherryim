@@ -1,12 +1,12 @@
 <p align="center">
-  <img width="350px" height="150px" src="public/hula.png"/>
+  <img width="350px" height="150px" src="public/cherryim.png"/>
 </p>
 
 <p align="center">一款基于Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时通讯系统</p>
 
 <div align="center">
   <a href="https://trendshift.io/repositories/15187" target="_blank">
-    <img src="https://trendshift.io/api/badge/repositories/15187" alt="HuLaSpark%2FHuLa | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
+    <img src="https://trendshift.io/api/badge/repositories/15187" alt="CherryIM%2FCherryIM | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
   </a>
   <a href="https://hellogithub.com/repository/743b101346c54f6cb5c20eed2edbaa40" target="_blank">
     <img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=743b101346c54f6cb5c20eed2edbaa40&claim_uid=WsQaY6SlnL7qxG3&theme=neutral" alt="Featured｜HelloGitHub" style="width: 250px; height: 54px;" width="250" height="54" />
@@ -17,17 +17,17 @@
 
 <div align="center">
   <p>
-    <a href="https://gitee.com/HulaSpark/HuLa/stargazers">
-      <img src="https://gitee.com/HulaSpark/HuLa/badge/star.svg?theme=gvp" alt="Gitee Stars">
+    <a href="https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM/stargazers">
+      <img src="https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM/badge/star.svg?theme=gvp" alt="Gitee Stars">
     </a>
-    <a href="https://github.com/HulaSpark/HuLa/stargazers">
-      <img src="https://img.shields.io/github/stars/HulaSpark/HuLa?style=social" alt="GitHub Stars">
+    <a href="https://CHERRYIM_PROTECT_UPSTREAM_gh2/CherryIM/stargazers">
+      <img src="https://img.shields.io/github/stars/CherryIM/CherryIM?style=social" alt="GitHub Stars">
     </a>
-    <a href="https://gitcode.com/HuLaSpark/HuLa">
-      <img src="https://gitcode.com/HuLaSpark/HuLa/star/badge.svg" alt="GitCode Stars">
+    <a href="https://gitcode.com/CherryIM/CherryIM">
+      <img src="https://gitcode.com/CherryIM/CherryIM/star/badge.svg" alt="GitCode Stars">
     </a>
-    <a href="https://gitcode.com/HuLaSpark/HuLa">
-      <img src="https://atomgit.com/HuLaSpark/HuLa/star/2025top.svg" alt="2025百大开源项目">
+    <a href="https://gitcode.com/CherryIM/CherryIM">
+      <img src="https://atomgit.com/CherryIM/CherryIM/star/2025top.svg" alt="2025百大开源项目">
     </a>
   </p>
 </div>
@@ -36,17 +36,17 @@
 
 <div align="center">
   <p>
-    <a href="https://deepwiki.com/HuLaSpark/HuLa">
+    <a href="https://deepwiki.com/CherryIM/CherryIM">
       <img src="https://img.shields.io/badge/DeepWiki-Explore-1848A0?logo=readthedocs&logoColor=white" alt="DeepWiki">
     </a>
-    <a href="https://app.fossa.com/projects/git%2Bgithub.com%2FHuLaSpark%2FHuLa?ref=badge_shield">
-      <img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2FHuLaSpark%2FHuLa.svg?type=shield" alt="FOSSA Status">
+    <a href="https://app.fossa.com/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM?ref=badge_shield">
+      <img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM.svg?type=shield" alt="FOSSA Status">
     </a>
     <a href="https://www.bestpractices.dev/zh-CN/projects/9692">
       <img src="https://bestpractices.coreinfrastructure.org/projects/9692/badge" alt="CII Best Practices">
     </a>
-    <a href="https://hulaspark.com">
-      <img src="public/hulaspark-badge.svg" alt="HuLaSpark">
+    <a href="https://cherryim.com">
+      <img src="public/cherryim-badge.svg" alt="CherryIM">
     </a>
     <a href="https://discord.gg/WhSkvhNEeE">
       <img src="https://img.shields.io/badge/-Discord-5865F2?logo=discord&logoColor=white&labelColor=555555" alt="Discord">
@@ -77,9 +77,9 @@
   <h3>🔗 快速链接</h3>
 
   <p>
-    💻 <strong>官网：</strong><a href="https://hulaspark.com">HuLaSpark</a> |
+    💻 <strong>官网：</strong><a href="https://cherryim.com">CherryIM</a> |
     📝 <strong>启动文档：</strong><a href="docs/project_guide.md">环境配置及其启动教程</a> |
-    ☕️ <strong>服务端：</strong><a href="https://github.com/HulaSpark/HuLa-Server">GitHub</a> / <a href="https://gitee.com/HulaSpark/HuLa-Server">Gitee</a> |
+    ☕️ <strong>服务端：</strong><a href="https://CHERRYIM_PROTECT_UPSTREAM_gh2/CherryIM-Server">GitHub</a> / <a href="https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM-Server">Gitee</a> |
     💬 <strong>微信：</strong><code>cy2439646234</code>
   </p>
 </div>
@@ -88,13 +88,13 @@
   中文 |
   <a href="README.en.md">English</a> |
   <!-- Keep these links. Translations will automatically update with the README. -->
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=de">Deutsch</a> |
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=es">Español</a> |
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=fr">français</a> |
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=ja">日本語</a> |
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=ko">한국어</a> |
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=pt">Português</a> |
-  <a href="https://www.readme-i18n.com/HuLaSpark/HuLa?lang=ru">Русский</a>
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=de">Deutsch</a> |
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=es">Español</a> |
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=fr">français</a> |
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=ja">日本語</a> |
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=ko">한국어</a> |
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=pt">Português</a> |
+  <a href="https://www.readme-i18n.com/CherryIM/CherryIM?lang=ru">Русский</a>
 </p>
 
 ## 🌐 支持平台
@@ -110,7 +110,7 @@
 
 ## 📝 项目介绍
 
-HuLa 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时通讯系统。它利用了 Tauri 的跨平台能力和 Vue 3 的响应式设计，结合了 TypeScript 的类型安全特性和 Vite 7 的快速构建，为用户提供了一个高效、安全和易用的通讯解决方案。
+CherryIM 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时通讯系统。它利用了 Tauri 的跨平台能力和 Vue 3 的响应式设计，结合了 TypeScript 的类型安全特性和 Vite 7 的快速构建，为用户提供了一个高效、安全和易用的通讯解决方案。
 
 ## 🛠️ 技术栈
 
@@ -282,37 +282,37 @@ HuLa 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时通讯
 
 ### Infistar.cc
 
-<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-banner-zh.jpg" alt="HuLa × Infistar.cc 无限星河" width="100%" /></a>
+<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-banner-zh.jpg" alt="CherryIM × Infistar.cc 无限星河" width="100%" /></a>
 
 <p align="center"><strong>Claude、GPT、Gemini、Grok、DeepSeek 等，一个 Key，官方价的零头</strong><br />
 💥 低至官方 0.1 折，省 99%　·　✅ 官方纯血模型　·　⚡ 上千线路自动切换<br />
 🧩 200+ 个模型、16 个品牌　·　🏆 100+ 开源项目推荐，最高 10 万+ Star<br />
-🎯 在 HuLa AI 聊天里用一个 Key 体验多家模型<br />
-🎁 <a href="https://infistar.cc/register?aff=R5GA55AM&amp;ref_source=link">HuLa 用户专属：注册即送人民币 5 元</a></p>
+🎯 在 CherryIM AI 聊天里用一个 Key 体验多家模型<br />
+🎁 <a href="https://infistar.cc/register?aff=R5GA55AM&amp;ref_source=link">CherryIM 用户专属：注册即送人民币 5 元</a></p>
 
 > **Sponsored · AI 聊天推荐（默认不配置）**<br>
 > [Infistar.cc｜一个 Key 用 Claude、GPT、Gemini 等模型，注册领人民币 5 元](https://infistar.cc/register?aff=R5GA55AM&ref_source=link)
 
 ## 👏 感谢以下贡献者们！
 
-<a href="https://openomy.com/HuLaSpark/HuLa" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.com/svg?repo=HuLaSpark/HuLa&chart=bubble&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
+<a href="https://openomy.com/CherryIM/CherryIM" target="_blank" style="display: block; width: 100%;" align="center">
+  <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=bubble&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
 </a>
 
 <br/>
 
-<a href="https://openomy.com/HuLaSpark/HuLa" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.com/svg?repo=HuLaSpark/HuLa&chart=list&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
+<a href="https://openomy.com/CherryIM/CherryIM" target="_blank" style="display: block; width: 100%;" align="center">
+  <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=list&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
 </a>
 
 <br/>
 
-<a href="https://openomy.com/HuLaSpark/HuLa" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.com/svg?repo=HuLaSpark/HuLa&chart=podium&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
+<a href="https://openomy.com/CherryIM/CherryIM" target="_blank" style="display: block; width: 100%;" align="center">
+  <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=podium&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
 </a>
 
-<!-- <a href="https://github.com/HuLaSpark/HuLa/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=HuLaSpark/HuLa" />
+<!-- <a href="https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=CherryIM/CherryIM" />
 </a> -->
 
 <br/>
@@ -324,12 +324,12 @@ HuLa 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时通讯
 
 ```bash
 # 克隆项目
-git clone https://gitee.com/HuLaSpark/HuLa.git
+git clone https://CHERRYIM_PROTECT_UPSTREAM_gi/CherryIM.git
 或者
-git clone https://github.com/HuLaSpark/HuLa.git
+git clone https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM.git
 
 # 进入项目目录
-cd HuLa
+cd CherryIM
 
 # 安装依赖
 pnpm install
@@ -380,7 +380,7 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
 ## 🎁 支持项目
 
 <h3>💝 赞助支持</h3>
-<p><em>如果您觉得 HuLa 对您有帮助，欢迎赞助支持，您的支持是我们不断前进的动力！</em></p>
+<p><em>如果您觉得 CherryIM 对您有帮助，欢迎赞助支持，您的支持是我们不断前进的动力！</em></p>
 
 <div>
  <img src="preview/zs.jpg" height="240" alt="WeChat Code">
@@ -394,15 +394,15 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
 ## 💬 加入社区
 
 <div align="center">
-  <h3>🤝 HuLa 社区讨论群</h3>
+  <h3>🤝 CherryIM 社区讨论群</h3>
   <p><em>与开发者和用户一起交流讨论，获取最新资讯和技术支持</em></p>
 
-  <p><em>使用 HuLa 移动端扫码加入下方 Issues 群，第一时间反馈问题与建议。</em></p>
+  <p><em>使用 CherryIM 移动端扫码加入下方 Issues 群，第一时间反馈问题与建议。</em></p>
 
   <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
     <img src="preview/wx.png" width="260" height="340" alt="微信群二维码">
     <img src="preview/qq.jpg" width="260" height="340" alt="QQ群二维码">
-    <img src="preview/HuLa-QR.png" width="315" height="315" alt="HuLa Issues 群二维码">
+    <img src="preview/CherryIM-QR.png" width="315" height="315" alt="CherryIM Issues 群二维码">
   </div>
 </div>
 
@@ -410,7 +410,7 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
 
 <div align="center">
   <h3>贡献者荣誉榜</h3>
-  <p><em>感谢以下朋友对 HuLa 项目的慷慨支持！</em></p>
+  <p><em>感谢以下朋友对 CherryIM 项目的慷慨支持！</em></p>
 </div>
 
 ### 💎 钻石赞助者 (￥1000+)
@@ -471,7 +471,7 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
 
 > 📝 **温馨提示**
 > 该名单为手动更新，如果您已赞助但未在列表中，请联系我们：
-> 🐛 [GitHub Issue](https://github.com/HuLaSpark/HuLa/issues) | 📧 邮箱: `2439646234@qq.com` | 💬 微信: `cy2439646234`
+> 🐛 [GitHub Issue](https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM/issues) | 📧 邮箱: `2439646234@qq.com` | 💬 微信: `cy2439646234`
 
   <br>
 </div>
@@ -484,8 +484,8 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
   <h3>⚖️ 许可证信息</h3>
 
   <p>
-    <a href="https://app.fossa.com/projects/git%2Bgithub.com%2FHuLaSpark%2FHuLa?ref=badge_large">
-      <img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2FHuLaSpark%2FHuLa.svg?type=large" alt="FOSSA Status" style="max-width: 100%; border-radius: 8px;">
+    <a href="https://app.fossa.com/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM?ref=badge_large">
+      <img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM.svg?type=large" alt="FOSSA Status" style="max-width: 100%; border-radius: 8px;">
     </a>
   </p>
 
@@ -497,7 +497,7 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
 <div align="center">
   <h3>🌟 感谢您的关注</h3>
   <p>
-    <em>如果您觉得 HuLa 有价值，请给我们一个 ⭐ Star，这是对我们最大的鼓励！</em>
+    <em>如果您觉得 CherryIM 有价值，请给我们一个 ⭐ Star，这是对我们最大的鼓励！</em>
   </p>
   <p>
     <strong>让我们一起构建更好的即时通讯体验 🚀</strong>

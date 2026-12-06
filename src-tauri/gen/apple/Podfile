@@ -1,13 +1,13 @@
 # Uncomment the next line to define a global platform for your project
 
-target 'hula_iOS' do
+target 'cherryim_iOS' do
 platform :ios, '13.0'
-  # Pods for hula_iOS
+  # Pods for cherryim_iOS
 end
 
-target 'hula_macOS' do
+target 'cherryim_macOS' do
 platform :osx, '11.0'
-  # Pods for hula_macOS
+  # Pods for cherryim_macOS
 end
 
 # Delete the deployment target for iOS and macOS, causing it to be inherited from the Podfile

@@ -6521,19 +6521,19 @@
         {
           "description": "Default permissions for the plugin\n#### This default permission set includes:\n\n- `allow-ping`",
           "type": "string",
-          "const": "hula:default",
+          "const": "cherryim:default",
           "markdownDescription": "Default permissions for the plugin\n#### This default permission set includes:\n\n- `allow-ping`"
         },
         {
           "description": "Enables the ping command without any pre-configured scope.",
           "type": "string",
-          "const": "hula:allow-ping",
+          "const": "cherryim:allow-ping",
           "markdownDescription": "Enables the ping command without any pre-configured scope."
         },
         {
           "description": "Denies the ping command without any pre-configured scope.",
           "type": "string",
-          "const": "hula:deny-ping",
+          "const": "cherryim:deny-ping",
           "markdownDescription": "Denies the ping command without any pre-configured scope."
         },
         {

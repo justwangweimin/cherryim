@@ -1,7 +1,7 @@
 {
   "common": {
     "provider_label": "Proveedor",
-    "provider_name": "HuLa",
+    "provider_name": "CherryIM",
     "tag_new": "Nuevo"
   },
   "footer": {
@@ -10,7 +10,7 @@
     "share_joiner": "y",
     "share_cta": "comparte tus valiosas ideas",
     "star_popover_title": "Danos una estrella en GitHub",
-    "star_popover_desc": "Si te gusta HuLa y quieres apoyarnos, ¿podrías darle una estrella al repositorio en GitHub? Este pequeño gesto significa mucho para nosotros y nos anima a seguir creando grandes funciones.",
+    "star_popover_desc": "Si te gusta CherryIM y quieres apoyarnos, ¿podrías darle una estrella al repositorio en GitHub? Este pequeño gesto significa mucho para nosotros y nos anima a seguir creando grandes funciones.",
     "later": "Más tarde",
     "star_button": "Dar una estrella",
     "issue_popover_title": "Envíanos tus comentarios en GitHub",
@@ -123,7 +123,7 @@
     "file_scan_progress": "Progreso del análisis",
     "usage": "Proporción de archivos analizados",
     "used_space": "Espacio usado",
-    "app_used_space": "Datos de HuLa",
+    "app_used_space": "Datos de CherryIM",
     "free_space": "Espacio libre",
     "directory": "Directorio",
     "curr_dir": "Directorio actual",

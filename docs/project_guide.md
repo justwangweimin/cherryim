@@ -1,7 +1,7 @@
-# HuLa 项目入门手册 🚀
+# CherryIM 项目入门手册 🚀
 
 <p align="center">
-  <img width="350px" height="150px" src="../public/hula.png"/>
+  <img width="350px" height="150px" src="../public/cherryim.png"/>
 </p>
 
 <p align="center">基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的跨平台即时通讯系统完整开发指南</p>
@@ -192,13 +192,13 @@ pnpm run tauri:ios:init
 
 ```bash
 # 从 GitHub 克隆
-git clone https://github.com/HuLaSpark/HuLa.git
+git clone https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM.git
 
 # 或从 Gitee 克隆（国内推荐）
-git clone https://gitee.com/HuLaSpark/HuLa.git
+git clone https://CHERRYIM_PROTECT_UPSTREAM_gi/CherryIM.git
 
 # 进入项目目录
-cd HuLa
+cd CherryIM
 ```
 
 ### 2. 安装依赖
@@ -273,7 +273,7 @@ pnpm run coverage
 ## 📁 项目目录结构
 
 ```
-HuLa/
+CherryIM/
 ├── 📁 src/                      # Vue 3 前端源码
 │   ├── 📁 agreement/            # 用户协议相关组件
 │   ├── 📁 assets/               # 静态资源
@@ -363,7 +363,7 @@ HuLa/
 
 1. **🔍 搜索现有 Issues**
    - 在提交新 Issue 前，请先搜索是否已有类似问题
-   - 访问 [GitHub Issues](https://github.com/HuLaSpark/HuLa/issues)
+   - 访问 [GitHub Issues](https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM/issues)
 
 2. **📝 创建新 Issue**
    ```markdown
@@ -381,7 +381,7 @@ HuLa/
    **环境信息**
    - 操作系统: [例如 Windows 11]
    - Node.js 版本: [例如 v22.12.0]
-   - HuLa 版本: [例如 v2.6.13]
+   - CherryIM 版本: [例如 v2.6.13]
 
    **截图或日志**
    如有可能，请提供相关截图或错误日志
@@ -393,8 +393,8 @@ HuLa/
    ```bash
    # 点击 GitHub 页面右上角的 "Fork" 按钮
    # 然后克隆您的 Fork
-   git clone https://github.com/你的用户名/HuLa.git
-   cd HuLa
+   git clone https://github.com/你的用户名/CherryIM.git
+   cd CherryIM
    ```
 
 2. **🌿 创建功能分支**
@@ -467,7 +467,7 @@ HuLa/
 
 ### 简化配置说明
 
-HuLa 项目现在使用统一配置方案，您只需要修改一个文件即可完成服务地址配置：
+CherryIM 项目现在使用统一配置方案，您只需要修改一个文件即可完成服务地址配置：
 
 **配置文件：** `src-tauri/configuration/local.yaml`
 
@@ -571,16 +571,16 @@ pnpm run td
 ## 🤝 社区交流
 
 - 💬 **微信群**: 扫描 README 中的二维码加入讨论群
-- 🌟 **GitHub**: [https://github.com/HuLaSpark/HuLa](https://github.com/HuLaSpark/HuLa)
-- 🦄 **Gitee**: [https://gitee.com/HulaSpark/HuLa](https://gitee.com/HulaSpark/HuLa)
+- 🌟 **GitHub**: [https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM](https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM)
+- 🦄 **Gitee**: [https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM](https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM)
 - 📧 **邮箱**: 2439646234@qq.com
-- 🌐 **官网**: [https://hulaspark.com](https://hulaspark.com)
+- 🌐 **官网**: [https://cherryim.com](https://cherryim.com)
 
 ---
 
-## 🎉 开始您的 HuLa 开发之旅
+## 🎉 开始您的 CherryIM 开发之旅
 
-现在您已经掌握了 HuLa 项目的完整开发指南！快来加入我们，一起构建更好的即时通讯体验吧！
+现在您已经掌握了 CherryIM 项目的完整开发指南！快来加入我们，一起构建更好的即时通讯体验吧！
 
 如果在开发过程中遇到任何问题，请不要犹豫地：
 1. 📖 查阅此文档

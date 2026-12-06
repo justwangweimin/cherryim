@@ -1,7 +1,7 @@
-# HuLa Project Context
+# CherryIM Project Context
 
 ## Overview
-HuLa is a modern, cross-platform Instant Messaging (IM) system. It leverages **Tauri v2** for the application container, **Vite 7** for fast frontend tooling, **Vue 3** for the user interface, and **TypeScript** for type safety. The backend logic is implemented in **Rust**.
+CherryIM is a modern, cross-platform Instant Messaging (IM) system. It leverages **Tauri v2** for the application container, **Vite 7** for fast frontend tooling, **Vue 3** for the user interface, and **TypeScript** for type safety. The backend logic is implemented in **Rust**.
 
 The project supports:
 - **Desktop:** Windows, macOS, Linux
@@ -59,7 +59,7 @@ The project supports:
     - **`entity/`**: SeaORM entity definitions.
     - **`migration/`**: Database migrations.
     - **`tauri.conf.json`**: Tauri configuration.
-- **`tauri-plugin-hula/`**: Custom local Tauri plugin.
+- **`tauri-plugin-cherryim/`**: Custom local Tauri plugin.
 
 ## Coding Style & Naming Conventions
 

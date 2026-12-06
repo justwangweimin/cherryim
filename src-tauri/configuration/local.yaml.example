@@ -7,5 +7,5 @@ backend:
   # ws_url: ws://localhost:8080/api/ws/ws
 
   # 默认使用生产环境地址（确保后端服务可用）
-  base_url: https://hulaspark.com/api
-  ws_url: wss://hulaspark.com/api/ws/ws
+  base_url: https://cherryim.com/api
+  ws_url: wss://cherryim.com/api/ws/ws

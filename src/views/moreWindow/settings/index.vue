@@ -25,7 +25,7 @@
         <a
           target="_blank"
           rel="noopener noreferrer"
-          href="https://github.com/HuLaSpark/HuLa"
+          href="https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM"
           class="text-(12px #13987f) cursor-pointer no-underline">
           {{ t('setting.common.provider_name') }}
         </a>

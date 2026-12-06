@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "HuLa",
+  "productName": "CherryIM",
   "version": "3.0.10",
-  "identifier": "com.hula.pc",
+  "identifier": "com.cherryim.pc",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "beforeBuildCommand": "pnpm build",
@@ -11,7 +11,7 @@
   },
   "bundle": {
     "category": "SocialNetworking",
-    "copyright": "HuLaSpark",
+    "copyright": "CherryIM",
     "licenseFile": "./copyright/License.rtf",
     "resources": [
       "tray",
@@ -70,7 +70,7 @@
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDk1NkNENEZFNzg1MjVFMEEKUldRS1hsSjQvdFJzbGJXcnNPNXBYZ2RlTmlRRFZYYVI3YXhiWGpYZXFwVUtucThZUnJHUGw5dVUK",
       "endpoints": [
         "https://api.upgrade.toolsetlink.com/v1/tauri/upgrade?tauriKey=geShj8UB7zd1DyrM_YFNdg&versionName={{current_version}}&appointVersionName=&devModelKey=&devKey=&target={{target}}&arch={{arch}}",
-        "https://gitee.com/HuLaSpark/HuLa/releases/download/latest/latest.json"
+        "https://CHERRYIM_PROTECT_UPSTREAM_gi/CherryIM/releases/download/latest/latest.json"
       ]
     }
   }

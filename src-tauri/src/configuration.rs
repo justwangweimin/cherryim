@@ -108,9 +108,9 @@ impl DatabaseSettings {
         info!("Database filename: {}", db_filename);
 
         // 可选的数据库加密密钥（SQLCipher）。当前未启用 sqlcipher 特性时恒为 None，
-        // 保持明文兼容；启用后从环境变量 HULA_DB_KEY 读取。
+        // 保持明文兼容；启用后从环境变量 CHERRYIM_DB_KEY 读取。
         #[cfg(feature = "sqlcipher")]
-        let db_key: Option<String> = std::env::var("HULA_DB_KEY").ok().filter(|k| !k.is_empty());
+        let db_key: Option<String> = std::env::var("CHERRYIM_DB_KEY").ok().filter(|k| !k.is_empty());
         #[cfg(not(feature = "sqlcipher"))]
         let db_key: Option<String> = None;
 

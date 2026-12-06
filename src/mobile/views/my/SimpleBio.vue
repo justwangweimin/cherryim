@@ -126,7 +126,7 @@ const toMyInfo = () => {
 }
 
 const handleBack = async () => {
-  // const result = await invoke('plugin:hula|ping', {
+  // const result = await invoke('plugin:cherryim|ping', {
   //   payload: { value: 'hello world' }
   // })
   // console.log('插件测试结果：', result)

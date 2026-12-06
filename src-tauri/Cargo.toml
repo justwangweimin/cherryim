@@ -1,9 +1,9 @@
 [package]
 authors = ["nongyehong"]
-description = "hula"
+description = "cherryim"
 edition = "2024"
 license = ""
-name = "hula"
+name = "cherryim"
 repository = ""
 version = "3.0.10"
 
@@ -36,7 +36,7 @@ strip = true       # 删除调试符号
 # to make the lib name unique and wouldn't conflict with the bin name.
 # This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
 crate-type = ["staticlib", "cdylib", "rlib"]
-name = "hula_app_lib"
+name = "cherryim_app_lib"
 
 [build-dependencies]
 cc = "1.2"
@@ -126,7 +126,7 @@ uuid = { version = "1.23.1", features = ["v4"] }
 # 移动端的依赖 (iOS 和 Android)
 [target."cfg(any(target_os = \"android\", target_os = \"ios\"))".dependencies]
 tauri-plugin-barcode-scanner = "2.4.2"
-tauri-plugin-hula = { path = "../tauri-plugin-hula" }
+tauri-plugin-cherryim = { path = "../tauri-plugin-cherryim" }
 tauri-plugin-safe-area-insets = "0.1.0"
 
 [target."cfg(target_os = \"ios\")".dependencies]
@@ -186,6 +186,6 @@ default = ["custom-protocol"]
 # DO NOT remove this
 custom-protocol = ["tauri/custom-protocol"]
 # Opt-in SQLCipher encrypted local storage. When enabled, configuration.rs reads the
-# encryption key from the HULA_DB_KEY env var. Off by default to keep plaintext DB
+# encryption key from the CHERRYIM_DB_KEY env var. Off by default to keep plaintext DB
 # compatibility; enabling requires a data migration (see security review notes).
 sqlcipher = []

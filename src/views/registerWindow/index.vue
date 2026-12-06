@@ -12,7 +12,7 @@
       <n-flex class="ma text-center w-260px pointer-events-auto" vertical :size="16">
         <n-flex justify="center" align="center">
           <span class="text-(24px #70938c) textFont">{{ t('auth.register.title') }}</span>
-          <img class="w-100px h-40px" src="/hula.png" alt="" />
+          <img class="w-100px h-40px" src="/cherryim.png" alt="" />
         </n-flex>
         <n-form :model="info" :rules="rules" ref="registerForm">
           <!-- 注册信息 -->
@@ -165,7 +165,7 @@
       class="text-(12px #909090) w-full absolute bottom-20px left-1/2 transform -translate-x-1/2"
       :size="8"
       justify="center">
-      <span>Copyright {{ currentYear - 1 }}-{{ currentYear }} HuLaSpark All Rights Reserved.</span>
+      <span>Copyright {{ currentYear - 1 }}-{{ currentYear }} CherryIM All Rights Reserved.</span>
     </n-flex>
 
     <!-- 星标提示框 -->
@@ -182,7 +182,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 @click="handleStar"
-                href="https://github.com/HuLaSpark/HuLa"
+                href="https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM"
                 class="bg-#363636 cursor-pointer w-70px h-30px rounded-8px flex-center text-(12px #f1f1f1) outline-none no-underline">
                 {{ t('auth.register.modal.cta') }}
               </a>

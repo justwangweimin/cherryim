@@ -12,13 +12,13 @@ const repoRoot = path.resolve(__dirname, '..')
 const skillsRoot = path.join(repoRoot, 'skills')
 
 async function main() {
-  const shouldSkip = process.env.HULA_SKIP_SKILL_LINK || process.env.CI
+  const shouldSkip = process.env.CHERRYIM_SKIP_SKILL_LINK || process.env.CI
   const isLifecycle = Boolean(process.env.npm_lifecycle_event)
   const canPrompt = Boolean(process.stdin.isTTY && process.stdout.isTTY)
-  const forcePrompt = process.env.HULA_FORCE_SKILL_LINK === '1'
+  const forcePrompt = process.env.CHERRYIM_FORCE_SKILL_LINK === '1'
 
   if (shouldSkip) {
-    console.log('已跳过技能链接：检测到 HULA_SKIP_SKILL_LINK 或 CI。')
+    console.log('已跳过技能链接：检测到 CHERRYIM_SKIP_SKILL_LINK 或 CI。')
     return
   }
 

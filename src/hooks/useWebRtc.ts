@@ -86,7 +86,7 @@ const loadIceServers = async () => {
 // configuration.iceServers?.push(settings.ice_server)
 // const isSupportScreenSharing = !!navigator?.mediaDevices?.getDisplayMedia
 // TODO 改成动态配置
-const rtcCallBellUrl = '/sound/hula_bell.mp3'
+const rtcCallBellUrl = '/sound/cherryim_bell.mp3'
 
 /**
  * webrtc 相关

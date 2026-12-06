@@ -2,7 +2,7 @@
 
 ## 概述
 
-HuLa 使用 YAML 格式的配置文件来管理不同环境的设置。配置文件位于 `src-tauri/configuration/` 目录下。
+CherryIM 使用 YAML 格式的配置文件来管理不同环境的设置。配置文件位于 `src-tauri/configuration/` 目录下。
 
 ## 配置文件结构
 
@@ -34,11 +34,11 @@ src-tauri/configuration/
 ### backend
 - `base_url`: 后端 API 服务地址
   - 必须以 `http://` 或 `https://` 开头
-  - 示例：`http://localhost:8080/api`（本地）或 `https://hulaspark.com/api`（生产）
+  - 示例：`http://localhost:8080/api`（本地）或 `https://cherryim.com/api`（生产）
   
 - `ws_url`: WebSocket 服务地址
   - 必须以 `ws://` 或 `wss://` 开头
-  - 示例：`ws://localhost:8080/api/ws/ws`（本地）或 `wss://hulaspark.com/api/ws/ws`（生产）
+  - 示例：`ws://localhost:8080/api/ws/ws`（本地）或 `wss://cherryim.com/api/ws/ws`（生产）
 
 ## 环境切换
 
@@ -93,6 +93,6 @@ export APP__BACKEND__WS_URL=ws://localhost:8080/api/ws/ws
 ## 相关问题
 
 如遇到配置相关问题，请参考：
-- [Issue #533](https://github.com/HuLaSpark/HuLa/issues/533) - 注册显示"服务器异常"
-- [Issue #508](https://github.com/HuLaSpark/HuLa/issues/508) - 无法接收验证码
-- [Issue #452](https://github.com/HuLaSpark/HuLa/issues/452) - VPN切换导致连接错误
+- [Issue #533](https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM/issues/533) - 注册显示"服务器异常"
+- [Issue #508](https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM/issues/508) - 无法接收验证码
+- [Issue #452](https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM/issues/452) - VPN切换导致连接错误

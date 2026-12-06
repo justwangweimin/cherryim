@@ -92,13 +92,13 @@
   "message_list": {
     "sync_loading": "Sincronizando mensajes",
     "official_popover": "Grupo oficial",
-    "bot_popover": "Asistente de HuLa",
+    "bot_popover": "Asistente de CherryIM",
     "mention_tag": "[Te han mencionado]",
     "shield_group": "Grupo silenciado",
     "shield_user": "Usuario silenciado",
     "empty_description": "¡Empieza a chatear con tus amigos!",
     "empty_action": "Buscar amigos",
-    "default_last_msg": "Te damos la bienvenida a HuLa"
+    "default_last_msg": "Te damos la bienvenida a CherryIM"
   },
   "message_menu": {
     "pin_success": "Fijado",

@@ -5,12 +5,12 @@ function createCommand(prefix) {
 }
 
 export default {
-  // JavaScript/TypeScript 文件使用 Biome (排除 .d.ts 文件和tauri-plugin-hula目录)
+  // JavaScript/TypeScript 文件使用 Biome (排除 .d.ts 文件和tauri-plugin-cherryim目录)
   '*.{js,jsx,ts,tsx,json}': [
     (filenames) => {
       const filteredFiles = filenames.filter(
         (f) =>
-          !f.includes('src-tauri/') && !f.includes('tauri-plugin-hula/') && !f.includes('public/') && !f.endsWith('.d.ts') && !f.includes('.vscode/')
+          !f.includes('src-tauri/') && !f.includes('tauri-plugin-cherryim/') && !f.includes('public/') && !f.endsWith('.d.ts') && !f.includes('.vscode/')
       )
       return filteredFiles.length > 0
         ? `biome check --write --unsafe ${filteredFiles.map((f) => path.relative(process.cwd(), f)).join(' ')}`
