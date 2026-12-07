@@ -9,12 +9,12 @@
     "pnpm": ">=10"
   },
   "repository": {
-    "url": "https://github.com/HuLaSpark/HuLa.git"
+    "url": "https://github.com/justwangweimin/cherryim.git"
   },
   "author": {
     "name": "CherryIM团队",
     "email": "2439646234@qq.com",
-    "url": "https://github.com/CherryIM"
+    "url": "https://github.com/justwangweimin/cherryim"
   },
   "scripts": {
     "========= 启动vue(tauri项目会连带执行不需要单独执行) =========": "",
