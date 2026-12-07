@@ -19,10 +19,10 @@
 
 <div align="center">
   <p>
-    <a href="https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM/stargazers">
-      <img src="https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM/badge/star.svg?theme=gvp" alt="Gitee Stars">
+    <a href="https://gitee.com/HuLaSpark2/CherryIM/stargazers">
+      <img src="https://gitee.com/HuLaSpark2/CherryIM/badge/star.svg?theme=gvp" alt="Gitee Stars">
     </a>
-    <a href="https://CHERRYIM_PROTECT_UPSTREAM_gh2/CherryIM/stargazers">
+    <a href="https://github.com/HuLaSpark2/CherryIM/stargazers">
       <img src="https://img.shields.io/github/stars/CherryimSpark/CherryIM?style=social" alt="GitHub Stars">
     </a>
     <a href="https://gitcode.com/CherryIM/CherryIM">
@@ -80,7 +80,7 @@
   <p>
     💻 <strong>Website:</strong><a href="https://cherryim.com">CherryIM</a> |
     📝 <strong>document：</strong><a href="docs/project_guide.md">Configuration and Tutorials</a> |
-    ☕️ <strong>Server:</strong><a href="https://CHERRYIM_PROTECT_UPSTREAM_gh2/CherryIM-Server">GitHub</a> / <a href="https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM-Server">Gitee</a> |
+    ☕️ <strong>Server:</strong><a href="https://github.com/HuLaSpark2/CherryIM-Server">GitHub</a> / <a href="https://gitee.com/HuLaSpark2/CherryIM-Server">Gitee</a> |
     💬 <strong>WeChat:</strong><code>cy2439646234</code>
   </p>
 </div>
@@ -277,7 +277,7 @@ CherryIM is an instant messaging system built with Tauri, Vite 7, Vue 3, and Typ
   <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=podium&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
 </a>
 
-<!-- <a href="https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM/graphs/contributors">
+<!-- <a href="https://github.com/HuLaSpark/HuLa/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=CherryIM/CherryIM" />
 </a> -->
 
@@ -290,9 +290,9 @@ CherryIM is an instant messaging system built with Tauri, Vite 7, Vue 3, and Typ
 
 ```bash
 # Clone the project
-git clone https://CHERRYIM_PROTECT_UPSTREAM_gi2/CherryIM.git
+git clone https://gitee.com/HuLaSpark2/CherryIM.git
 # or
-git clone https://CHERRYIM_PROTECT_UPSTREAM_gh2/CherryIM.git
+git clone https://github.com/HuLaSpark2/CherryIM.git
 
 # Enter project directory
 cd CherryIM
@@ -432,7 +432,7 @@ Execute **pnpm run commit** to invoke _git commit_ interaction, complete informa
 
   > 📝 **Friendly Reminder**
   > This list is manually updated. If you have sponsored but are not listed, please contact us:
-  > 🐛 [GitHub Issue](https://CHERRYIM_PROTECT_UPSTREAM_gh/CherryIM/issues) | 📧 Email: `2439646234@qq.com` | 💬 WeChat: `cy2439646234`
+  > 🐛 [GitHub Issue](https://github.com/HuLaSpark/HuLa/issues) | 📧 Email: `2439646234@qq.com` | 💬 WeChat: `cy2439646234`
 
   <br>
 </div>
