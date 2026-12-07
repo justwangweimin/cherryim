@@ -110,7 +110,9 @@ impl DatabaseSettings {
         // 可选的数据库加密密钥（SQLCipher）。当前未启用 sqlcipher 特性时恒为 None，
         // 保持明文兼容；启用后从环境变量 CHERRYIM_DB_KEY 读取。
         #[cfg(feature = "sqlcipher")]
-        let db_key: Option<String> = std::env::var("CHERRYIM_DB_KEY").ok().filter(|k| !k.is_empty());
+        let db_key: Option<String> = std::env::var("CHERRYIM_DB_KEY")
+            .ok()
+            .filter(|k| !k.is_empty());
         #[cfg(not(feature = "sqlcipher"))]
         let db_key: Option<String> = None;
 
@@ -406,23 +408,55 @@ fn validate_settings(settings: &Settings) -> Result<(), config::ConfigError> {
     Ok(())
 }
 
+/// 探测可用配置目录，按优先级返回第一个包含 base.yaml 的目录：
+///   1. 可执行文件同级目录的 configuration/（绿色版/免安装部署；最稳定，重编译不受影响）
+///   2. 当前工作目录的 configuration/（开发环境 / 从源码目录启动）
+///   3. Tauri resource_dir()/configuration（安装包场景）
+/// 这样避免依赖编译期固化的 resource_dir hash 路径——清理构建缓存后不会失效。
+fn find_configuration_dir(app_handle: &AppHandle) -> Result<PathBuf, config::ConfigError> {
+    let mut candidates: Vec<PathBuf> = Vec::new();
+
+    // 1) exe 同级目录
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(parent) = exe.parent() {
+            candidates.push(parent.join("configuration"));
+        }
+    }
+
+    // 2) 当前工作目录
+    if let Ok(cwd) = std::env::current_dir() {
+        let p = cwd.join("configuration");
+        if !candidates.contains(&p) {
+            candidates.push(p);
+        }
+    }
+
+    // 3) Tauri 资源目录（安装包 / 向后兼容）
+    if let Ok(resource_dir) = app_handle.path().resource_dir() {
+        let p = resource_dir.join("configuration");
+        if !candidates.contains(&p) {
+            candidates.push(p);
+        }
+    }
+
+    for dir in &candidates {
+        if dir.join("base.yaml").is_file() {
+            info!("使用配置目录: {:?}", dir);
+            return Ok(dir.clone());
+        }
+    }
+
+    Err(config::ConfigError::Message(format!(
+        "未找到配置文件 base.yaml，已尝试目录: {:?}。请将 configuration 目录放到 exe 同级目录下",
+        candidates
+    )))
+}
+
 fn get_config_path_buf(
     app_handle: &AppHandle,
-    is_desktop_dev: bool,
+    _is_desktop_dev: bool,
 ) -> Result<(PathBuf, PathBuf), config::ConfigError> {
-    let dir = if is_desktop_dev {
-        let base_path = std::env::current_dir().map_err(|e| {
-            config::ConfigError::Message(format!("Failed to get current dir: {}", e))
-        })?;
-
-        base_path.join("configuration")
-    } else {
-        app_handle
-            .path()
-            .resource_dir()
-            .map_err(|e| config::ConfigError::NotFound(format!("resource not find: {}", e)))?
-            .join("configuration")
-    };
+    let dir = find_configuration_dir(app_handle)?;
 
     let base_path = dir.join("base.yaml");
 
