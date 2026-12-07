@@ -992,6 +992,81 @@ dependencies = [
 ]
 
 [[package]]
+name = "cherryim"
+version = "3.0.10"
+dependencies = [
+ "anyhow",
+ "async-walkdir",
+ "base64 0.22.1",
+ "block2",
+ "bytes",
+ "cc",
+ "chrono",
+ "config",
+ "core-foundation 0.10.1",
+ "core-graphics 0.25.0",
+ "dotenv",
+ "entity",
+ "futures",
+ "futures-util",
+ "http",
+ "image 0.25.10",
+ "jni 0.21.1",
+ "lazy_static",
+ "libc",
+ "libsqlite3-sys",
+ "md-5 0.11.0",
+ "migration",
+ "mime_guess",
+ "moka",
+ "ndk-context",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-core-foundation",
+ "objc2-foundation",
+ "objc2-ui-kit",
+ "once_cell",
+ "pulldown-cmark",
+ "reqwest 0.12.28",
+ "rodio",
+ "screenshots",
+ "sea-orm",
+ "serde",
+ "serde_json",
+ "sysinfo",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-autostart",
+ "tauri-plugin-barcode-scanner",
+ "tauri-plugin-cherryim",
+ "tauri-plugin-clipboard-manager",
+ "tauri-plugin-dialog",
+ "tauri-plugin-fs",
+ "tauri-plugin-global-shortcut",
+ "tauri-plugin-http",
+ "tauri-plugin-log",
+ "tauri-plugin-mic-recorder",
+ "tauri-plugin-notification",
+ "tauri-plugin-opener",
+ "tauri-plugin-os",
+ "tauri-plugin-process",
+ "tauri-plugin-safe-area-insets",
+ "tauri-plugin-shell",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-sql",
+ "tauri-plugin-updater",
+ "tauri-plugin-upload",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-tungstenite",
+ "tracing",
+ "tracing-subscriber",
+ "url",
+ "uuid",
+ "windows 0.62.2",
+]
+
+[[package]]
 name = "chrono"
 version = "0.4.44"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2885,81 +2960,6 @@ name = "httparse"
 version = "1.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
-
-[[package]]
-name = "cherryim"
-version = "3.0.10"
-dependencies = [
- "anyhow",
- "async-walkdir",
- "base64 0.22.1",
- "block2",
- "bytes",
- "cc",
- "chrono",
- "config",
- "core-foundation 0.10.1",
- "core-graphics 0.25.0",
- "dotenv",
- "entity",
- "futures",
- "futures-util",
- "http",
- "image 0.25.10",
- "jni 0.21.1",
- "lazy_static",
- "libc",
- "libsqlite3-sys",
- "md-5 0.11.0",
- "migration",
- "mime_guess",
- "moka",
- "ndk-context",
- "objc2",
- "objc2-app-kit",
- "objc2-core-foundation",
- "objc2-foundation",
- "objc2-ui-kit",
- "once_cell",
- "pulldown-cmark",
- "reqwest 0.12.28",
- "rodio",
- "screenshots",
- "sea-orm",
- "serde",
- "serde_json",
- "sysinfo",
- "tauri",
- "tauri-build",
- "tauri-plugin-autostart",
- "tauri-plugin-barcode-scanner",
- "tauri-plugin-clipboard-manager",
- "tauri-plugin-dialog",
- "tauri-plugin-fs",
- "tauri-plugin-global-shortcut",
- "tauri-plugin-http",
- "tauri-plugin-cherryim",
- "tauri-plugin-log",
- "tauri-plugin-mic-recorder",
- "tauri-plugin-notification",
- "tauri-plugin-opener",
- "tauri-plugin-os",
- "tauri-plugin-process",
- "tauri-plugin-safe-area-insets",
- "tauri-plugin-shell",
- "tauri-plugin-single-instance",
- "tauri-plugin-sql",
- "tauri-plugin-updater",
- "tauri-plugin-upload",
- "thiserror 2.0.18",
- "tokio",
- "tokio-tungstenite",
- "tracing",
- "tracing-subscriber",
- "url",
- "uuid",
- "windows 0.62.2",
-]
 
 [[package]]
 name = "hybrid-array"
@@ -7411,6 +7411,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tauri-plugin-cherryim"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "tauri",
+ "tauri-plugin",
+ "thiserror 2.0.18",
+]
+
+[[package]]
 name = "tauri-plugin-clipboard-manager"
 version = "2.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7504,16 +7514,6 @@ dependencies = [
  "tokio",
  "url",
  "urlpattern",
-]
-
-[[package]]
-name = "tauri-plugin-cherryim"
-version = "0.1.0"
-dependencies = [
- "serde",
- "tauri",
- "tauri-plugin",
- "thiserror 2.0.18",
 ]
 
 [[package]]
