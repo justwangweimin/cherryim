@@ -93,6 +93,6 @@ export APP__BACKEND__WS_URL=ws://localhost:8080/api/ws/ws
 ## 相关问题
 
 如遇到配置相关问题，请参考：
-- [Issue #533](https://github.com/HuLaSpark/HuLa/issues/533) - 注册显示"服务器异常"
-- [Issue #508](https://github.com/HuLaSpark/HuLa/issues/508) - 无法接收验证码
-- [Issue #452](https://github.com/HuLaSpark/HuLa/issues/452) - VPN切换导致连接错误
+- [Issue #533](https://github.com/justwangweimin/cherryim/issues/533) - 注册显示"服务器异常"
+- [Issue #508](https://github.com/justwangweimin/cherryim/issues/508) - 无法接收验证码
+- [Issue #452](https://github.com/justwangweimin/cherryim/issues/452) - VPN切换导致连接错误

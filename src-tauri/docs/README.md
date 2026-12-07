@@ -17,10 +17,10 @@
 
 <div align="center">
   <p>
-    <a href="https://gitee.com/HuLaSpark2/CherryIM/stargazers">
-      <img src="https://gitee.com/HuLaSpark2/CherryIM/badge/star.svg?theme=gvp" alt="Gitee Stars">
+    <a href="https://github.com/justwangweimin/cherryim/stargazers">
+      <img src="https://github.com/justwangweimin/cherryim/badge/star.svg?theme=gvp" alt="Gitee Stars">
     </a>
-    <a href="https://github.com/HuLaSpark2/CherryIM/stargazers">
+    <a href="https://github.com/justwangweimin/cherryim/stargazers">
       <img src="https://img.shields.io/github/stars/CherryimSpark/CherryIM?style=social" alt="GitHub Stars">
     </a>
     <a href="https://gitcode.com/CherryIM/CherryIM">
@@ -79,7 +79,7 @@
   <p>
     💻 <strong>官网：</strong><a href="https://cherryim.com">CherryIM</a> |
     📝 <strong>启动文档：</strong><a href="docs/project_guide.md">环境配置及其启动教程</a> |
-    ☕️ <strong>服务端：</strong><a href="https://github.com/HuLaSpark2/CherryIM-Server">GitHub</a> / <a href="https://gitee.com/HuLaSpark2/CherryIM-Server">Gitee</a> |
+    ☕️ <strong>服务端：</strong><a href="https://github.com/justwangweimin/cherryim-server">GitHub</a> / <a href="https://github.com/justwangweimin/cherryim-server">Gitee</a> |
     💬 <strong>微信：</strong><code>cy2439646234</code>
   </p>
 </div>
@@ -285,7 +285,7 @@ CherryIM 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时�
   <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=podium&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
 </a>
 
-<!-- <a href="https://github.com/HuLaSpark/HuLa/graphs/contributors">
+<!-- <a href="https://github.com/justwangweimin/cherryim/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=CherryIM/CherryIM" />
 </a> -->
 
@@ -298,9 +298,9 @@ CherryIM 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时�
 
 ```bash
 # 克隆项目
-git clone https://gitee.com/HuLaSpark/HuLa.git
+git clone https://github.com/justwangweimin/cherryim.git
 或者
-git clone https://github.com/HuLaSpark/HuLa.git
+git clone https://github.com/justwangweimin/cherryim.git
 
 # 进入项目目录
 cd CherryIM
@@ -445,7 +445,7 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
 
 > 📝 **温馨提示**
 > 该名单为手动更新，如果您已赞助但未在列表中，请联系我们：
-> 🐛 [GitHub Issue](https://github.com/HuLaSpark/HuLa/issues) | 📧 邮箱: `2439646234@qq.com` | 💬 微信: `cy2439646234`
+> 🐛 [GitHub Issue](https://github.com/justwangweimin/cherryim/issues) | 📧 邮箱: `2439646234@qq.com` | 💬 微信: `cy2439646234`
 
   <br>
 </div>
