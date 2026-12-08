@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="350px" height="150px" src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/public/cherryim.png"/>
+  <img width="350px" height="150px" src="cherryim.png"/>
 </p>
 
 <p align="center">一款基于Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时通讯系统</p>
@@ -18,16 +18,7 @@
 <div align="center">
   <p>
     <a href="https://github.com/justwangweimin/cherryim/stargazers">
-      <img src="https://github.com/justwangweimin/cherryim/badge/star.svg?theme=gvp" alt="Gitee Stars">
-    </a>
-    <a href="https://github.com/justwangweimin/cherryim/stargazers">
-      <img src="https://img.shields.io/github/stars/CherryimSpark/CherryIM?style=social" alt="GitHub Stars">
-    </a>
-    <a href="https://gitcode.com/CherryIM/CherryIM">
-      <img src="https://gitcode.com/CherryIM/CherryIM/star/badge.svg" alt="GitCode Stars">
-    </a>
-    <a href="https://gitcode.com/CherryIM/CherryIM">
-      <img src="https://atomgit.com/CherryIM/CherryIM/star/2025top.svg" alt="2025百大开源项目">
+      <img src="https://img.shields.io/github/stars/justwangweimin/cherryim?style=social" alt="GitHub Stars">
     </a>
   </p>
 </div>
@@ -36,17 +27,14 @@
 
 <div align="center">
   <p>
-    <a href="https://deepwiki.com/CherryIM/CherryIM">
+    <a href="https://deepwiki.com/justwangweimin/cherryim">
       <img src="https://deepwiki.com/badge.svg" alt="DeepWiki">
-    </a>
-    <a href="https://app.fossa.com/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM?ref=badge_shield">
-      <img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM.svg?type=shield" alt="FOSSA Status">
     </a>
     <a href="https://www.bestpractices.dev/zh-CN/projects/9692">
       <img src="https://bestpractices.coreinfrastructure.org/projects/9692/badge" alt="CII Best Practices">
     </a>
     <a href="https://cherryim.com">
-      <img src="../../public/cherryim-badge.svg" alt="CherryIM">
+      <img src="cherryim-badge.svg" alt="CherryIM">
     </a>
     <a href="https://discord.gg/WhSkvhNEeE">
       <img src="https://img.shields.io/badge/-Discord-5865F2?logo=discord&logoColor=white&labelColor=555555" alt="Discord">
@@ -131,36 +119,11 @@ CherryIM 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时�
 </div>
 
 <div align="center">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-1.webp" alt="img2-1" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-2.webp" alt="img2-2" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-3.webp" alt="img2-3" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-4.webp" alt="img2-4" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-5.webp" alt="img2-5" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-6.webp" alt="img2-6" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-7.webp" alt="img2-7" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-8.webp" alt="img2-8" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-9.webp" alt="img2-9" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-10.webp" alt="img2-10" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-11.webp" alt="img2-11" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-12.webp" alt="img2-12" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-13.webp" alt="img2-13" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-14.webp" alt="img2-14" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img2-15.webp" alt="img2-15" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
 </div>
 
 <br/>
 
 <div align="center">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img.png" alt="img-主界面" width="280" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img_1.png" alt="img-聊天对话" width="280" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img_2.png" alt="img-联系人" width="280" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img_3.png" alt="img-设置界面" width="280" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img_4.png" alt="消息功能" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img_5.png" alt="主题切换" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img_6.png" alt="表情包" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img_7.png" alt="群聊管理" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img_8.png" alt="个人设置" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img_9.png" alt="文件传输" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
 </div>
 
 <div align="center">
@@ -168,13 +131,6 @@ CherryIM 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时�
 </div>
 
 <div align="center">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img3-1.webp" alt="img3-1" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img3-2.webp" alt="img3-2" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img3-3.webp" alt="img3-3" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img3-4.webp" alt="img3-4" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img3-5.webp" alt="img3-5" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img3-6.webp" alt="img3-6" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img3-7.webp" alt="img3-6" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
 </div>
 
 <br>
@@ -322,7 +278,6 @@ pnpm run tauri:build
 #### 1. 打开 "系统设置" - "安全性与隐私"，如图勾选：允许 "任何来源" 下载的 App 运行：
 
 <div align="center">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/img_10.png" alt="img_10.png" />
 </div>
 
 #### 2. 如果还报错，请在终端执行以下命令解决：
@@ -357,8 +312,6 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
 <p><em>如果您觉得 CherryIM 对您有帮助，欢迎赞助支持，您的支持是我们不断前进的动力！</em></p>
 
 <div>
- <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/zs.jpg" height="240" alt="WeChat Code">
-  <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/zfb.png" height="240" alt="Alipay Code">
 </div>
 
 <br>
@@ -374,9 +327,6 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
   <p><em>使用 CherryIM 移动端扫码加入下方 Issues 群，第一时间反馈问题与建议。</em></p>
 
   <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-    <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/wx.png" width="260" height="340" alt="微信群二维码">
-    <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/qq.jpg" width="260" height="340" alt="QQ群二维码">
-    <img src="https://raw.gitcode.com/CherryIM/CherryIM/files/master/preview/CherryIM-QR.png" width="315" height="315" alt="CherryIM Issues 群二维码">
   </div>
 </div>
 
