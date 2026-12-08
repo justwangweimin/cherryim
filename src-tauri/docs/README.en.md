@@ -217,22 +217,6 @@ CherryIM is an instant messaging system built with Tauri, Vite 7, Vue 3, and Typ
 
 ## 👏 Thanks to all Contributors!
 
-<a href="https://openomy.com/CherryIM/CherryIM" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=bubble&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
-</a>
-
-<br/>
-
-<a href="https://openomy.com/CherryIM/CherryIM" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=list&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
-</a>
-
-<br/>
-
-<a href="https://openomy.com/CherryIM/CherryIM" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=podium&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
-</a>
-
 <!-- <a href="https://github.com/justwangweimin/cherryim/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=CherryIM/CherryIM" />
 </a> -->

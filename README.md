@@ -225,28 +225,6 @@ CherryIM 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时�
 
 ## 👏 感谢以下贡献者们！
 
-<a href="https://openomy.com/CherryIM/CherryIM" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=bubble&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
-</a>
-
-<br/>
-
-<a href="https://openomy.com/CherryIM/CherryIM" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=list&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
-</a>
-
-<br/>
-
-<a href="https://openomy.com/CherryIM/CherryIM" target="_blank" style="display: block; width: 100%;" align="center">
-  <img src="https://openomy.com/svg?repo=CherryIM/CherryIM&chart=podium&latestMonth=12" target="_blank" alt="Contribution Leaderboard" style="display: block; width: 100%;" />
-</a>
-
-<!-- <a href="https://github.com/justwangweimin/cherryim/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=CherryIM/CherryIM" />
-</a> -->
-
-<br/>
-
 > [!NOTE]
 > 特别感谢 [@dennis9486](https://github.com/dennis9486) 贡献的截图功能初版实现，代码位于 `src/components/common/Screenshot.vue`，为提升桌面端体验打下基础。
 
