@@ -379,33 +379,47 @@ const handleFileOpen = async () => {
 
 // 图片选择（只能选择图片类型）
 const handleImageOpen = async () => {
-  const selected = await open({
-    multiple: true,
-    filters: [
-      {
-        name: 'Images',
-        extensions: ['jpeg', 'jpg', 'png', 'gif', 'webp', 'bmp', 'svg']
-      }
-    ]
-  })
-
-  if (selected && Array.isArray(selected)) {
-    // 并行处理所有图片文件
-    const imagePromises = selected.map(async (path) => {
-      const fileData = await readFile(path)
-      const fileName = extractFileName(path)
-      const mimeType = getMimeTypeFromExtension(fileName)
-
-      const blob = new Blob([new Uint8Array(fileData)], { type: mimeType })
-      return new File([blob], fileName, { type: mimeType })
+  try {
+    const selected = await open({
+      multiple: true,
+      filters: [
+        {
+          name: 'Images',
+          extensions: ['jpeg', 'jpg', 'png', 'gif', 'webp', 'bmp', 'svg']
+        }
+      ]
     })
 
-    const files = await Promise.all(imagePromises)
+    console.log('[ChatFooter] 图片选择结果:', JSON.stringify(selected))
 
-    // 将所有图片插入到输入框
-    for (const file of files) {
-      await imgPaste(file, MsgInputRef.value.messageInputDom)
+    if (selected && Array.isArray(selected)) {
+      // 并行处理所有图片文件
+      const imagePromises = selected.map(async (path) => {
+        let fileData: Uint8Array
+        try {
+          fileData = await readFile(path)
+        } catch (e) {
+          console.error('[ChatFooter] 读取图片文件失败:', path, e)
+          throw new Error(`读取文件失败: ${path} - ${String(e)}`)
+        }
+        const fileName = extractFileName(path)
+        const mimeType = getMimeTypeFromExtension(fileName)
+
+        const blob = new Blob([new Uint8Array(fileData)], { type: mimeType })
+        return new File([blob], fileName, { type: mimeType })
+      })
+
+      const files = await Promise.all(imagePromises)
+
+      // 将所有图片插入到输入框
+      for (const file of files) {
+        await imgPaste(file, MsgInputRef.value.messageInputDom)
+        console.log('[ChatFooter] 图片已插入输入框:', file.name, file.size, 'bytes')
+      }
     }
+  } catch (error) {
+    console.error('[ChatFooter] 发送图片流程失败:', error)
+    window.$message?.error?.(`图片处理失败: ${String(error)}`)
   }
 }
 

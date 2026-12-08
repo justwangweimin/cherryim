@@ -77,11 +77,13 @@ export const useCommon = () => {
           console.log(`cache file saved: ${fullPath}, written: ${e.target.result.byteLength} bytes`)
           resolve(fullPath)
         } catch (error) {
+          console.error(`[saveCacheFile] 缓存文件失败: ${fullPath}`, error)
           reject(error)
         }
       }
 
       cacheReader.onerror = (error) => {
+        console.error('[saveCacheFile] FileReader 读取失败', error)
         reject(error)
       }
 
@@ -680,6 +682,7 @@ export const useCommon = () => {
    * @param dom 输入框dom
    */
   const imgPaste = async (file: any, dom: HTMLElement) => {
+    console.log('[imgPaste] 开始处理图片:', file?.name ?? file, file?.size ?? '', 'dom:', !!dom)
     // 如果file是blob URL格式
     if (typeof file === 'string' && file.startsWith('blob:')) {
       const url = file.replace('blob:', '') // 移除blob:前缀
@@ -721,7 +724,14 @@ export const useCommon = () => {
     }
 
     //缓存文件
-    const cachePath = await saveCacheFile(file, 'img')
+    let cachePath: string
+    try {
+      cachePath = await saveCacheFile(file, 'img')
+    } catch (error) {
+      console.error('[imgPaste] 缓存图片失败:', error)
+      window.$message?.error?.(`图片处理失败: ${String(error)}`)
+      return
+    }
 
     // 原有的File对象处理逻辑
     const reader = new FileReader()
