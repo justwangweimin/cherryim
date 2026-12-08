@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img width="350px" height="150px" src="public/cherryim.png"/>
+  <img width="350px" height="150px" src="cherryim.png"/>
 </p>
 
 <p align="center">An instant messaging system built with Tauri, Vite 7, Vue 3, and TypeScript</p>
@@ -20,16 +20,7 @@
 <div align="center">
   <p>
     <a href="https://github.com/justwangweimin/cherryim/stargazers">
-      <img src="https://github.com/justwangweimin/cherryim/badge/star.svg?theme=gvp" alt="Gitee Stars">
-    </a>
-    <a href="https://github.com/justwangweimin/cherryim/stargazers">
-      <img src="https://img.shields.io/github/stars/CherryIM/CherryIM?style=social" alt="GitHub Stars">
-    </a>
-    <a href="https://gitcode.com/CherryIM/CherryIM">
-      <img src="https://gitcode.com/CherryIM/CherryIM/star/badge.svg" alt="GitCode Stars">
-    </a>
-    <a href="https://gitcode.com/CherryIM/CherryIM">
-      <img src="https://atomgit.com/CherryIM/CherryIM/star/2025top.svg" alt="2025 Top 100 Open Source Projects">
+      <img src="https://img.shields.io/github/stars/justwangweimin/cherryim?style=social" alt="GitHub Stars">
     </a>
   </p>
 </div>
@@ -38,17 +29,14 @@
 
 <div align="center">
   <p>
-    <a href="https://deepwiki.com/CherryIM/CherryIM">
-      <img src="https://img.shields.io/badge/DeepWiki-Explore-1848A0?logo=readthedocs&logoColor=white" alt="DeepWiki">
-    </a>
-    <a href="https://app.fossa.com/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM?ref=badge_shield">
-      <img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM.svg?type=shield" alt="FOSSA Status">
+    <a href="https://deepwiki.com/justwangweimin/cherryim">
+      <img src="https://deepwiki.com/badge.svg" alt="DeepWiki">
     </a>
     <a href="https://www.bestpractices.dev/en/projects/9692">
       <img src="https://bestpractices.coreinfrastructure.org/projects/9692/badge" alt="CII Best Practices">
     </a>
     <a href="https://cherryim.com">
-      <img src="public/cherryim-badge.svg" alt="CherryIM">
+      <img src="cherryim-badge.svg" alt="CherryIM">
     </a>
     <a href="https://discord.gg/WhSkvhNEeE">
       <img src="https://img.shields.io/badge/-Discord-5865F2?logo=discord&logoColor=white&labelColor=555555" alt="Discord">
@@ -81,7 +69,7 @@
     💻 <strong>Website:</strong><a href="https://cherryim.com">CherryIM</a> |
     📝 <strong>document：</strong><a href="docs/project_guide.md">Configuration and Tutorials</a> |
     ☕️ <strong>Server:</strong><a href="https://github.com/justwangweimin/cherryim-server">GitHub</a> / <a href="https://github.com/justwangweimin/cherryim-server">Gitee</a> |
-    💬 <strong>WeChat:</strong><code>cy2439646234</code>
+    💬 <strong>WeChat:</strong><code>18605111525</code>
   </p>
 </div>
 
@@ -126,45 +114,17 @@ CherryIM is an instant messaging system built with Tauri, Vite 7, Vue 3, and Typ
   <h3>🎨 Interface Showcase</h3>
 </div>
 
-<details>
-<summary>Expand to view interface screenshots</summary>
-
 <!-- Main Interface -->
 <div align="center">
   <h4>PC interface display, there are other functions not in the introduction screenshot, please download your own experience</h4>
 </div>
 
 <div align="center">
-  <img src="preview/img2-1.webp" alt="img2-1" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-2.webp" alt="img2-2" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-3.webp" alt="img2-3" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-4.webp" alt="img2-4" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-5.webp" alt="img2-5" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-6.webp" alt="img2-6" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-7.webp" alt="img2-7" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-8.webp" alt="img2-8" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-9.webp" alt="img2-9" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-10.webp" alt="img2-10" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-11.webp" alt="img2-11" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-12.webp" alt="img2-12" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-13.webp" alt="img2-13" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-14.webp" alt="img2-14" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-15.webp" alt="img2-15" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
 </div>
 
 <br/>
 
 <div align="center">
-  <img src="preview/img.png" alt="img-main" width="280" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img_1.png" alt="img-conversation" width="280" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img_2.png" alt="img-contacts" width="280" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img_3.png" alt="img-settings" width="280" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img_4.png" alt="Message Features" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="preview/img_5.png" alt="Theme Switching" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="preview/img_6.png" alt="Emojis" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="preview/img_7.png" alt="Group Management" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="preview/img_8.png" alt="Personal Settings" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="preview/img_9.png" alt="File Transfer" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
 </div>
 
 <div align="center">
@@ -172,19 +132,9 @@ CherryIM is an instant messaging system built with Tauri, Vite 7, Vue 3, and Typ
 </div>
 
 <div align="center">
-  <img src="preview/img3-1.webp" alt="img3-1" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img3-2.webp" alt="img3-2" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img3-3.webp" alt="img3-3" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img3-4.webp" alt="img3-4" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img3-5.webp" alt="img3-5" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img3-6.webp" alt="img3-6" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img3-7.webp" alt="img3-6" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
 </div>
 
 <br>
-
-
-</details>
 
 ## ✨ Features
 
@@ -247,7 +197,6 @@ CherryIM is an instant messaging system built with Tauri, Vite 7, Vue 3, and Typ
 | 📺 | Dedicated Media Viewer | ![Completed](https://img.shields.io/badge/✅-Completed-008080?style=flat&labelColor=e6f7f7&color=008080) |
 | 📁 | File Upload (Qiniu Cloud) | ![Completed](https://img.shields.io/badge/✅-Completed-008080?style=flat&labelColor=e6f7f7&color=008080) |
 | 🔄 | Auto-update System | ![Completed](https://img.shields.io/badge/✅-Completed-008080?style=flat&labelColor=e6f7f7&color=008080) |
-| 🌍 | i18n support | ![In Progress](https://img.shields.io/badge/98%25-In%20Progress-f0ad4e?style=flat&labelColor=faf3e6&color=f0ad4e) |
 
 ### 🌐 Cross-platform Support
 | Feature | Description | Status |
@@ -260,30 +209,11 @@ CherryIM is an instant messaging system built with Tauri, Vite 7, Vue 3, and Typ
 | 🧠 | AI Chat Assistant | ![Completed](https://img.shields.io/badge/✅-Completed-008080?style=flat&labelColor=e6f7f7&color=008080) |
 | 🔌 | Multi-platform AI Support | ![Completed](https://img.shields.io/badge/✅-Completed-008080?style=flat&labelColor=e6f7f7&color=008080) |
 
-## App Upgrade Sponsors
+## App Upgrade Sponsor
 
-### UpgradeLink
-
-<p align="center">
-  <a href="https://www.toolsetlink.com"><img src="https://github.com/user-attachments/assets/6b84fb0f-3f1d-44b5-9932-2298bc999d8d" alt="UpgradeLink" width="360" /></a>
-</p>
-
-<p align="center">UpgradeLink is an update platform for Tauri apps, helping desktop app developers publish and deliver version updates.</p>
-
----
-
-### Infistar.cc
-
-<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-banner-en.jpg" alt="CherryIM × Infistar.cc" width="100%" /></a>
-
-<p align="center"><strong>Claude, GPT, Gemini, Grok, DeepSeek &amp; more with one key, at a fraction of official prices</strong><br />
-💥 Up to 99% off　·　✅ 100% genuine official models　·　⚡ 1,000+ routes with automatic failover<br />
-🧩 200+ models from 16 brands　·　🏆 Recommended by 100+ open-source projects, up to 100k+ stars<br />
-🎯 Try multiple providers in CherryIM AI Chat with one key<br />
-🎁 <a href="https://infistar.cc/register?aff=R5GA55AM&amp;ref_source=link">CherryIM users: sign up for CNY 5 credit</a></p>
-
-> **Sponsored · AI Chat recommendation (disabled by default)**<br>
-> [Infistar.cc | Use Claude, GPT, Gemini &amp; more with one key. Sign up for CNY 5 in credit](https://infistar.cc/register?aff=R5GA55AM&ref_source=link)
+<a href="https://www.toolsetlink.com">
+  <img height="54" alt="UpgradeLink" src="https://github.com/user-attachments/assets/6b84fb0f-3f1d-44b5-9932-2298bc999d8d" />
+</a>
 
 ## 👏 Thanks to all Contributors!
 
@@ -340,7 +270,6 @@ Downloading installation packages from the web may show a damaged package prompt
 #### 1. Open "System Settings" - "Security & Privacy", check as shown: Allow apps downloaded from "Anywhere" to run:
 
 <div align="center">
-  <img src="preview/img_10.png" alt="img_10.png" />
 </div>
 
 #### 2. If errors persist, execute the following commands in Terminal:
@@ -374,8 +303,6 @@ Execute **pnpm run commit** to invoke _git commit_ interaction, complete informa
 <p><em>If you find CherryIM helpful, welcome to sponsor and support us. Your support is our motivation to keep moving forward!</em></p>
 
 <div>
- <img src="preview/zs.jpg" height="240" alt="WeChat Code">
-  <img src="preview/zfb.png" height="240" alt="Alipay Code">
 </div>
 
 <br>
@@ -391,9 +318,6 @@ Execute **pnpm run commit** to invoke _git commit_ interaction, complete informa
   <p><em>Use the CherryIM mobile app to scan the Issues group QR code below and share feedback anytime.</em></p>
 
   <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-    <img src="preview/wx.png" width="260" height="340" alt="WeChat Group QR Code">
-    <img src="preview/qq.jpg" width="260" height="340" alt="QQ Group QR Code">
-    <img src="preview/CherryIM-QR.png" width="315" height="315" alt="CherryIM Issues Group QR Code">
   </div>
 </div>
 
@@ -458,7 +382,7 @@ Execute **pnpm run commit** to invoke _git commit_ interaction, complete informa
 
   > 📝 **Friendly Reminder**
   > This list is manually updated. If you have sponsored but are not listed, please contact us:
-  > 🐛 [GitHub Issue](https://github.com/justwangweimin/cherryim/issues) | 📧 Email: `2439646234@qq.com` | 💬 WeChat: `cy2439646234`
+  > 🐛 [GitHub Issue](https://github.com/justwangweimin/cherryim/issues) | 📧 Email: `2439646234@qq.com` | 💬 WeChat: `18605111525`
 
   <br>
 </div>

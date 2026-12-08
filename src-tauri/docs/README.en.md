@@ -69,7 +69,7 @@
     💻 <strong>Website:</strong><a href="https://cherryim.com">CherryIM</a> |
     📝 <strong>document：</strong><a href="docs/project_guide.md">Configuration and Tutorials</a> |
     ☕️ <strong>Server:</strong><a href="https://github.com/justwangweimin/cherryim-server">GitHub</a> / <a href="https://github.com/justwangweimin/cherryim-server">Gitee</a> |
-    💬 <strong>WeChat:</strong><code>cy2439646234</code>
+    💬 <strong>WeChat:</strong><code>18605111525</code>
   </p>
 </div>
 
@@ -382,7 +382,7 @@ Execute **pnpm run commit** to invoke _git commit_ interaction, complete informa
 
   > 📝 **Friendly Reminder**
   > This list is manually updated. If you have sponsored but are not listed, please contact us:
-  > 🐛 [GitHub Issue](https://github.com/justwangweimin/cherryim/issues) | 📧 Email: `2439646234@qq.com` | 💬 WeChat: `cy2439646234`
+  > 🐛 [GitHub Issue](https://github.com/justwangweimin/cherryim/issues) | 📧 Email: `2439646234@qq.com` | 💬 WeChat: `18605111525`
 
   <br>
 </div>

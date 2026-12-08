@@ -68,7 +68,7 @@
     💻 <strong>官网：</strong><a href="https://cherryim.com">CherryIM</a> |
     📝 <strong>启动文档：</strong><a href="docs/project_guide.md">环境配置及其启动教程</a> |
     ☕️ <strong>服务端：</strong><a href="https://github.com/justwangweimin/cherryim-server">GitHub</a> / <a href="https://github.com/justwangweimin/cherryim-server">Gitee</a> |
-    💬 <strong>微信：</strong><code>cy2439646234</code>
+    💬 <strong>微信：</strong><code>18605111525</code>
   </p>
 </div>
 
@@ -395,7 +395,7 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
 
 > 📝 **温馨提示**
 > 该名单为手动更新，如果您已赞助但未在列表中，请联系我们：
-> 🐛 [GitHub Issue](https://github.com/justwangweimin/cherryim/issues) | 📧 邮箱: `2439646234@qq.com` | 💬 微信: `cy2439646234`
+> 🐛 [GitHub Issue](https://github.com/justwangweimin/cherryim/issues) | 📧 邮箱: `2439646234@qq.com` | 💬 微信: `18605111525`
 
   <br>
 </div>

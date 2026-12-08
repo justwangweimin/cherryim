@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="350px" height="150px" src="public/cherryim.png"/>
+  <img width="350px" height="150px" src="cherryim.png"/>
 </p>
 
 <p align="center">一款基于Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时通讯系统</p>
@@ -18,16 +18,7 @@
 <div align="center">
   <p>
     <a href="https://github.com/justwangweimin/cherryim/stargazers">
-      <img src="https://github.com/justwangweimin/cherryim/badge/star.svg?theme=gvp" alt="Gitee Stars">
-    </a>
-    <a href="https://github.com/justwangweimin/cherryim/stargazers">
-      <img src="https://img.shields.io/github/stars/CherryIM/CherryIM?style=social" alt="GitHub Stars">
-    </a>
-    <a href="https://gitcode.com/CherryIM/CherryIM">
-      <img src="https://gitcode.com/CherryIM/CherryIM/star/badge.svg" alt="GitCode Stars">
-    </a>
-    <a href="https://gitcode.com/CherryIM/CherryIM">
-      <img src="https://atomgit.com/CherryIM/CherryIM/star/2025top.svg" alt="2025百大开源项目">
+      <img src="https://img.shields.io/github/stars/justwangweimin/cherryim?style=social" alt="GitHub Stars">
     </a>
   </p>
 </div>
@@ -36,17 +27,14 @@
 
 <div align="center">
   <p>
-    <a href="https://deepwiki.com/CherryIM/CherryIM">
-      <img src="https://img.shields.io/badge/DeepWiki-Explore-1848A0?logo=readthedocs&logoColor=white" alt="DeepWiki">
-    </a>
-    <a href="https://app.fossa.com/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM?ref=badge_shield">
-      <img src="https://app.fossa.com/api/projects/git%2Bgithub.com%2FCherryIM%2FCherryIM.svg?type=shield" alt="FOSSA Status">
+    <a href="https://deepwiki.com/justwangweimin/cherryim">
+      <img src="https://deepwiki.com/badge.svg" alt="DeepWiki">
     </a>
     <a href="https://www.bestpractices.dev/zh-CN/projects/9692">
       <img src="https://bestpractices.coreinfrastructure.org/projects/9692/badge" alt="CII Best Practices">
     </a>
     <a href="https://cherryim.com">
-      <img src="public/cherryim-badge.svg" alt="CherryIM">
+      <img src="cherryim-badge.svg" alt="CherryIM">
     </a>
     <a href="https://discord.gg/WhSkvhNEeE">
       <img src="https://img.shields.io/badge/-Discord-5865F2?logo=discord&logoColor=white&labelColor=555555" alt="Discord">
@@ -80,7 +68,7 @@
     💻 <strong>官网：</strong><a href="https://cherryim.com">CherryIM</a> |
     📝 <strong>启动文档：</strong><a href="docs/project_guide.md">环境配置及其启动教程</a> |
     ☕️ <strong>服务端：</strong><a href="https://github.com/justwangweimin/cherryim-server">GitHub</a> / <a href="https://github.com/justwangweimin/cherryim-server">Gitee</a> |
-    💬 <strong>微信：</strong><code>cy2439646234</code>
+    💬 <strong>微信：</strong><code>18605111525</code>
   </p>
 </div>
 
@@ -99,14 +87,14 @@
 
 ## 🌐 支持平台
 
-| 平台    | 支持版本                                                              |
-| ------- | --------------------------------------------------------------------- |
-| Windows | Windows 10, Windows 11                                                |
-| macOS   | macOS 10.5+ Mac26已支持                                               |
-| Linux   | Ubuntu 22.0+                                                          |
+| 平台    | 支持版本                             |
+| ------- | ------------------------------------ |
+| Windows | Windows 10, Windows 11               |
+| macOS   | macOS 10.5+ Mac26已支持               |
+| Linux   | Ubuntu 22.0+                         |
 | iOS     | iOS 9.0+ (iOS26 真机已支持， Tauri不支持Intel芯片在ios26模拟器上运行) |
-| Android | Android 12+ (SDK30+)                                                  |
-| Web     | ⚠️暂不支持(需要自定义移除对桌面功能)                                  |
+| Android | Android 12+ (SDK30+)                 |
+| Web     | ⚠️暂不支持(需要自定义移除对桌面功能) |
 
 ## 📝 项目介绍
 
@@ -125,45 +113,17 @@ CherryIM 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时�
   <h3>🎨 界面展示</h3>
 </div>
 
-<details>
-<summary>展开查看界面效果图</summary>
-
 <!-- 主界面展示 -->
 <div align="center">
-  <h4>PC端界面展示，有其他功能未在介绍截图内，请自行下载体验 🙏</h4>
+  <h4>PC端界面展示，有其他功能未在介绍截图内，请自行下载体验</h4>
 </div>
 
 <div align="center">
-  <img src="preview/img2-1.webp" alt="img2-1" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-2.webp" alt="img2-2" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-3.webp" alt="img2-3" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-4.webp" alt="img2-4" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-5.webp" alt="img2-5" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-6.webp" alt="img2-6" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-7.webp" alt="img2-7" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-8.webp" alt="img2-8" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-9.webp" alt="img2-9" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-10.webp" alt="img2-10" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-11.webp" alt="img2-11" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-12.webp" alt="img2-12" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-13.webp" alt="img2-13" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-14.webp" alt="img2-14" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img2-15.webp" alt="img2-15" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
 </div>
 
 <br/>
 
 <div align="center">
-  <img src="preview/img.png" alt="img-主界面" width="280" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img_1.png" alt="img-聊天对话" width="280" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img_2.png" alt="img-联系人" width="280" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img_3.png" alt="img-设置界面" width="280" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img_4.png" alt="消息功能" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="preview/img_5.png" alt="主题切换" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="preview/img_6.png" alt="表情包" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="preview/img_7.png" alt="群聊管理" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="preview/img_8.png" alt="个人设置" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
-  <img src="preview/img_9.png" alt="文件传输" width="280" style="border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 6px;">
 </div>
 
 <div align="center">
@@ -171,19 +131,9 @@ CherryIM 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时�
 </div>
 
 <div align="center">
-  <img src="preview/img3-1.webp" alt="img3-1" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img3-2.webp" alt="img3-2" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img3-3.webp" alt="img3-3" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img3-4.webp" alt="img3-4" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img3-5.webp" alt="img3-5" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img3-6.webp" alt="img3-6" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
-  <img src="preview/img3-7.webp" alt="img3-6" width="220" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin: 8px;">
 </div>
 
 <br>
-
-
-</details>
 
 ## ✨ 功能特性
 
@@ -240,19 +190,18 @@ CherryIM 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时�
 
 ### 🛠️ 系统功能
 
-| 功能 | 描述             | 状态                                                                                                  |
-| ---- | ---------------- | ----------------------------------------------------------------------------------------------------- |
-| 🪟   | 多窗口管理       | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)        |
-| 🔔   | 系统托盘通知     | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)        |
-| 📷   | 图片查看器       | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)        |
-| ✂️   | 截图功能         | ![进行中](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)      |
-| 🎙️   | 语音通话         | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)        |
-| 🎥   | 视频通话         | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)        |
-| ⌨️   | 全局快捷键管理   | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)        |
-| 📺   | 独立媒体查看器   | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)        |
-| 📁   | 文件上传(七牛云) | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)        |
-| 🔄   | 自动更新系统     | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)        |
-| 🌍   | i18n 支持        | ![进行中](https://img.shields.io/badge/98%25-进行中-f0ad4e?style=flat&labelColor=faf3e6&color=f0ad4e) |
+| 功能 | 描述             | 状态                                                                                             |
+| ---- | ---------------- | ------------------------------------------------------------------------------------------------ |
+| 🪟   | 多窗口管理       | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)   |
+| 🔔   | 系统托盘通知     | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)   |
+| 📷   | 图片查看器       | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)   |
+| ✂️   | 截图功能         | ![进行中](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080) |
+| 🎙️   | 语音通话         | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)   |
+| 🎥   | 视频通话         | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)   |
+| ⌨️   | 全局快捷键管理   | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)   |
+| 📺   | 独立媒体查看器   | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)   |
+| 📁   | 文件上传(七牛云) | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)   |
+| 🔄   | 自动更新系统     | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080)   |
 
 ### 🌐 跨平台支持
 
@@ -263,35 +212,16 @@ CherryIM 是一款基于 Tauri、Vite 7、Vue 3 和 TypeScript 构建的即时�
 
 ### 🤖 AI 集成
 
-| 功能 | 描述           | 状态                                                                                           |
-| ---- | -------------- | ---------------------------------------------------------------------------------------------- |
+| 功能 | 描述           | 状态                                                                                               |
+| ---- | -------------- | -------------------------------------------------------------------------------------------------- |
 | 🧠   | AI 聊天助手    | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080) |
 | 🔌   | 多平台 AI 支持 | ![完成](https://img.shields.io/badge/✅-完成-008080?style=flat&labelColor=e6f7f7&color=008080) |
 
 ## 应用升级赞助商
 
-### UpgradeLink
-
-<p align="center">
-  <a href="https://www.toolsetlink.com"><img src="https://github.com/user-attachments/assets/6b84fb0f-3f1d-44b5-9932-2298bc999d8d" alt="UpgradeLink" width="360" /></a>
-</p>
-
-<p align="center">UpgradeLink 是面向 Tauri 应用的升级平台，为桌面应用提供版本发布与更新支持。</p>
-
----
-
-### Infistar.cc
-
-<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-banner-zh.jpg" alt="CherryIM × Infistar.cc 无限星河" width="100%" /></a>
-
-<p align="center"><strong>Claude、GPT、Gemini、Grok、DeepSeek 等，一个 Key，官方价的零头</strong><br />
-💥 低至官方 0.1 折，省 99%　·　✅ 官方纯血模型　·　⚡ 上千线路自动切换<br />
-🧩 200+ 个模型、16 个品牌　·　🏆 100+ 开源项目推荐，最高 10 万+ Star<br />
-🎯 在 CherryIM AI 聊天里用一个 Key 体验多家模型<br />
-🎁 <a href="https://infistar.cc/register?aff=R5GA55AM&amp;ref_source=link">CherryIM 用户专属：注册即送人民币 5 元</a></p>
-
-> **Sponsored · AI 聊天推荐（默认不配置）**<br>
-> [Infistar.cc｜一个 Key 用 Claude、GPT、Gemini 等模型，注册领人民币 5 元](https://infistar.cc/register?aff=R5GA55AM&ref_source=link)
+<a href="https://www.toolsetlink.com">
+  <img height="54" alt="UpgradeLink" src="https://github.com/user-attachments/assets/6b84fb0f-3f1d-44b5-9932-2298bc999d8d" />
+</a>
 
 ## 👏 感谢以下贡献者们！
 
@@ -348,7 +278,6 @@ pnpm run tauri:build
 #### 1. 打开 "系统设置" - "安全性与隐私"，如图勾选：允许 "任何来源" 下载的 App 运行：
 
 <div align="center">
-  <img src="preview/img_10.png" alt="img_10.png" />
 </div>
 
 #### 2. 如果还报错，请在终端执行以下命令解决：
@@ -383,8 +312,6 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
 <p><em>如果您觉得 CherryIM 对您有帮助，欢迎赞助支持，您的支持是我们不断前进的动力！</em></p>
 
 <div>
- <img src="preview/zs.jpg" height="240" alt="WeChat Code">
-  <img src="preview/zfb.png" height="240" alt="Alipay Code">
 </div>
 
 <br>
@@ -400,9 +327,6 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
   <p><em>使用 CherryIM 移动端扫码加入下方 Issues 群，第一时间反馈问题与建议。</em></p>
 
   <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-    <img src="preview/wx.png" width="260" height="340" alt="微信群二维码">
-    <img src="preview/qq.jpg" width="260" height="340" alt="QQ群二维码">
-    <img src="preview/CherryIM-QR.png" width="315" height="315" alt="CherryIM Issues 群二维码">
   </div>
 </div>
 
@@ -421,24 +345,24 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
 
 ### 🏆 金牌赞助者 (￥100+)
 
-| 💝 日期    | 👤 赞助者         | 💰 金额 | 🏷️ 平台                                                                                              |
-| ---------- | ----------------- | ------- | ---------------------------------------------------------------------------------------------------- |
-| 2025-12-13 | **M（PiDAOLab）** | `¥500`  | ![微信转账](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-11-12 | **星**            | `¥500`  | ![微信转账](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-09-03 | **烛火**          | `¥500`  | ![微信转账](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-09-05 | **Orion**         | `¥200`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-10-24 | **唐勇（伏威）**  | `¥200`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-08-26 | **唐勇**          | `¥200`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-04-25 | **上官俊斌**      | `¥200`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-05-27 | **临安居士**      | `¥188`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-04-20 | **姜兴(Simon)**   | `¥188`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-02-17 | **禾硕**          | `¥168`  | ![支付宝赞赏](https://img.shields.io/badge/支付宝赞赏-1677FF?style=flat&logo=alipay&logoColor=white) |
-| 2025-10-16 | **xx豪**          | `¥101`  | ![支付宝赞赏](https://img.shields.io/badge/支付宝赞赏-1677FF?style=flat&logo=alipay&logoColor=white) |
+| 💝 日期    | 👤 赞助者        | 💰 金额 | 🏷️ 平台                                                                                              |
+| ---------- | ---------------- | ------- | ---------------------------------------------------------------------------------------------------- |
+| 2025-12-13 | **M（PiDAOLab）**           | `¥500`  | ![微信转账](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white) 
+| 2025-11-12 | **星**           | `¥500`  | ![微信转账](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-09-03 | **烛火**         | `¥500`  | ![微信转账](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-09-05 | **Orion**        | `¥200`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-10-24 | **唐勇（伏威）** | `¥200`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-08-26 | **唐勇**         | `¥200`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-04-25 | **上官俊斌**     | `¥200`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-05-27 | **临安居士**     | `¥188`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-04-20 | **姜兴(Simon)**  | `¥188`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-02-17 | **禾硕**         | `¥168`  | ![支付宝赞赏](https://img.shields.io/badge/支付宝赞赏-1677FF?style=flat&logo=alipay&logoColor=white) |
+| 2025-10-16 | **xx豪**         | `¥101`  | ![支付宝赞赏](https://img.shields.io/badge/支付宝赞赏-1677FF?style=flat&logo=alipay&logoColor=white) |
 | 2025-12-25 | **三愿**          | `¥100`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-10-15 | **兵**            | `¥100`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-08-13 | **zhongjing**     | `¥100`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-07-15 | **粉兔**          | `¥100`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
-| 2025-02-8  | **Boom....**      | `¥100`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-10-15 | **兵**           | `¥100`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-08-13 | **zhongjing**    | `¥100`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-07-15 | **粉兔**         | `¥100`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-02-8  | **Boom....**     | `¥100`  | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
 
 ### 🥈 银牌赞助者 (￥50-99)
 
@@ -460,7 +384,7 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
 
 | 💝 日期    | 👤 赞助者      | 💰 金额 | 🏷️ 平台                                                                                              |
 | ---------- | -------------- | ------- | ---------------------------------------------------------------------------------------------------- |
-| 2025-11-15 | **云鹏**       | `¥20`   | ![微信转账](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
+| 2025-11-15 | **云鹏**       | `¥20`   | ![微信转账](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white) |
 | 2025-08-12 | **\*持**       | `¥20`   | ![支付宝赞赏](https://img.shields.io/badge/支付宝赞赏-1677FF?style=flat&logo=alipay&logoColor=white) |
 | 2025-06-03 | **洪流**       | `¥20`   | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
 | 2025-05-27 | **刘启成**     | `¥20`   | ![微信赞赏](https://img.shields.io/badge/微信赞赏-07C160?style=flat&logo=wechat&logoColor=white)     |
@@ -471,7 +395,7 @@ sudo xattr -r -d com.apple.quarantine /Applications/应用名称.app
 
 > 📝 **温馨提示**
 > 该名单为手动更新，如果您已赞助但未在列表中，请联系我们：
-> 🐛 [GitHub Issue](https://github.com/justwangweimin/cherryim/issues) | 📧 邮箱: `2439646234@qq.com` | 💬 微信: `cy2439646234`
+> 🐛 [GitHub Issue](https://github.com/justwangweimin/cherryim/issues) | 📧 邮箱: `2439646234@qq.com` | 💬 微信: `18605111525`
 
   <br>
 </div>

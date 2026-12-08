@@ -159,57 +159,76 @@ const ensureInitStarted = (blockInit: boolean) => {
 // 修改异步组件的加载配置
 const AsyncLeft = defineAsyncComponent({
   loader: async () => {
-    const blockInit = shouldBlockInitialRender.value
-    const initTask = ensureInitStarted(blockInit)
-    await maybeDelayForInitialRender()
-    loadingText.value = t('home.loading.left_panel')
-    const comp = await import('./left/index.vue')
-    loadingPercentage.value = 33
-    if (blockInit) {
-      await initTask
+    try {
+      const blockInit = shouldBlockInitialRender.value
+      const initTask = ensureInitStarted(blockInit)
+      await maybeDelayForInitialRender()
+      loadingText.value = t('home.loading.left_panel')
+      const comp = await import('./left/index.vue')
+      loadingPercentage.value = 33
+      if (blockInit) {
+        await initTask
+      }
+      return comp
+    } catch (error) {
+      // 首次同步失败不应让闪屏永久卡住：记录后继续渲染（数据可能不完整）
+      console.error('[layout] 左侧面板加载或首次同步失败:', error)
+      return (await import('./left/index.vue').catch(() => ({ default: { render: () => null } }))) as any
+    } finally {
+      markAsyncLoaded()
     }
-    markAsyncLoaded()
-    return comp
   }
 })
 
 const AsyncCenter = defineAsyncComponent({
   loader: async () => {
-    const blockInit = shouldBlockInitialRender.value
-    const initTask = ensureInitStarted(blockInit)
-    await import('./left/index.vue')
-    loadingText.value = t('home.loading.data')
-    const comp = await import('./center/index.vue')
-    loadingPercentage.value = 66
-    if (blockInit) {
-      await initTask
+    try {
+      const blockInit = shouldBlockInitialRender.value
+      const initTask = ensureInitStarted(blockInit)
+      await import('./left/index.vue')
+      loadingText.value = t('home.loading.data')
+      const comp = await import('./center/index.vue')
+      loadingPercentage.value = 66
+      if (blockInit) {
+        await initTask
+      }
+      return comp
+    } catch (error) {
+      console.error('[layout] 中间面板加载或首次同步失败:', error)
+      return (await import('./center/index.vue').catch(() => ({ default: { render: () => null } }))) as any
+    } finally {
+      markAsyncLoaded()
     }
-    markAsyncLoaded()
-    return comp
   }
 })
 
 const AsyncRight = defineAsyncComponent({
   loader: async () => {
-    const blockInit = shouldBlockInitialRender.value
-    const initTask = ensureInitStarted(blockInit)
-    await maybeDelayForInitialRender()
-    await import('./center/index.vue')
-    loadingText.value = t('home.loading.right_panel')
-    const comp = await import('./right/index.vue')
-    loadingPercentage.value = 100
-    if (blockInit) {
-      await initTask
+    try {
+      const blockInit = shouldBlockInitialRender.value
+      const initTask = ensureInitStarted(blockInit)
+      await maybeDelayForInitialRender()
+      await import('./center/index.vue')
+      loadingText.value = t('home.loading.right_panel')
+      const comp = await import('./right/index.vue')
+      loadingPercentage.value = 100
+      if (blockInit) {
+        await initTask
+      }
+
+      // 在组件加载完成后，使用nextTick等待DOM更新
+      nextTick(() => {
+        // 发送事件通知聊天框组件滚动到底部
+        useMitt.emit(MittEnum.CHAT_SCROLL_BOTTOM)
+      })
+
+      return comp
+    } catch (error) {
+      console.error('[layout] 右侧面板加载或首次同步失败:', error)
+      return (await import('./right/index.vue').catch(() => ({ default: { render: () => null } }))) as any
+    } finally {
+      markAsyncLoaded()
     }
-    markAsyncLoaded()
-
-    // 在组件加载完成后，使用nextTick等待DOM更新
-    nextTick(() => {
-      // 发送事件通知聊天框组件滚动到底部
-      useMitt.emit(MittEnum.CHAT_SCROLL_BOTTOM)
-    })
-
-    return comp
   }
 })
 
