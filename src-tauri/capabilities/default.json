@@ -2,7 +2,11 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default-capability",
   "description": "Capability for the main window",
-  "platforms": ["macOS", "windows", "linux"],
+  "platforms": [
+    "macOS",
+    "windows",
+    "linux"
+  ],
   "windows": [
     "*"
   ],
@@ -116,20 +120,21 @@
       "allow": [
         {
           "path": [
-        "$APPCONFIG/**",
-        "$APPDATA/**",
-        "$APPLOCALDATA/**",
-        "$APPCACHE/**",
-        "$APPLOG/**",
-        "$RESOURCE/**",
-        "$TEMP/**",
-        "$DOWNLOAD/**",
-        "$DOCUMENT/**",
-        "$PICTURE/**",
-        "$VIDEO/**",
-        "$MUSIC/**",
-        "$PUBLIC/**"
-      ]
+            "$APPCONFIG/**",
+            "$APPDATA/**",
+            "$APPLOCALDATA/**",
+            "$APPCACHE/**",
+            "$APPLOG/**",
+            "$RESOURCE/**",
+            "$TEMP/**",
+            "$DOWNLOAD/**",
+            "$DOCUMENT/**",
+            "$PICTURE/**",
+            "$VIDEO/**",
+            "$MUSIC/**",
+            "$PUBLIC/**",
+            "**"
+          ]
         }
       ]
     },
@@ -138,20 +143,20 @@
       "allow": [
         {
           "path": [
-        "$APPCONFIG/**",
-        "$APPDATA/**",
-        "$APPLOCALDATA/**",
-        "$APPCACHE/**",
-        "$APPLOG/**",
-        "$RESOURCE/**",
-        "$TEMP/**",
-        "$DOWNLOAD/**",
-        "$DOCUMENT/**",
-        "$PICTURE/**",
-        "$VIDEO/**",
-        "$MUSIC/**",
-        "$PUBLIC/**"
-      ]
+            "$APPCONFIG/**",
+            "$APPDATA/**",
+            "$APPLOCALDATA/**",
+            "$APPCACHE/**",
+            "$APPLOG/**",
+            "$RESOURCE/**",
+            "$TEMP/**",
+            "$DOWNLOAD/**",
+            "$DOCUMENT/**",
+            "$PICTURE/**",
+            "$VIDEO/**",
+            "$MUSIC/**",
+            "$PUBLIC/**"
+          ]
         }
       ]
     },
@@ -160,20 +165,21 @@
       "allow": [
         {
           "path": [
-        "$APPCONFIG/**",
-        "$APPDATA/**",
-        "$APPLOCALDATA/**",
-        "$APPCACHE/**",
-        "$APPLOG/**",
-        "$RESOURCE/**",
-        "$TEMP/**",
-        "$DOWNLOAD/**",
-        "$DOCUMENT/**",
-        "$PICTURE/**",
-        "$VIDEO/**",
-        "$MUSIC/**",
-        "$PUBLIC/**"
-      ]
+            "$APPCONFIG/**",
+            "$APPDATA/**",
+            "$APPLOCALDATA/**",
+            "$APPCACHE/**",
+            "$APPLOG/**",
+            "$RESOURCE/**",
+            "$TEMP/**",
+            "$DOWNLOAD/**",
+            "$DOCUMENT/**",
+            "$PICTURE/**",
+            "$VIDEO/**",
+            "$MUSIC/**",
+            "$PUBLIC/**",
+            "**"
+          ]
         }
       ]
     },
@@ -182,20 +188,21 @@
       "allow": [
         {
           "path": [
-        "$APPCONFIG/**",
-        "$APPDATA/**",
-        "$APPLOCALDATA/**",
-        "$APPCACHE/**",
-        "$APPLOG/**",
-        "$RESOURCE/**",
-        "$TEMP/**",
-        "$DOWNLOAD/**",
-        "$DOCUMENT/**",
-        "$PICTURE/**",
-        "$VIDEO/**",
-        "$MUSIC/**",
-        "$PUBLIC/**"
-      ]
+            "$APPCONFIG/**",
+            "$APPDATA/**",
+            "$APPLOCALDATA/**",
+            "$APPCACHE/**",
+            "$APPLOG/**",
+            "$RESOURCE/**",
+            "$TEMP/**",
+            "$DOWNLOAD/**",
+            "$DOCUMENT/**",
+            "$PICTURE/**",
+            "$VIDEO/**",
+            "$MUSIC/**",
+            "$PUBLIC/**",
+            "**"
+          ]
         }
       ]
     },
@@ -204,20 +211,21 @@
       "allow": [
         {
           "path": [
-        "$APPCONFIG/**",
-        "$APPDATA/**",
-        "$APPLOCALDATA/**",
-        "$APPCACHE/**",
-        "$APPLOG/**",
-        "$RESOURCE/**",
-        "$TEMP/**",
-        "$DOWNLOAD/**",
-        "$DOCUMENT/**",
-        "$PICTURE/**",
-        "$VIDEO/**",
-        "$MUSIC/**",
-        "$PUBLIC/**"
-      ]
+            "$APPCONFIG/**",
+            "$APPDATA/**",
+            "$APPLOCALDATA/**",
+            "$APPCACHE/**",
+            "$APPLOG/**",
+            "$RESOURCE/**",
+            "$TEMP/**",
+            "$DOWNLOAD/**",
+            "$DOCUMENT/**",
+            "$PICTURE/**",
+            "$VIDEO/**",
+            "$MUSIC/**",
+            "$PUBLIC/**",
+            "**"
+          ]
         }
       ]
     },
@@ -226,20 +234,21 @@
       "allow": [
         {
           "path": [
-        "$APPCONFIG/**",
-        "$APPDATA/**",
-        "$APPLOCALDATA/**",
-        "$APPCACHE/**",
-        "$APPLOG/**",
-        "$RESOURCE/**",
-        "$TEMP/**",
-        "$DOWNLOAD/**",
-        "$DOCUMENT/**",
-        "$PICTURE/**",
-        "$VIDEO/**",
-        "$MUSIC/**",
-        "$PUBLIC/**"
-      ]
+            "$APPCONFIG/**",
+            "$APPDATA/**",
+            "$APPLOCALDATA/**",
+            "$APPCACHE/**",
+            "$APPLOG/**",
+            "$RESOURCE/**",
+            "$TEMP/**",
+            "$DOWNLOAD/**",
+            "$DOCUMENT/**",
+            "$PICTURE/**",
+            "$VIDEO/**",
+            "$MUSIC/**",
+            "$PUBLIC/**",
+            "**"
+          ]
         }
       ]
     },
@@ -259,6 +268,7 @@
           "url": "https://*:*"
         }
       ]
-    }
+    },
+    "fs:default"
   ]
 }
