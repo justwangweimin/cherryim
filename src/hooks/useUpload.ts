@@ -1,4 +1,5 @@
 import { Channel, invoke } from '@tauri-apps/api/core'
+import { error as logError } from '@tauri-apps/plugin-log'
 import { BaseDirectory, stat, writeFile } from '@tauri-apps/plugin-fs'
 import { fetch } from '@tauri-apps/plugin-http'
 import { createEventHook } from '@vueuse/core'
@@ -101,8 +102,10 @@ export const useUpload = () => {
     const safeFileName = file.name.replace(/[\\/]/g, '_')
     const tempPath = `temp-upload-${Date.now()}-${safeFileName}`
 
+    logError(`[upload] 开始写临时文件: ${tempPath}, size=${file.size}, type=${contentType}, baseDir=${baseDirName}`)
     try {
       await writeFile(tempPath, file.stream(), { baseDir })
+      logError(`[upload] 临时文件写入成功: ${tempPath}`)
 
       const onProgress = new Channel<{ progressTotal: number; total: number }>()
       let lastProgress = -1
@@ -114,6 +117,7 @@ export const useUpload = () => {
           trigger('progress')
         }
       }
+      logError(`[upload] 调用 Rust upload_file_put, url=${targetUrl.slice(0, 120)}`)
 
       await invoke(TauriCommand.UPLOAD_FILE_PUT, {
         url: targetUrl,
@@ -122,6 +126,10 @@ export const useUpload = () => {
         headers: { 'Content-Type': contentType },
         onProgress
       })
+      logError(`[upload] Rust upload_file_put 成功`)
+    } catch (error) {
+      logError(`[upload] 上传失败: ${String(error)}, stack=${(error as Error)?.stack ?? ''}`)
+      throw error
     } finally {
       await removeTempFile(tempPath, { baseDir, silent: true })
     }
@@ -502,6 +510,7 @@ export const useUpload = () => {
           return result
         }
       } catch (error) {
+        logError(`[upload] QINIU凭证/上传失败: ${String(error)}, stack=${(error as Error)?.stack ?? ''}`)
         console.error('获取上传凭证失败:', error)
         await trigger('fail')
       }
@@ -526,6 +535,7 @@ export const useUpload = () => {
         return { downloadUrl: presign.downloadUrl }
       } catch (error) {
         isUploading.value = false
+        logError(`[upload] MINIO上传失败: ${String(error)}, stack=${(error as Error)?.stack ?? ''}`)
         console.error('MinIO 上传失败:', error)
         await trigger('fail')
       }
