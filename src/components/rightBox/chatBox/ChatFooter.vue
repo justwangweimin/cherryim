@@ -371,10 +371,22 @@ watch(emojiShow, (newValue) => {
 
 // 文件选择（不限制类型）
 const handleFileOpen = async () => {
-  const filesData = await FileUtil.openAndCopyFile()
-  if (!filesData) return
-  // 使用processFiles方法进行文件类型验证
-  await processFiles(filesData.files, MsgInputRef.value.messageInputDom, MsgInputRef.value?.showFileModal)
+  try {
+    const filesData = await FileUtil.openAndCopyFile()
+    console.log('[ChatFooter] 文件选择结果:', JSON.stringify(filesData?.files?.map((f: any) => f.name)))
+    if (!filesData) return
+    if (!MsgInputRef.value) {
+      console.error('[ChatFooter] MsgInputRef 未就绪')
+      window.$message?.error?.('输入框未就绪，请稍后重试')
+      return
+    }
+    // 使用processFiles方法进行文件类型验证
+    await processFiles(filesData.files, MsgInputRef.value.messageInputDom, MsgInputRef.value?.showFileModal)
+    console.log('[ChatFooter] processFiles 完成')
+  } catch (error) {
+    console.error('[ChatFooter] 文件处理失败:', error)
+    window.$message?.error?.(`文件处理失败: ${String(error)}`)
+  }
 }
 
 // 图片选择（只能选择图片类型）

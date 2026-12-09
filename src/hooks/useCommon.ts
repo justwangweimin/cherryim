@@ -879,54 +879,70 @@ export const useCommon = () => {
     resetCallback?: () => void
   ) => {
     if (!files) return
+    console.log(
+      '[processFiles] 收到文件:',
+      files.length,
+      files.map((f) => f.name)
+    )
 
-    // 检查文件数量
-    if (files.length > LimitEnum.COM_COUNT) {
-      window.$message.warning(`一次性只能上传${LimitEnum.COM_COUNT}个文件或图片`)
-      return
-    }
-
-    // 分类文件：图片 or 其他文件
-    const imageFiles: UploadFile[] = []
-    const otherFiles: UploadFile[] = []
-
-    for (const file of files) {
-      // 检查文件大小
-      const fileSizeInMB = file.size / 1024 / 1024
-      if (fileSizeInMB > 500) {
-        window.$message.warning(`文件 ${file.name} 超过500MB`)
-        continue
+    try {
+      // 检查文件数量
+      if (files.length > LimitEnum.COM_COUNT) {
+        window.$message.warning(`一次性只能上传${LimitEnum.COM_COUNT}个文件或图片`)
+        return
       }
 
-      const mimeType = file.type || ''
-      const extension = getFileExtension(file.name)
-      const isImage =
-        (mimeType.startsWith('image/') || SUPPORTED_IMAGE_EXTENSIONS.includes(extension as any)) &&
-        extension !== 'svg' &&
-        !mimeType.includes('svg')
+      // 分类文件：图片 or 其他文件
+      const imageFiles: UploadFile[] = []
+      const otherFiles: UploadFile[] = []
 
-      if (isImage) imageFiles.push(file)
-      else otherFiles.push(file)
-    }
+      for (const file of files) {
+        // 检查文件大小
+        const fileSizeInMB = file.size / 1024 / 1024
+        if (fileSizeInMB > 500) {
+          window.$message.warning(`文件 ${file.name} 超过500MB`)
+          continue
+        }
 
-    // 处理图片文件（直接插入输入框）
-    for (const file of imageFiles) {
-      if (isPathUploadFile(file)) {
-        const fileData = await readFile(file.path)
-        const fileObj = new File([fileData], file.name, { type: file.type })
-        await imgPaste(fileObj, dom)
-      } else {
-        await imgPaste(file, dom)
+        const mimeType = file.type || ''
+        const extension = getFileExtension(file.name)
+        const isImage =
+          (mimeType.startsWith('image/') || SUPPORTED_IMAGE_EXTENSIONS.includes(extension as any)) &&
+          extension !== 'svg' &&
+          !mimeType.includes('svg')
+
+        if (isImage) imageFiles.push(file)
+        else otherFiles.push(file)
       }
-    }
 
-    // 处理其他文件（显示弹窗）
-    if (otherFiles.length > 0 && showFileModal) {
-      showFileModal(otherFiles)
-    }
+      console.log('[processFiles] 分类: 图片', imageFiles.length, '其他', otherFiles.length)
 
-    // 执行重置回调
-    resetCallback?.()
+      // 处理图片文件（直接插入输入框）
+      for (const file of imageFiles) {
+        if (isPathUploadFile(file)) {
+          const fileData = await readFile(file.path)
+          const fileObj = new File([fileData], file.name, { type: file.type })
+          await imgPaste(fileObj, dom)
+        } else {
+          await imgPaste(file, dom)
+        }
+      }
+
+      // 处理其他文件（显示弹窗）
+      if (otherFiles.length > 0 && showFileModal) {
+        console.log('[processFiles] 显示文件弹窗')
+        showFileModal(otherFiles)
+      } else if (otherFiles.length > 0 && !showFileModal) {
+        console.error('[processFiles] showFileModal 未提供，无法显示文件弹窗')
+        window.$message?.error?.('文件弹窗未就绪')
+      }
+
+      // 执行重置回调
+      resetCallback?.()
+    } catch (error) {
+      console.error('[processFiles] 处理失败:', error)
+      window.$message?.error?.(`文件处理失败: ${String(error)}`)
+    }
   }
 
   return {
