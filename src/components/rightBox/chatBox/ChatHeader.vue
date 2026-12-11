@@ -392,6 +392,8 @@ const { isOnline, statusIcon, statusTitle, hasCustomState } = useOnlineStatus(ch
 const shouldShowDeleteFriend = computed(() => {
   const session = activeItem.value
   if (!session || session.type === RoomTypeEnum.GROUP) return false
+  // 好友列表还没成功拉到过时，不能据此判定为非好友（否则启动瞬间会误报“好友状态异常”）
+  if (!contactStore.hasLoadedContactList) return true
   return contactStore.contactsList.some((item) => item.uid === session.detailId)
 })
 const groupUserList = computed(() => groupStore.userList)

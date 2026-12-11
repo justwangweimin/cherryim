@@ -217,6 +217,7 @@
 <script setup lang="ts">
 import { open } from '@tauri-apps/plugin-dialog'
 import { readFile } from '@tauri-apps/plugin-fs'
+import { error as logError } from '@tauri-apps/plugin-log'
 import { FOOTER_HEIGHT, MAX_FOOTER_HEIGHT, MIN_FOOTER_HEIGHT } from '@/common/constants'
 import LocationModal from '@/components/rightBox/location/LocationModal.vue'
 import { MittEnum, MobilePanelStateEnum, MsgEnum, RoomTypeEnum } from '@/enums'
@@ -359,6 +360,8 @@ const isFriend = computed(() => {
   if (!isSingleChat.value) return true
   const target = detailId.value
   if (!target) return false
+  // 好友列表尚未成功加载（如启动时网络不通）时按好友处理，避免误判
+  if (!contactStore.hasLoadedContactList) return true
   return contactStore.contactsList.some((contact: FriendItem) => contact.uid === target)
 })
 
@@ -384,6 +387,9 @@ const handleFileOpen = async () => {
     await processFiles(filesData.files, MsgInputRef.value.messageInputDom, MsgInputRef.value?.showFileModal)
     console.log('[ChatFooter] processFiles 完成')
   } catch (error) {
+    logError(
+      `[ChatFooter.handleFileOpen] 文件处理失败: ${String(error)}, name=${(error as Error)?.name ?? ''}, stack=${(error as Error)?.stack ?? ''}`
+    )
     console.error('[ChatFooter] 文件处理失败:', error)
     window.$message?.error?.(`文件处理失败: ${String(error)}`)
   }

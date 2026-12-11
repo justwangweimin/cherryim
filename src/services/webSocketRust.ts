@@ -95,6 +95,8 @@ class ListenerController {
 
 class RustWebSocketClient {
   private listenerController: ListenerController = new ListenerController()
+  /** 最近一次因连接恢复而刷新好友列表的时间，避免短时间重复请求 */
+  private lastContactListRefreshAt = 0
 
   constructor() {
     info('[RustWS] Rust WebSocket 客户端初始化')
@@ -246,6 +248,28 @@ class RustWebSocketClient {
    */
   public async setupBusinessMessageListeners(): Promise<void> {
     const contactStore = useContactStore()
+
+    // 连接恢复后补拉好友列表。
+    // 启动瞬间网络未就绪时，好友列表请求会失败，contactsList 保持为空，
+    // 聊天窗口就会把所有单聊误判为「你们还不是好友关系」且长期不恢复。
+    this.listenerController.add(
+      await listen<WebSocketEvent>('websocket-event', (event) => {
+        const payload = event.payload
+        if (!payload || String(payload.type ?? '').toLowerCase() !== 'connectionstatechanged') return
+        if (String(payload.state ?? '').toUpperCase() !== ConnectionState.CONNECTED) return
+
+        const isReconnection = Boolean(payload.isReconnection ?? payload.is_reconnection)
+        // 首次连接时若列表已加载成功则无需重复请求；重连成功后强制刷新一次
+        if (!isReconnection && contactStore.hasLoadedContactList) return
+
+        const now = Date.now()
+        if (now - this.lastContactListRefreshAt < 10000) return
+        this.lastContactListRefreshAt = now
+
+        info('[RustWS] 连接已恢复，重新拉取好友列表')
+        void contactStore.getContactList(true)
+      })
+    )
     this.listenerController.add(
       await listen('ws-login-success', (event: any) => {
         info('登录成功')

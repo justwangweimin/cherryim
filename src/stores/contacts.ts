@@ -33,6 +33,13 @@ export const useContactStore = defineStore(StoresEnum.CONTACTS, () => {
   const applyPageOptions = ref({ isLast: false, cursor: '', pageNo: 1 })
 
   /**
+   * 好友列表是否已成功从服务端加载过。
+   * 只有为 true 时，contactsList 为空才能判定为“确实不是好友”；
+   * 为 false 表示列表尚未拉到（如启动时网络不通），此时不能据此判定非好友。
+   */
+  const hasLoadedContactList = ref(false)
+
+  /**
    * 获取联系人列表
    * @param isFresh 是否刷新列表，true则重新加载，false则加载更多
    */
@@ -59,8 +66,12 @@ export const useContactStore = defineStore(StoresEnum.CONTACTS, () => {
       }
       contactsOptions.value.cursor = data.cursor
       contactsOptions.value.isLast = data.isLast
+      hasLoadedContactList.value = true
     } catch (error) {
       console.error('获取联系人列表失败:', error)
+      // 请求失败时重置分页状态，保证后续可以再次完整拉取（否则会被 isLast 误判成“已加载完”）
+      contactsOptions.value.isLast = false
+      contactsOptions.value.cursor = ''
     } finally {
       contactsOptions.value.isLoading = false
     }
@@ -223,6 +234,7 @@ export const useContactStore = defineStore(StoresEnum.CONTACTS, () => {
     requestFriendsList.value = []
     contactsOptions.value = { isLast: false, isLoading: false, cursor: '' }
     applyPageOptions.value = { isLast: false, cursor: '', pageNo: 1 }
+    hasLoadedContactList.value = false
   }
 
   return {
@@ -233,6 +245,7 @@ export const useContactStore = defineStore(StoresEnum.CONTACTS, () => {
     requestFriendsList,
     contactsOptions,
     applyPageOptions,
+    hasLoadedContactList,
     onDeleteFriend,
     onHandleInvite,
     deleteContact,

@@ -1097,6 +1097,8 @@ export const useChatMain = (isHistoryMode = false, options: UseChatMainOptions =
     const contactStore = useContactStore()
     const userStore = useUserStore()
     const myUid = userStore.userInfo!.uid
+    // 好友列表尚未成功加载时无法判断，按好友处理，避免功能被误拦截
+    if (!contactStore.hasLoadedContactList) return true
     const isFriend = contactStore.contactsList.some((item) => item.uid === uid)
     return type === 'friend' ? isFriend && uid !== myUid : isFriend || uid === myUid
   }

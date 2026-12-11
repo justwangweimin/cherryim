@@ -502,12 +502,14 @@ listen('relogin', async () => {
 })
 
 onBeforeMount(async () => {
-  // 获取最新的未读数
-  await contactStore.getApplyUnReadCount()
-  // 刷新好友申请列表
-  await contactStore.getApplyPage('friend', true)
-  // 刷新好友列表
-  await contactStore.getContactList(true)
+  // 三个请求互相独立：任一失败都不能影响后续（尤其是好友列表）
+  // 之前串行 await，网络未就绪时 getApplyPage 抛错会直接中断，getContactList 从未执行，
+  // 导致 contactsList 恒为空，聊天窗口误报“你们还不是好友关系”。
+  await Promise.allSettled([
+    contactStore.getApplyUnReadCount(),
+    contactStore.getApplyPage('friend', true),
+    contactStore.getContactList(true)
+  ])
 
   // 页面刷新时，如果用户已登录且有当前会话，刷新群成员列表以获取最新的在线状态
   if (userStore.userInfo?.uid && globalStore.currentSessionRoomId) {
