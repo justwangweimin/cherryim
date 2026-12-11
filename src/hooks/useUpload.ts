@@ -757,8 +757,11 @@ export const useUpload = () => {
       } catch (error) {
         isUploading.value = false
         trigger('fail')
+        logError(
+          `[upload.doUpload-default] 文件上传失败: ${String(error)}, stack=${(error as Error)?.stack ?? ''}, path=${path}, url=${uploadUrl}`
+        )
         console.error('文件上传失败:', error)
-        throw new Error('文件上传失败，请重试')
+        throw error instanceof Error ? error : new Error(String(error))
       }
     }
   }

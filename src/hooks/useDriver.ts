@@ -143,10 +143,28 @@ export const useDriver = (steps: DriverStepConfig[], config: DriverConfig = {}):
   }
 
   /**
+   * 过滤掉当前 DOM 中不存在的锚点。
+   * driver.js 在定位不到 element 时会直接抛错，若不拦截会连带中断
+   * 组件 onMounted 的后续逻辑（例如登录窗口的 show()），导致窗口永远不可见。
+   * 例如 .network 锚点在 Windows/Linux 下受 v-if="!isCompatibility()" 控制并不渲染。
+   */
+  const pickAvailableSteps = (): DriverStepConfig[] => {
+    if (typeof document === 'undefined') return steps
+    return steps.filter((step) => {
+      if (!step.element) return false
+      try {
+        return !!document.querySelector(step.element)
+      } catch {
+        return false
+      }
+    })
+  }
+
+  /**
    * 初始化 Driver 实例
    */
-  const initializeDriver = () => {
-    const processedSteps = steps.map(processStep)
+  const initializeDriver = (availableSteps: DriverStepConfig[] = steps) => {
+    const processedSteps = availableSteps.map(processStep)
 
     driverInstance = driver({
       ...mergedConfig,
@@ -156,12 +174,22 @@ export const useDriver = (steps: DriverStepConfig[], config: DriverConfig = {}):
 
   /**
    * 开始引导
+   * 引导属于增强功能，任何异常都不允许影响主流程，因此整体包裹 try/catch。
    */
   const startTour = () => {
-    if (!driverInstance) {
-      initializeDriver()
+    try {
+      const availableSteps = pickAvailableSteps()
+      if (!availableSteps.length) {
+        console.warn('[Driver] 没有可用的引导步骤，跳过引导')
+        guideStore.markGuideCompleted()
+        return
+      }
+      // 每次都按当前 DOM 重建，避免使用定位失败的旧实例
+      initializeDriver(availableSteps)
+      driverInstance?.drive()
+    } catch (error) {
+      console.warn('[Driver] 启动引导失败:', error)
     }
-    driverInstance?.drive()
   }
 
   /**

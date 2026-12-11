@@ -1,6 +1,6 @@
 import { WebviewWindow } from '@tauri-apps/api/webviewWindow'
 import { BaseDirectory, create, exists, mkdir, readFile } from '@tauri-apps/plugin-fs'
-import { info } from '@tauri-apps/plugin-log'
+import { info, error as logError } from '@tauri-apps/plugin-log'
 import GraphemeSplitter from 'grapheme-splitter'
 import type { Ref } from 'vue'
 import { LimitEnum, MittEnum, MsgEnum } from '@/enums'
@@ -728,6 +728,9 @@ export const useCommon = () => {
     try {
       cachePath = await saveCacheFile(file, 'img')
     } catch (error) {
+      logError(
+        `[imgPaste] 缓存图片失败: ${String(error)}, name=${(error as Error)?.name ?? ''}, stack=${(error as Error)?.stack ?? ''}`
+      )
       console.error('[imgPaste] 缓存图片失败:', error)
       window.$message?.error?.(`图片处理失败: ${String(error)}`)
       return
@@ -940,6 +943,9 @@ export const useCommon = () => {
       // 执行重置回调
       resetCallback?.()
     } catch (error) {
+      logError(
+        `[processFiles] 处理失败: ${String(error)}, name=${(error as Error)?.name ?? ''}, stack=${(error as Error)?.stack ?? ''}`
+      )
       console.error('[processFiles] 处理失败:', error)
       window.$message?.error?.(`文件处理失败: ${String(error)}`)
     }

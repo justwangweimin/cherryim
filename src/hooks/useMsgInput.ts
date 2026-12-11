@@ -1,4 +1,5 @@
 import { readImage, readText } from '@tauri-apps/plugin-clipboard-manager'
+import { error as logError } from '@tauri-apps/plugin-log'
 import { useDebounceFn } from '@vueuse/core'
 import pLimit from 'p-limit'
 import { storeToRefs } from 'pinia'
@@ -842,7 +843,7 @@ export const useMsgInput = (messageInputDom: Ref) => {
         payload: {
           id: tempMsgId,
           roomId: targetRoomId,
-          msgType: MsgEnum.FILE,
+          msgType: messageStrategy.msgType ?? MsgEnum.FILE,
           body: messageBody
         }
       })
@@ -864,7 +865,7 @@ export const useMsgInput = (messageInputDom: Ref) => {
     }
 
     const msg = {
-      type: MsgEnum.FILE,
+      type: messageStrategy.msgType ?? MsgEnum.FILE,
       path: file.path,
       fileName: file.name,
       size: file.size,
@@ -917,7 +918,7 @@ export const useMsgInput = (messageInputDom: Ref) => {
         payload: {
           id: tempMsgId,
           roomId: targetRoomId,
-          msgType: MsgEnum.FILE,
+          msgType: messageStrategy.msgType ?? MsgEnum.FILE,
           body: messageBody
         }
       })
@@ -1022,6 +1023,17 @@ export const useMsgInput = (messageInputDom: Ref) => {
   })
 
   /**
+   * 根据文件类型选择对应的消息策略。
+   * 图片必须走 IMAGE 策略，否则消息会被标记成 FILE，渲染成附件卡片而不是缩略图。
+   */
+  const resolveUploadStrategy = (file: UploadFile): any => {
+    const mimeType = ((file as any)?.type || '').toLowerCase()
+    const name = (file?.name || '').toLowerCase()
+    const isImage = mimeType.startsWith('image/') || (!mimeType && /\.(png|jpe?g|gif|webp|bmp|heic)$/.test(name))
+    return isImage ? messageStrategyMap[MsgEnum.IMAGE] : messageStrategyMap[MsgEnum.FILE]
+  }
+
+  /**
    * 发送文件的函数（优化版 - 并发处理，逐个显示）
    * @param files 要发送的文件数组
    */
@@ -1043,7 +1055,6 @@ export const useMsgInput = (messageInputDom: Ref) => {
     })
 
     // 先把「文件消息」占位插入消息列表，避免大文件准备/上传前的空窗期
-    const fileStrategy = messageStrategyMap[MsgEnum.FILE]
     const replyPayload = reply.value.content
       ? {
           body: reply.value.content,
@@ -1054,7 +1065,9 @@ export const useMsgInput = (messageInputDom: Ref) => {
       : undefined
 
     for (const job of jobs) {
-      const tempMsg = fileStrategy.buildMessageType(
+      // 图片走 IMAGE 策略，其余按文件处理，避免图片被渲染成附件卡片
+      const jobStrategy = resolveUploadStrategy(job.file)
+      const tempMsg = jobStrategy.buildMessageType(
         job.tempMsgId,
         {
           url: '',
@@ -1095,10 +1108,10 @@ export const useMsgInput = (messageInputDom: Ref) => {
           }
 
           if (isPathUploadFile(job.file)) {
-            const messageStrategy = messageStrategyMap[MsgEnum.FILE]
+            const messageStrategy = resolveUploadStrategy(job.file)
             await processGenericPathFile(job.file, tempMsgId, messageStrategy, targetRoomId)
           } else {
-            const messageStrategy = messageStrategyMap[MsgEnum.FILE]
+            const messageStrategy = resolveUploadStrategy(job.file)
             await processGenericFile(job.file, tempMsgId, messageStrategy, targetRoomId)
           }
 
@@ -1108,6 +1121,9 @@ export const useMsgInput = (messageInputDom: Ref) => {
           }
         } catch (error) {
           console.error(`${job.file.name} 发送失败:`, error)
+          logError(
+            `[sendFile] ${job.file.name} 发送失败: ${String(error)}, name=${(error as Error)?.name ?? ''}, stack=${(error as Error)?.stack ?? ''}`
+          )
 
           // 失败 - 更新队列和消息状态
           if (job.fileId) {

@@ -71,6 +71,7 @@
 <script setup lang="ts">
 import { CallTypeEnum, RoomTypeEnum } from '@/enums'
 import { UploaderFileListItem } from 'vant'
+import { invoke } from '@tauri-apps/api/core'
 import router from '@/router'
 import { useGlobalStore } from '@/stores/global'
 
@@ -141,7 +142,7 @@ const uploadFileList = ref<
   }[]
 >([])
 
-const afterReadFile = (fileList: UploaderFileListItem | UploaderFileListItem[]) => {
+const afterReadFile = async (fileList: UploaderFileListItem | UploaderFileListItem[]) => {
   const imageTypes = ['image/jpeg', 'image/png', 'image/gif']
   const files = Array.isArray(fileList) ? fileList : [fileList]
 
@@ -161,7 +162,8 @@ const afterReadFile = (fileList: UploaderFileListItem | UploaderFileListItem[]) 
       continue
     }
 
-    selectedFiles.value.push(rawFile)
+    const named = await resolveRealFileName(rawFile)
+    selectedFiles.value.push(named)
     uploadFileList.value.push({
       url: file.url as string,
       status: 'done',
@@ -178,7 +180,24 @@ const afterReadFile = (fileList: UploaderFileListItem | UploaderFileListItem[]) 
   }
 }
 
-const afterReadImage = (fileList: UploaderFileListItem | UploaderFileListItem[]) => {
+/**
+ * Android 系统选择器返回的 File.name 常常只是媒体库 id（如 32.png），
+ * 这里通过原生命令回查真实文件名，让对方看到正常的名字。
+ */
+const resolveRealFileName = async (rawFile: File): Promise<File> => {
+  try {
+    const realName = await invoke<string>('resolve_media_display_name', { fileName: rawFile.name })
+    if (!realName || realName === rawFile.name) {
+      return rawFile
+    }
+    return new File([rawFile], realName, { type: rawFile.type })
+  } catch (error) {
+    console.warn('还原媒体文件名失败:', error)
+    return rawFile
+  }
+}
+
+const afterReadImage = async (fileList: UploaderFileListItem | UploaderFileListItem[]) => {
   const validTypes = ['image/jpeg', 'image/png', 'image/gif']
   const files = Array.isArray(fileList) ? fileList : [fileList]
 
@@ -200,7 +219,8 @@ const afterReadImage = (fileList: UploaderFileListItem | UploaderFileListItem[])
       continue
     }
 
-    selectedFiles.value.push(rawFile)
+    const named = await resolveRealFileName(rawFile)
+    selectedFiles.value.push(named)
     uploadFileList.value.push({
       url: file.url as string,
       status: 'done',

@@ -92,12 +92,12 @@ const useFontOptions = () => {
 
 const langOptions = [
   {
-    label: 'Automatic',
-    value: 'AUTO'
-  },
-  {
     label: '简体中文',
     value: 'zh-CN'
+  },
+  {
+    label: 'Automatic',
+    value: 'AUTO'
   },
   {
     label: 'English',

@@ -36,7 +36,8 @@
     "tap_suffix": "para hablar",
     "recording": "Grabando",
     "processing": "Procesando audio",
-    "error": "Error al grabar"
+    "error": "Error al grabar",
+    "no_audio": "No se capturó audio. Comprueba el permiso del micrófono."
   },
   "call_window": {
     "incoming": "Llamada entrante",

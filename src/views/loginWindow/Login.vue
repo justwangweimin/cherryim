@@ -596,22 +596,18 @@ onBeforeMount(async () => {
 })
 
 onMounted(async () => {
-  // 检查引导状态，只有未完成时才启动引导
-  if (!isGuideCompleted.value) {
-    startTour()
-  }
-
-  // 只有在需要登录的情况下才显示登录窗口
+  // 1) 先把登录窗口显示出来。
+  // 窗口在 tauri.windows.conf.json 中配置为 visible:false，必须由前端主动 show()。
+  // 这里必须放在最前面并独立容错：后续任何一步抛错都不能让窗口永远保持隐藏。
   if (!isJumpDirectly.value) {
-    await getCurrentWebviewWindow().show()
+    try {
+      await getCurrentWebviewWindow().show()
+    } catch (error) {
+      console.error('[Login] 显示登录窗口失败:', error)
+    }
   }
 
-  useMitt.on(WsResponseMessageType.NO_INTERNET, () => {
-    loginDisabled.value = true
-    loginText.value = t('login.status.service_disconnected')
-  })
-
-  // 自动登录时显示自动登录界面并触发登录
+  // 2) 决定登录态（自动登录 / 手动登录），确保界面元素已渲染
   if (login.value.autoLogin) {
     uiState.value = 'auto'
     startAutoLoginCountdown()
@@ -621,12 +617,25 @@ onMounted(async () => {
     loginHistories.length > 0 && giveAccount(loginHistories[0])
   }
 
+  useMitt.on(WsResponseMessageType.NO_INTERNET, () => {
+    loginDisabled.value = true
+    loginText.value = t('login.status.service_disconnected')
+  })
+
   window.addEventListener('click', closeMenu, true)
   window.addEventListener('keyup', enterKey)
   if (isDesktopClient) {
     window.addEventListener('pointerdown', handleAutoLoginActivity, true)
     window.addEventListener('keydown', handleAutoLoginActivity, true)
   }
+
+  // 3) 引导必须等界面状态就绪后再启动，否则锚点元素尚未渲染。
+  // startTour 内部已做异常隔离，失败不影响登录流程。
+  if (!isGuideCompleted.value) {
+    await nextTick()
+    startTour()
+  }
+
   await checkUpdate('login', true)
   timerWorker.postMessage({
     type: 'startTimer',

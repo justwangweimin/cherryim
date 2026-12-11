@@ -14,9 +14,11 @@ import type { Locale } from 'vue-i18n'
 import { useSettingStore } from '../stores/setting'
 import { setDayjsLocale } from '@/utils/ComputedTime'
 
-const i18n = createI18n({
+export const i18n = createI18n({
   legacy: false,
-  locale: ''
+  // 默认简体中文，语言包加载完成前也不应回退到空 key
+  locale: 'zh-CN',
+  fallbackLocale: 'zh-CN'
 })
 
 /**
@@ -116,10 +118,10 @@ function findLocales(lang: string) {
 // 加载语言包并切换语言，确保 lang 被归一化后再加载
 export async function loadLanguage(lang: Locale) {
   const resolvedLang = normalizeLang(lang)
-  if (i18n.global.locale.value === resolvedLang) {
-    return setI18nLanguage(resolvedLang)
-  }
 
+  // 判断依据只能是「语言包是否已加载」，不能用 locale.value 比较：
+  // i18n 实例的 locale 初值与目标语言相同时，语言包其实还没加载过，
+  // 若据此提前返回，会导致所有文案退化成原始 key。
   if (loadedLanguages.includes(resolvedLang)) {
     return setI18nLanguage(resolvedLang)
   }
@@ -154,9 +156,12 @@ export async function loadLanguage(lang: Locale) {
 /**
  * Ensure that pinia is initialized first.
  */
-export const setupI18n = (app: App) => {
+export const setupI18n = async (app: App) => {
   const settingStore = useSettingStore()
 
-  loadLanguage(settingStore.page.lang ?? 'en')
+  // 语言包通过 import.meta.glob 动态导入。必须先加载完再挂载根组件，
+  // 否则组件 setup() 中的 ref(t('...')) 会把原始 key 固化下来，
+  // 之后语言包到位也不会更新（模板中的 t() 是响应式的，所以只有部分文案受影响）。
+  await loadLanguage(settingStore.page.lang ?? 'zh-CN')
   app.use(i18n)
 }

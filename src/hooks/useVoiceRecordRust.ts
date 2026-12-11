@@ -7,14 +7,18 @@ import { isMobile } from '@/utils/PlatformConstants'
 import { UploadSceneEnum } from '../enums'
 import { useUpload } from './useUpload'
 import { removeTempFile } from '@/utils/TempFileManager'
+import { parseWavInfo } from '@/utils/WavUtils'
 
 // 导入worker计时器
 let timerWorker: Worker | null = null
 
+/** 录音失败的原因分类 */
+export type VoiceRecordErrorReason = 'start' | 'stop' | 'empty'
+
 type VoiceRecordRustOptions = {
   onStart?: () => void
   onStop?: (audioBlob: Blob, duration: number, localPath: string) => void
-  onError?: (error: string) => void
+  onError?: (error: string, reason: VoiceRecordErrorReason) => void
 }
 
 export const useVoiceRecordRust = (options: VoiceRecordRustOptions = {}) => {
@@ -27,6 +31,25 @@ export const useVoiceRecordRust = (options: VoiceRecordRustOptions = {}) => {
   const audioMonitor = ref<NodeJS.Timeout | null>(null)
   const timerMsgId = 'voiceRecordTimer' // worker计时器的消息ID
   const { generateHashKey } = useUpload()
+
+  /** 复位所有录音相关状态（计时器、录音标记、计时） */
+  const resetRecordingState = () => {
+    isRecording.value = false
+    recordingTime.value = 0
+    startTime.value = 0
+
+    if (timerWorker) {
+      timerWorker.postMessage({
+        type: 'clearTimer',
+        msgId: timerMsgId
+      })
+    }
+
+    if (audioMonitor.value) {
+      clearInterval(audioMonitor.value)
+      audioMonitor.value = null
+    }
+  }
 
   /** 开始录音 */
   const startRecordingAudio = async () => {
@@ -89,8 +112,9 @@ export const useVoiceRecordRust = (options: VoiceRecordRustOptions = {}) => {
       options.onStart?.()
     } catch (error) {
       console.error('开始录音失败:', error)
-      window.$message?.error('录音失败')
-      options.onError?.('录音失败')
+      // 录音启动失败时必须彻底复位：否则计时器仍在跑、UI 仍显示"正在录音"
+      resetRecordingState()
+      options.onError?.('录音失败', 'start')
     }
   }
 
@@ -102,26 +126,30 @@ export const useVoiceRecordRust = (options: VoiceRecordRustOptions = {}) => {
       // 调用Rust后端停止录音
       const audioPath = await stopRecording()
 
-      isRecording.value = false
-      const duration = (Date.now() - startTime.value) / 1000
+      const elapsed = (Date.now() - startTime.value) / 1000
 
-      // 清理worker定时器
-      if (timerWorker) {
-        timerWorker.postMessage({
-          type: 'clearTimer',
-          msgId: timerMsgId
-        })
-      }
-
-      if (audioMonitor.value) {
-        clearInterval(audioMonitor.value)
-        audioMonitor.value = null
-      }
+      // 停止后立即复位：结束计时、清掉 worker 定时器
+      resetRecordingState()
 
       // 如果有音频文件路径，立即处理并显示录音结果
       if (audioPath) {
         // 读取录音文件
         const audioData = await readFile(audioPath)
+
+        // 校验是否真的录到了声音。
+        // 麦克风不可用时（模拟器无输入设备 / 权限被拒），
+        // 底层只会写出一个文件头而没有任何采样数据，
+        // 若放任通过，就会变成一条"时长 60 秒"的静音语音消息。
+        const wav = parseWavInfo(audioData.buffer as ArrayBuffer)
+        if (!wav.valid || wav.dataBytes <= 0) {
+          console.error('未捕获到音频数据:', wav)
+          await removeTempFile(audioPath, { reason: '删除空录音文件失败' })
+          options.onError?.('未捕获到声音', 'empty')
+          return
+        }
+
+        // 实际时长以采样数据推算为准，避免界面显示的时长与音频对不上
+        const duration = wav.duration > 0 ? wav.duration : elapsed
 
         // 获取原始音频信息
         const originalInfo = await getAudioInfo(audioData.buffer as any)
@@ -150,34 +178,23 @@ export const useVoiceRecordRust = (options: VoiceRecordRustOptions = {}) => {
         // 立即回调显示录音结果，传递压缩后的音频
         options.onStop?.(compressedBlob, duration, audioPath)
 
-        // 异步处理缓存，不阻塞UI更新
-        saveAudioToCache(compressedBlob, duration).catch((error) => {
-          console.error('缓存音频文件失败:', error)
-          // 缓存失败不影响主要功能，只记录错误
-        })
-
-        // 删除原始的wav文件，释放磁盘空间
-        await removeTempFile(audioPath, { reason: '删除原始录音文件失败' })
+        // 异步处理缓存，不阻塞UI更新；缓存完成后用稳定路径再次回调
+        saveAudioToCache(compressedBlob, duration)
+          .catch((error) => {
+            console.error('缓存音频文件失败:', error)
+          })
+          .finally(() => {
+            // 删除原始的wav文件，释放磁盘空间
+            removeTempFile(audioPath, { reason: '删除原始录音文件失败' })
+          })
       }
     } catch (error) {
       console.error('停止录音或压缩失败:', error)
 
-      // 确保录音状态被正确重置
-      isRecording.value = false
+      // 确保录音状态被正确重置（计时、worker 定时器都要清）
+      resetRecordingState()
 
-      // 清理worker定时器
-      if (timerWorker) {
-        timerWorker.postMessage({
-          type: 'clearTimer',
-          msgId: timerMsgId
-        })
-      }
-
-      if (audioMonitor.value) {
-        clearInterval(audioMonitor.value)
-        audioMonitor.value = null
-      }
-      options.onError?.('停止录音失败')
+      options.onError?.('停止录音失败', 'stop')
     }
   }
 
@@ -207,8 +224,8 @@ export const useVoiceRecordRust = (options: VoiceRecordRustOptions = {}) => {
     } catch (error) {
       console.error('取消录音失败:', error)
       // 确保状态被重置
-      isRecording.value = false
-      options.onError?.('取消录音失败')
+      resetRecordingState()
+      options.onError?.('取消录音失败', 'stop')
     }
   }
 
@@ -264,8 +281,10 @@ export const useVoiceRecordRust = (options: VoiceRecordRustOptions = {}) => {
       options.onStop?.(audioBlob, duration, fullPath)
     } catch (error) {
       console.error('保存音频文件失败:', error)
+      // 这里不回调 onError：录音数据本身是有效的，
+      // 只是缓存路径不可用，交给发送前的存在性校验兜底。
       window.$message?.error('音频保存失败')
-      options.onError?.('音频保存失败')
+      throw error
     }
   }
 

@@ -36,7 +36,8 @@
     "tap_suffix": "to speak",
     "recording": "Recording",
     "processing": "Processing audio",
-    "error": "Recording failed"
+    "error": "Recording failed",
+    "no_audio": "No audio captured. Please check microphone permission."
   },
   "call_window": {
     "incoming": "Incoming call",

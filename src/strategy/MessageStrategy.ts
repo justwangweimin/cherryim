@@ -1,4 +1,5 @@
 import { BaseDirectory, readFile, writeFile } from '@tauri-apps/plugin-fs'
+import { error as logError } from '@tauri-apps/plugin-log'
 import DOMPurify from 'dompurify'
 import type { Ref } from 'vue'
 import { AppException } from '@/common/exception.ts'
@@ -692,6 +693,9 @@ class FileMessageStrategyImpl extends AbstractMessageStrategy {
       const result = await this.uploadHook.getUploadAndDownloadUrl(path, uploadOptions)
       return result
     } catch (error) {
+      logError(
+        `[strategy.uploadFile] 获取文件上传链接失败: ${String(error)}, name=${(error as Error)?.name ?? ''}, stack=${(error as Error)?.stack ?? ''}, path=${path}`
+      )
       console.error('获取文件上传链接失败:', error)
       throw new AppException('获取文件上传链接失败，请重试')
     }
@@ -714,6 +718,9 @@ class FileMessageStrategyImpl extends AbstractMessageStrategy {
         return { qiniuUrl: result as string }
       }
     } catch (error) {
+      logError(
+        `[strategy.doUpload] 文件上传失败: ${String(error)}, name=${(error as Error)?.name ?? ''}, stack=${(error as Error)?.stack ?? ''}, path=${path}, uploadUrl=${uploadUrl}`
+      )
       console.error('文件上传失败:', error)
       if (error instanceof AppException) {
         throw error

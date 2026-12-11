@@ -5,7 +5,7 @@
   "identifier": "com.cherryim.app",
   "build": {
     "beforeDevCommand": "pnpm dev",
-    "beforeBuildCommand": "pnpm build",
+    "beforeBuildCommand": "echo skip-frontend-build",
     "frontendDist": "../dist",
     "devUrl": "http://127.0.0.1:5210"
   },

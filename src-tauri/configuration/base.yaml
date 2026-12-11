@@ -1,5 +1,5 @@
 database:
   sqlite_file: db.sqlite
 backend:
-  base_url: http://localhost:18760
+  base_url: http://122.192.110.215:18760
 active_config: local

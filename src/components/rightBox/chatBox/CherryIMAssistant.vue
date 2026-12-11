@@ -1,6 +1,6 @@
 <template>
   <div ref="container" class="assistant-view">
-    <div v-if="props.active && !isReady" class="assistant-view__placeholder">
+    <div v-if="props.active && !isReady && !loadError" class="assistant-view__placeholder">
       <n-progress
         :percentage="loadingProgress"
         :show-indicator="false"
@@ -13,6 +13,16 @@
       <span class="assistant-view__placeholder-text">
         {{ loadingProgress === 0 ? '开始加载模型...' : `模型加载中 ${loadingProgress}%` }}
       </span>
+    </div>
+    <div v-else-if="props.active && loadError" class="assistant-view__placeholder">
+      <n-icon size="28" color="#13987f">
+        <svg class="size-28px color-[--text-color]">
+          <use href="#tips"></use>
+        </svg>
+      </n-icon>
+      <span class="assistant-view__placeholder-text">模型加载失败</span>
+      <span class="assistant-view__placeholder-hint">{{ loadError }}</span>
+      <n-button size="small" secondary strong type="primary" @click="retryLoad">重新加载</n-button>
     </div>
   </div>
 </template>
@@ -57,6 +67,7 @@ const emit = defineEmits<{
 const container = ref<HTMLDivElement | null>(null)
 const isReady = ref(false)
 const loadingProgress = ref(0)
+const loadError = ref('')
 
 const TARGET_SIZE = 1.4
 const LIFT_RATIO = 0.1
@@ -460,12 +471,33 @@ const activate = async () => {
     await ensureScene()
     startLoop()
     isReady.value = true
+    loadError.value = ''
     emit('ready')
   } catch (error) {
+    loadError.value = describeLoadError(error)
+    console.error('[Assistant] 模型加载失败', error)
     emit('error', error)
   } finally {
     activating = false
   }
+}
+
+const describeLoadError = (error: unknown): string => {
+  const raw = error instanceof Error ? error.message : String(error ?? '')
+  if (/404|not found/i.test(raw)) {
+    return '模型资源不可用，请检查模型地址或导入本地模型'
+  }
+  if (/network|failed to fetch|ERR_/i.test(raw)) {
+    return '网络异常，无法获取模型资源'
+  }
+  return raw ? raw.slice(0, 120) : '未知错误'
+}
+
+const retryLoad = async () => {
+  loadError.value = ''
+  loadingProgress.value = 0
+  isReady.value = false
+  await activate()
 }
 
 const deactivate = () => {
@@ -556,5 +588,15 @@ onUnmounted(() => {
   padding-top: 12px;
   font-size: 14px;
   color: var(--text-color);
+}
+
+.assistant-view__placeholder-hint {
+  max-width: 260px;
+  padding: 0 16px;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--text-color);
+  opacity: 0.65;
 }
 </style>

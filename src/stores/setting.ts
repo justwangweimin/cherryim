@@ -62,7 +62,8 @@ export const useSettingStore = defineStore(StoresEnum.SETTING, {
       shadow: true,
       fonts: 'PingFang',
       blur: true,
-      lang: 'AUTO'
+      // 默认简体中文；用户可在设置中改为 AUTO（跟随系统）或其他语言
+      lang: 'zh-CN'
     },
     update: {
       dismiss: ''

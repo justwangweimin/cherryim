@@ -349,7 +349,8 @@ fn setup_logout_listener(app_handle: tauri::AppHandle) {
 #[cfg(mobile)]
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 fn setup_mobile() {
-    splash::show();
+    // splash::show() 移入了下方 .setup() 回调：Android 上 ndk_context 的初始化
+    // 发生在 tao/ndk_glue 创建原生 Activity 之后，在 Builder::run 之前调用会 panic。
     // 创建一个缓存实例
     // let cache: Cache<String, String> = Cache::builder()
     //     // Time to idle (TTI):  30 minutes
@@ -369,6 +370,46 @@ fn setup_mobile() {
                     tracing::warn!("Mobile home webview window not found during setup");
                 }
             }
+            // Tauri 2.x 的 tao 内置了 ndk-glue，不会初始化独立的 ndk-context crate。
+            // oboe/cpal 音频库和 splash 都会调用 ndk_context::android_context()，
+            // 不在这里桥接就会 panic，且因发生在 JNI 边界会直接 SIGABRT。
+            #[cfg(target_os = "android")]
+            {
+                let init_result = std::panic::catch_unwind(|| {
+                    match tauri::tao::platform::android::prelude::main_android_context() {
+                        Some(ctx) => {
+                            tracing::info!(
+                                "[ANDROID] initializing ndk-context from tao context: vm={:?}, activity={:?}",
+                                ctx.java_vm,
+                                ctx.context_jobject
+                            );
+                            // SAFETY: tao 已创建原生 Activity，JavaVM/Activity 指针在进程生命周期内有效；
+                            // 此处只调用一次，早于任何 ndk_context::android_context()。
+                            unsafe {
+                                ndk_context::initialize_android_context(
+                                    ctx.java_vm,
+                                    ctx.context_jobject,
+                                );
+                            }
+                        }
+                        None => {
+                            tracing::warn!(
+                                "[ANDROID] tao main_android_context() unavailable; ndk-context left uninitialized"
+                            );
+                        }
+                    }
+                });
+                if init_result.is_err() {
+                    tracing::warn!("[ANDROID] ndk-context initialization panicked (already initialized?)");
+                }
+            }
+            // 显示启动画面；必须能在 JNI 边界处安全失败。
+            #[cfg(target_os = "android")]
+            {
+                let _ = std::panic::catch_unwind(|| splash::show());
+            }
+            #[cfg(target_os = "ios")]
+            splash::show();
             common_setup(app_handle)?;
             tracing::info!("Mobile application setup completed successfully");
             Ok(())
@@ -440,6 +481,8 @@ fn get_invoke_handlers() -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Se
     use crate::command::user_command::update_user_last_opt_time;
     #[cfg(target_os = "ios")]
     use crate::mobiles::keyboard::set_webview_keyboard_adjustment;
+    #[cfg(mobile)]
+    use crate::mobiles::media_name::resolve_media_display_name;
     #[cfg(mobile)]
     use crate::mobiles::splash::hide_splash_screen;
     use crate::websocket::commands::ws_disconnect;
@@ -541,6 +584,8 @@ fn get_invoke_handlers() -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Se
         set_complete,
         #[cfg(mobile)]
         hide_splash_screen,
+        #[cfg(mobile)]
+        resolve_media_display_name,
         #[cfg(target_os = "ios")]
         set_ios_badge,
         #[cfg(target_os = "ios")]

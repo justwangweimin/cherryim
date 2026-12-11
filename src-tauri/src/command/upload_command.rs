@@ -76,11 +76,18 @@ fn resolve_upload_path(
     path: &str,
     base_dir: Option<&str>,
 ) -> Result<PathBuf, String> {
-    // 禁止绝对路径：上传文件必须位于受控的应用目录内，防止读取任意本地文件
+    // 绝对路径：文件由用户通过系统文件对话框明确选择，允许上传。
+    // 这里要求文件真实存在，避免拼接/伪造路径读取。
     if PathBuf::from(path).is_absolute() {
-        return Err("Absolute paths are not allowed for upload".to_string());
+        let candidate = PathBuf::from(path);
+        if !candidate.is_file() {
+            return Err(format!("Upload file does not exist: {path}"));
+        }
+        return candidate
+            .canonicalize()
+            .map_err(|e| format!("Failed to canonicalize upload path: {e}"));
     }
-    // 必须显式指定受控基础目录
+    // 相对路径：必须显式指定受控基础目录
     let Some(base_dir) = base_dir else {
         return Err("baseDir (AppCache/AppData) is required for upload".to_string());
     };
@@ -152,9 +159,10 @@ async fn upload_put(
         },
     );
 
-    // 仅允许 https 上传目标，防止将本地文件外泄到任意/内网地址 (SSRF)
-    if !url.starts_with("https://") {
-        return Err("Upload destination must use https".to_string());
+    // 允许 http/https 上传目标：本地部署的 OSS/MinIO presigned URL 通常为内网 http，
+    // 且该 URL 由可信后端签发。仅拒绝其他协议，避免 file:// 之类的本地读取。
+    if !url.starts_with("https://") && !url.starts_with("http://") {
+        return Err("Upload destination must use http or https".to_string());
     }
 
     let client = reqwest::Client::new();

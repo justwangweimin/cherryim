@@ -99,6 +99,8 @@
 <script setup lang="ts">
 import { useVoiceRecordRust } from '@/hooks/useVoiceRecordRust'
 import { useI18n } from 'vue-i18n'
+import { BaseDirectory, exists } from '@tauri-apps/plugin-fs'
+import { isMobile } from '@/utils/PlatformConstants'
 
 const { t } = useI18n()
 
@@ -139,15 +141,27 @@ const {
     isProcessing.value = false
     createAudioElement()
   },
-  onError: () => {
-    window.$message?.error(t('message.voice_recorder.error'))
+  onError: (_error, reason) => {
+    // 录音失败必须彻底复位，否则界面会停留在"正在录音"并允许发送
     isProcessing.value = false
+    audioBlob.value = null
+    recordingDuration.value = 0
+    localAudioPath.value = ''
+    const messageKey = reason === 'empty' ? 'message.voice_recorder.no_audio' : 'message.voice_recorder.error'
+    window.$message?.error(t(messageKey))
   }
 })
 
 // 开始录音
 const startRecording = async () => {
   await startRecord()
+  // 启动失败时钩子内部已复位，这里再兜底一次，避免界面卡在录音态
+  if (!isRecording.value) {
+    isProcessing.value = false
+    audioBlob.value = null
+    recordingDuration.value = 0
+    localAudioPath.value = ''
+  }
 }
 
 // 停止录音
@@ -193,6 +207,15 @@ const reRecord = () => {
 // 创建音频元素用于播放
 const createAudioElement = () => {
   if (audioBlob.value) {
+    // onStop 会被调用两次（临时路径 + 缓存路径），先释放上一次的播放器
+    if (audioElement.value) {
+      audioElement.value.pause()
+      if (audioElement.value.src) {
+        URL.revokeObjectURL(audioElement.value.src)
+      }
+      audioElement.value = null
+    }
+
     const url = URL.createObjectURL(audioBlob.value)
     audioElement.value = new Audio(url)
 
@@ -218,6 +241,20 @@ const togglePlayback = () => {
 const handleSend = async () => {
   if (!audioBlob.value || !localAudioPath.value) {
     console.log('🎤 缺少音频数据，退出发送')
+    return
+  }
+
+  // 兜底校验：录音为空或缓存文件已失效时不允许发送
+  if (audioBlob.value.size <= 0 || recordingDuration.value <= 0) {
+    window.$message?.error(t('message.voice_recorder.no_audio'))
+    resetRecordingState()
+    return
+  }
+
+  const baseDir = isMobile() ? BaseDirectory.AppData : BaseDirectory.AppCache
+  if (!(await exists(localAudioPath.value, { baseDir }))) {
+    window.$message?.error(t('message.voice_recorder.no_audio'))
+    resetRecordingState()
     return
   }
 

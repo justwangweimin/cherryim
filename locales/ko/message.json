@@ -36,7 +36,8 @@
     "tap_suffix": "말하기",
     "recording": "녹음 중",
     "processing": "오디오 처리 중",
-    "error": "녹음 실패"
+    "error": "녹음 실패",
+    "no_audio": "음성이 녹음되지 않았습니다. 마이크 권한을 확인하세요."
   },
   "call_window": {
     "incoming": "수신 전화",

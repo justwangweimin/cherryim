@@ -36,7 +36,8 @@
     "tap_suffix": "说话",
     "recording": "正在录音",
     "processing": "正在处理音频",
-    "error": "录音失败"
+    "error": "录音失败",
+    "no_audio": "未录到声音，请检查麦克风权限"
   },
   "call_window": {
     "incoming": "来电",

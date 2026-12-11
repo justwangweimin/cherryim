@@ -39,7 +39,16 @@ const rawIP = getLocalIP() || (await internalIpV4())
 export default defineConfig(({ mode }: ConfigEnv) => {
   // 获取当前环境的配置,如何设置第三个参数则加载所有变量，而不是以"VITE_"前缀的变量
   const config = loadEnv(mode, process.cwd(), '')
-  const currentPlatform = config.TAURI_ENV_PLATFORM
+  // 优先取 .env 里的配置，其次回退到进程环境变量（TAURI 官方构建会注入该变量）。
+  // 缺少它会导致 getComponentsDirs 落到 PC 分支，src/mobile/components/** 不会被扫描，
+  // 移动端组件（MobileLayout / MobileScaffold 等）无法自动导入，页面直接白屏。
+  const currentPlatform = config.TAURI_ENV_PLATFORM ?? process.env.TAURI_ENV_PLATFORM
+  if (!currentPlatform) {
+    console.warn(
+      '[vite] 未检测到 TAURI_ENV_PLATFORM：src/mobile/components/** 不会被自动导入扫描，' +
+        '移动端构建出的产物会白屏。移动端请使用 `pnpm build:android`。'
+    )
+  }
   const isPC = currentPlatform === 'windows' || currentPlatform === 'darwin' || currentPlatform === 'linux'
 
   const serverPort = isPC ? 6130 : 5210

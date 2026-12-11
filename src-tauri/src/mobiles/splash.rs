@@ -38,15 +38,23 @@ mod platform {
         })
     }
 
+    // 这些函数经 Tauri command 从 JNI 回调（Java_com_*_Rust_ipc）调用。
+    // panic 无法跨 FFI unwind，会直接 SIGABRT，因此在此捕获并记录。
     pub fn show() {
-        if let Err(err) = invoke("show") {
-            tracing::error!("[Splashscreen] failed to show on Android: {}", err);
+        let result = std::panic::catch_unwind(|| invoke("show"));
+        match result {
+            Ok(Err(err)) => tracing::error!("[Splashscreen] failed to show on Android: {}", err),
+            Err(_) => tracing::error!("[Splashscreen] panicked while showing on Android"),
+            _ => {}
         }
     }
 
     pub fn hide() {
-        if let Err(err) = invoke("hide") {
-            tracing::error!("[Splashscreen] failed to hide on Android: {}", err);
+        let result = std::panic::catch_unwind(|| invoke("hide"));
+        match result {
+            Ok(Err(err)) => tracing::error!("[Splashscreen] failed to hide on Android: {}", err),
+            Err(_) => tracing::error!("[Splashscreen] panicked while hiding on Android"),
+            _ => {}
         }
     }
 }
