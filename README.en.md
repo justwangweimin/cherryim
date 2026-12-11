@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img width="350px" height="150px" src="cherryim.png"/>
+  <img width="350px" height="150px" src="public/cherryim.png"/>
 </p>
 
 <p align="center">An instant messaging system built with Tauri, Vite 7, Vue 3, and TypeScript</p>
@@ -36,7 +36,7 @@
       <img src="https://bestpractices.coreinfrastructure.org/projects/9692/badge" alt="CII Best Practices">
     </a>
     <a href="https://cherryim.com">
-      <img src="cherryim-badge.svg" alt="CherryIM">
+      <img src="public/cherryim-badge.svg" alt="CherryIM">
     </a>
     <a href="https://discord.gg/WhSkvhNEeE">
       <img src="https://img.shields.io/badge/-Discord-5865F2?logo=discord&logoColor=white&labelColor=555555" alt="Discord">
