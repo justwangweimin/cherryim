@@ -38,3 +38,4 @@ pub async fn set_complete(
     tracing::info!("set_complete {}: {:?}", task, state.backend_task);
     Ok(())
 }
+pub mod lifecycle_command;

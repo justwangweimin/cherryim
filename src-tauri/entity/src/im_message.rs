@@ -23,6 +23,12 @@ pub struct Model {
     /// 消息发送状态: pending, success, fail
     pub send_status: String,
     pub time_block: Option<i64>,
+    /// 生命周期模式 0普通 1双向删除 2阅后即焚 3退出即删
+    pub lifecycle_mode: Option<u8>,
+    /// 到期焚毁时间（毫秒时间戳）
+    pub burn_at: Option<i64>,
+    /// 接收端首次已读时间（毫秒时间戳）
+    pub read_at: Option<i64>,
 }
 
 impl ActiveModelBehavior for ActiveModel {}

@@ -25,6 +25,12 @@ pub struct ChatMessageReq {
     /// 前端标记：单聊对端 uid（用于拉取对方预密钥包）
     #[serde(default)]
     pub peer_uid: Option<String>,
+    /// 生命周期模式 0普通 1双向删除 2阅后即焚 3退出即删
+    #[serde(default)]
+    pub lifecycle_mode: Option<u8>,
+    /// 阅后即焚 TTL 毫秒
+    #[serde(default)]
+    pub burn_ttl_ms: Option<i64>,
 }
 
 #[derive(Serialize, Deserialize, Clone)]

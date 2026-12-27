@@ -104,6 +104,15 @@ pub struct Message {
     pub body: Option<serde_json::Value>,
     pub message_marks: Option<HashMap<String, MessageMark>>,
     pub send_time: Option<i64>,
+    /// 生命周期模式 0普通 1双向删除 2阅后即焚 3退出即删
+    #[serde(default)]
+    pub lifecycle_mode: Option<u8>,
+    /// 阅后即焚 TTL 毫秒
+    #[serde(default)]
+    pub burn_ttl_ms: Option<i64>,
+    /// 到期焚毁时间（毫秒）
+    #[serde(default)]
+    pub burn_at: Option<i64>,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -285,6 +294,9 @@ pub fn convert_message_to_resp(
             body,
             message_marks,
             send_time: msg.send_time,
+            lifecycle_mode: msg.lifecycle_mode,
+            burn_ttl_ms: None,
+            burn_at: msg.burn_at,
         },
         old_msg_id: old_msg_id,
         time_block: msg.time_block,
@@ -554,6 +566,9 @@ fn convert_resp_to_record_for_fetch(msg_resp: MessageResp, uid: String) -> Messa
         login_uid: uid.to_string(),
         send_status: "success".to_string(),
         time_block: msg_resp.time_block,
+        lifecycle_mode: msg_resp.message.lifecycle_mode,
+        burn_at: msg_resp.message.burn_at,
+        read_at: None,
     };
 
     let thumbnail_path = extract_thumbnail_path_from_body(&msg_resp.message.body);
@@ -661,6 +676,9 @@ pub async fn send_msg(
         login_uid: login_uid.clone(),
         send_status: "pending".to_string(), // 初始状态为pending
         time_block: None,
+        lifecycle_mode: data.lifecycle_mode,
+        burn_at: None,
+        read_at: None,
     };
 
     let mut message_record = MessageWithThumbnail::new(message_model, thumbnail_path);

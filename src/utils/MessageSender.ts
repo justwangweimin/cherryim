@@ -11,6 +11,10 @@ export type SendMessagePayload = {
   isDirect?: boolean
   /** 单聊对端 uid（由统一发送桥自动注入） */
   peerUid?: string
+  /** 生命周期模式 0普通 1双向删除 2阅后即焚 3退出即删（由统一发送桥自动注入） */
+  lifecycleMode?: number
+  /** 阅后即焚 TTL 毫秒 */
+  burnTtlMs?: number
 }
 
 export type SendMessageOptions = {
@@ -49,8 +53,24 @@ export const sendMessageWithChannel = async (options: SendMessageOptions) => {
   const isDirect = data.isDirect ?? session?.type === RoomTypeEnum.SINGLE
   const peerUid = data.peerUid ?? (isDirect ? String(session?.uid ?? data.roomId) : undefined)
 
+  // 生命周期模式：读本地设置（SingleChatSidebar 写入）
+  let lifecycleMode = data.lifecycleMode
+  let burnTtlMs = data.burnTtlMs
+  if (lifecycleMode === undefined) {
+    try {
+      const raw = localStorage.getItem('cherryim_lifecycle_setting')
+      if (raw) {
+        const parsed = JSON.parse(raw)
+        lifecycleMode = parsed.mode ?? 0
+        burnTtlMs = parsed.ttl ?? 5000
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+
   await invoke(TauriCommand.SEND_MSG, {
-    data: { ...data, isDirect, peerUid },
+    data: { ...data, isDirect, peerUid, lifecycleMode: lifecycleMode ?? 0, burnTtlMs },
     successChannel,
     errorChannel
   })

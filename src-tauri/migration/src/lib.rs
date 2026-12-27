@@ -8,6 +8,7 @@ mod m20250917_000002_add_thumbnail_path;
 mod m20261227_000003_e2ee_identity;
 mod m20261227_000004_e2ee_session;
 mod m20261227_000005_e2ee_safety;
+mod m20261227_000006_lifecycle;
 
 pub struct Migrator;
 
@@ -23,6 +24,7 @@ impl MigratorTrait for Migrator {
             Box::new(m20261227_000003_e2ee_identity::Migration),
             Box::new(m20261227_000004_e2ee_session::Migration),
             Box::new(m20261227_000005_e2ee_safety::Migration),
+            Box::new(m20261227_000006_lifecycle::Migration),
         ]
     }
 }

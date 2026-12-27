@@ -583,7 +583,19 @@ export enum TauriCommand {
   /** 查询单聊安全码与核验状态 */
   E2EE_SAFETY_CODE = 'e2ee_safety_code',
   /** 标记/取消单聊安全码核验 */
-  E2EE_SET_SAFETY_VERIFIED = 'e2ee_set_safety_verified'
+  E2EE_SET_SAFETY_VERIFIED = 'e2ee_set_safety_verified',
+  /** 拉取并验签隐私安全策略（失败 fail-closed） */
+  LIFECYCLE_FETCH_POLICY = 'lifecycle_fetch_policy',
+  /** 删除单条消息（服务端 Tombstone + 本地销毁） */
+  LIFECYCLE_DELETE_MESSAGE = 'lifecycle_delete_message',
+  /** 删除整个会话消息（服务端 Tombstone + 本地销毁） */
+  LIFECYCLE_DELETE_ROOM = 'lifecycle_delete_room',
+  /** 阅后即焚已读上报 */
+  LIFECYCLE_REPORT_READ = 'lifecycle_report_read',
+  /** 本地物理销毁（WS 删除指令/离线兜底） */
+  LIFECYCLE_PURGE_LOCAL = 'lifecycle_purge_local',
+  /** 本地阅后即焚清扫 */
+  LIFECYCLE_SWEEP_BURNED = 'lifecycle_sweep_burned'
 }
 
 // 通话状态枚举

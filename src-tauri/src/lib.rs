@@ -55,6 +55,7 @@ pub mod configuration;
 pub mod e2ee;
 pub mod error;
 mod im_request_client;
+pub mod lifecycle;
 pub mod pojo;
 pub mod repository;
 pub mod timeout_config;
@@ -117,6 +118,10 @@ use crate::command::e2ee_command::{e2ee_safety_code, e2ee_set_safety_verified};
 use crate::command::file_manager_command::debug_message_stats;
 use crate::command::file_manager_command::get_navigation_items;
 use crate::command::file_manager_command::query_files;
+use crate::command::lifecycle_command::{
+    lifecycle_delete_message, lifecycle_delete_room, lifecycle_fetch_policy, lifecycle_purge_local,
+    lifecycle_report_read, lifecycle_sweep_burned,
+};
 use crate::command::message_command::delete_message;
 use crate::command::message_command::delete_room_messages;
 use crate::command::message_command::e2ee_decrypt_message;
@@ -549,6 +554,12 @@ fn get_invoke_handlers() -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Se
         send_msg,
         save_msg,
         e2ee_decrypt_message,
+        lifecycle_delete_message,
+        lifecycle_delete_room,
+        lifecycle_fetch_policy,
+        lifecycle_purge_local,
+        lifecycle_report_read,
+        lifecycle_sweep_burned,
         e2ee_safety_code,
         e2ee_set_safety_verified,
         delete_message,

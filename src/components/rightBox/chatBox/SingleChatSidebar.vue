@@ -60,6 +60,62 @@ const toggleVerified = async () => {
     window.$message?.warning(t('home.chat_header.sidebar.single.e2ee_mismatch'))
   }
 }
+
+/* ========== 消息生命周期设置 ========== */
+const LIFECYCLE_STORE_KEY = 'cherryim_lifecycle_setting'
+
+type LifecycleMode = 0 | 1 | 2 | 3
+const lifecycleMode = ref<LifecycleMode>(0)
+const burnTtlMs = ref<number>(5000)
+
+const BURN_TTL_OPTIONS = [
+  { label: 3, value: 3000 },
+  { label: 5, value: 5000 },
+  { label: 10, value: 10000 },
+  { label: 30, value: 30000 },
+  { label: 60, value: 60000 }
+]
+
+const loadLifecycleSetting = () => {
+  try {
+    const raw = localStorage.getItem(LIFECYCLE_STORE_KEY)
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      lifecycleMode.value = parsed.mode ?? 0
+      burnTtlMs.value = parsed.ttl ?? 5000
+    }
+  } catch {
+    /* ignore */
+  }
+}
+
+const persistLifecycleSetting = () => {
+  localStorage.setItem(LIFECYCLE_STORE_KEY, JSON.stringify({ mode: lifecycleMode.value, ttl: burnTtlMs.value }))
+}
+
+const setLifecycleMode = (mode: LifecycleMode) => {
+  lifecycleMode.value = mode
+  persistLifecycleSetting()
+  const key = `home.chat_header.sidebar.single.lifecycle_mode_${mode}`
+  window.$message?.success(t(key))
+}
+
+watch(() => props.activeItem?.detailId, loadLifecycleSetting, { immediate: true })
+
+const deleteAllHistory = async () => {
+  const roomId = (props.activeItem as unknown as { roomId?: string })?.roomId
+  if (!roomId) return
+  try {
+    await invokeWithErrorHandler(
+      TauriCommand.LIFECYCLE_DELETE_ROOM,
+      { roomId: String(roomId), deleteScope: 1 },
+      { showError: true }
+    )
+    window.$message?.success(t('home.chat_header.sidebar.single.lifecycle_bidirectional_deleted'))
+  } catch {
+    /* 错误已由 invokeWithErrorHandler 提示 */
+  }
+}
 </script>
 
 <template>
@@ -103,6 +159,42 @@ const toggleVerified = async () => {
           : t('home.chat_header.sidebar.single.e2ee_mark_verified')
       }}
     </n-button>
+  </div>
+
+  <!-- 消息生命周期四模式 -->
+  <div class="box-item">
+    <p class="mb-8px">{{ t('home.chat_header.sidebar.single.lifecycle_title') }}</p>
+    <div class="flex flex-col gap-6px">
+      <div
+        v-for="mode in [0, 1, 2, 3] as const"
+        :key="mode"
+        class="flex-between-center cursor-pointer px-8px py-6px rounded-8px"
+        :class="lifecycleMode === mode ? 'bg-[#13987f1a]' : 'hover:bg-[--bg-setting-hover]'"
+        @click="setLifecycleMode(mode)">
+        <p>{{ t(`home.chat_header.sidebar.single.lifecycle_mode_${mode}`) }}</p>
+        <n-radio :value="mode" :checked="lifecycleMode === mode" @click.stop="setLifecycleMode(mode)" />
+      </div>
+    </div>
+    <div v-if="lifecycleMode === 2" class="mt-8px">
+      <p class="text-(12px #808080) mb-4px">
+        {{ t('home.chat_header.sidebar.single.lifecycle_ttl_label') }}
+      </p>
+      <n-select
+        size="tiny"
+        :value="burnTtlMs"
+        :options="BURN_TTL_OPTIONS.map((o) => ({ label: `${o.label}s`, value: o.value }))"
+        @update:value="
+          (v: number) => {
+            burnTtlMs = v
+            persistLifecycleSetting()
+          }
+        " />
+    </div>
+  </div>
+
+  <!-- 双向删除整会话历史 -->
+  <div class="box-item cursor-pointer" @click="deleteAllHistory">
+    <p>{{ t('home.chat_header.sidebar.single.lifecycle_delete_both') }}</p>
   </div>
 
   <!-- 屏蔽消息 -->

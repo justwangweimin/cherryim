@@ -18,6 +18,10 @@ export enum WsResponseMessageType {
   MSG_MARK_ITEM = 'msgMarkItem',
   /** 消息撤回 */
   MSG_RECALL = 'msgRecall',
+  /** 消息销毁/删除指令 */
+  MSG_DELETE_CMD = 'msgDeleteCmd',
+  /** 隐私安全策略推送 */
+  POLICY_PUSH = 'policyPush',
   /** 新好友申请 */
   REQUEST_NEW_FRIEND = 'requestNewFriend',
   /** 群成员变动 */

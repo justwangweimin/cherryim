@@ -35,9 +35,13 @@
 import { useGlobalStore } from '@/stores/global'
 import { storeToRefs } from 'pinia'
 import { UserType } from '@/enums'
+import { useLifecycle } from '@/hooks/useLifecycle'
 
 const globalStore = useGlobalStore()
 const { currentSession } = storeToRefs(globalStore)
+
+// 消息生命周期：WS 删除指令同步、阅后即焚、退出即删
+useLifecycle()
 
 // 是否为bot用户
 const isBotUser = computed(() => currentSession.value?.account === UserType.BOT)

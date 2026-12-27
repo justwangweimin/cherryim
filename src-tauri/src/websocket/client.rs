@@ -723,6 +723,14 @@ impl WebSocketClient {
                 info!("Message recalled");
                 let _ = app_handle.emit_to("home", "ws-msg-recall", data);
             }
+            "msgDeleteCmd" => {
+                info!("Message delete command received");
+                let _ = app_handle.emit_to("home", "ws-msg-delete-cmd", data);
+            }
+            "policyPush" => {
+                info!("Policy push received");
+                let _ = app_handle.emit_to("home", "ws-policy-push", data);
+            }
             "msgMarkItem" => {
                 info!("Message liked/disliked");
                 let _ = app_handle.emit_to("home", "ws-msg-mark-item", data);

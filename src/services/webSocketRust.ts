@@ -305,6 +305,29 @@ class RustWebSocketClient {
     )
 
     this.listenerController.add(
+      await listen('ws-msg-delete-cmd', async (event: any) => {
+        info(`[ws]消息销毁指令: ${JSON.stringify(event.payload)}`)
+        const data = event.payload?.data ?? event.payload
+        try {
+          await invoke('lifecycle_purge_local', {
+            msgIds: data?.msgId ? [String(data.msgId)] : null,
+            roomId: data?.roomId ? String(data.roomId) : null
+          })
+        } catch (e) {
+          error(`[lifecycle] 本地销毁失败: ${e}`)
+        }
+        useMitt.emit(WsResponseMessageType.MSG_DELETE_CMD, data)
+      })
+    )
+
+    this.listenerController.add(
+      await listen('ws-policy-push', (event: any) => {
+        info(`[ws]策略推送: ${JSON.stringify(event.payload)}`)
+        useMitt.emit(WsResponseMessageType.POLICY_PUSH, event.payload)
+      })
+    )
+
+    this.listenerController.add(
       await listen('ws-msg-mark-item', (event: any) => {
         info(`消息标记: ${JSON.stringify(event.payload)}`)
         useMitt.emit(WsResponseMessageType.MSG_MARK_ITEM, event.payload)
