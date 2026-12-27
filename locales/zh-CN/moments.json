@@ -1,0 +1,55 @@
+{
+  "page": {
+    "title": "朋友圈",
+    "mobile_title": "朋友圈",
+    "cover_change": "更换封面",
+    "cover_uploading": "封面上传中…",
+    "cover_success": "封面已更新",
+    "cover_fail": "封面上传失败",
+    "signature_empty": "点击设置个性签名",
+    "signature_placeholder": "请输入个性签名",
+    "signature_save": "保存",
+    "signature_success": "签名已更新",
+    "signature_fail": "签名更新失败",
+    "publish": "发表",
+    "refresh": "刷新",
+    "new_moments": "有 {count} 条新动态",
+    "empty": "还没有朋友圈内容",
+    "empty_mine": "还没发过朋友圈，点右上角发表第一条",
+    "load_more": "加载更多",
+    "loading": "加载中…",
+    "loaded_all": "没有更多了",
+    "today": "今天",
+    "yesterday": "昨天",
+    "permission": "谁可以看",
+    "visible_scope": "可见时间范围",
+    "entry": "朋友圈"
+  },
+  "actions": {
+    "like": "赞",
+    "comment": "评论",
+    "reply": "回复",
+    "send": "发送",
+    "cancel": "取消",
+    "delete": "删除",
+    "detail": "查看详情",
+    "edit": "编辑"
+  },
+  "common": {
+    "unknown_user": "未知用户",
+    "name_separator": "，"
+  },
+  "comments": {
+    "view_all": "查看全部 {count} 条评论",
+    "placeholder": "评论",
+    "reply_placeholder": "回复 {name}：",
+    "empty": "还没有评论"
+  },
+  "messages": {
+    "like_fail": "点赞失败",
+    "comment_ok": "评论成功",
+    "comment_fail": "评论失败",
+    "delete_ok": "已删除",
+    "delete_fail": "删除失败"
+  }
+}

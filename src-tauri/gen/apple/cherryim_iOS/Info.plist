@@ -48,6 +48,15 @@
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>CherryIM needs local network access to reach your development server</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+		<key>NSAllowsArbitraryLoadsInWebContent</key>
+		<true/>
+		<key>NSAllowsArbitraryLoadsForMedia</key>
+		<true/>
+	</dict>
 	<key>NSUserNotificationUsageDescription</key>
 	<string>CherryIM 需要允许通知与角标以显示未读消息</string>
 	<key>UIBackgroundModes</key>

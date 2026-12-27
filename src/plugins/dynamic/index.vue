@@ -10,8 +10,8 @@
           :icon-color="'white'"
           :top-win-label="WebviewWindow.getCurrent().label"
           :current-label="WebviewWindow.getCurrent().label">
-          <div data-tauri-drag-region class="w-fit flex-center gap-16px" :style="actionButtonsStyle">
-            <div class="cursor-pointer ms-15px" @click="handleInfoTip">
+          <div class="w-fit flex-center gap-16px" :style="actionButtonsStyle">
+            <div class="cursor-pointer ms-15px px-4px flex-center" @click="handleInfoTip">
               <n-popover trigger="hover">
                 <template #trigger>
                   <n-badge :value="unreadCount" :max="100" :show="unreadCount > 0">
@@ -24,7 +24,7 @@
               </n-popover>
             </div>
 
-            <div class="cursor-pointer" @click="showAddFeedModal = true">
+            <div class="cursor-pointer px-4px flex-center" @click="handleAddFeedClick">
               <n-popover trigger="hover">
                 <template #trigger>
                   <svg class="size-23px color-white text-white">
@@ -35,7 +35,7 @@
               </n-popover>
             </div>
 
-            <div class="cursor-pointer" @click="handleRefresh">
+            <div class="cursor-pointer px-4px flex-center" @click="handleRefresh">
               <n-popover trigger="hover">
                 <template #trigger>
                   <svg class="size-17px color-white"><use href="#refresh"></use></svg>
@@ -106,10 +106,59 @@
           v-model:value="newFeedContent"
           type="textarea"
           :placeholder="t('dynamic.list.modal.content_placeholder')"
-          :rows="6"
+          :rows="4"
           :maxlength="500"
           show-count
           class="mb-15px" />
+
+        <!-- 媒体素材区域 -->
+        <div class="mb-15px">
+          <div class="flex items-center gap-10px mb-10px">
+            <n-button size="small" :disabled="isUploading" @click="triggerImagePick">
+              <template #icon>
+                <n-icon>
+                  <svg class="size-16px"><use href="#xiangce"></use></svg>
+                </n-icon>
+              </template>
+              {{ t('dynamic.list.modal.pick_image') }}
+            </n-button>
+            <n-button size="small" :disabled="isUploading" @click="triggerVideoPick">
+              <template #icon>
+                <n-icon>
+                  <svg class="size-16px"><use href="#video-one"></use></svg>
+                </n-icon>
+              </template>
+              {{ t('dynamic.list.modal.pick_video') }}
+            </n-button>
+            <span v-if="isUploading" class="text-12px text-[--text-color-3]">
+              {{ t('dynamic.list.modal.uploading', { progress }) }}
+            </span>
+          </div>
+
+          <!-- 图片九宫格 -->
+          <div v-if="imageUrls.length > 0" class="grid grid-cols-3 gap-6px max-w-360px">
+            <div v-for="(url, index) in imageUrls" :key="url + index" class="relative aspect-square">
+              <img :src="url" class="size-full object-cover rounded-4px" />
+              <div
+                class="absolute top-2px right-2px size-18px rounded-full bg-#000000a0 color-white flex-center cursor-pointer text-12px"
+                @click.stop="removeImage(index)">
+                ×
+              </div>
+            </div>
+          </div>
+
+          <!-- 视频预览（支持多个） -->
+          <div v-if="videoUrls.length > 0" class="grid grid-cols-3 gap-6px max-w-360px">
+            <div v-for="(url, index) in videoUrls" :key="url + index" class="relative aspect-square">
+              <video :src="url" class="size-full object-cover rounded-4px bg-#1f1f1f" controls preload="metadata" />
+              <div
+                class="absolute top-2px right-2px size-18px rounded-full bg-#000000a0 color-white flex-center cursor-pointer text-12px"
+                @click.stop="removeVideo(index)">
+                ×
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- 权限选择 -->
         <div class="mb-15px">
@@ -121,6 +170,34 @@
             @update:value="handlePermissionChange" />
         </div>
 
+        <!-- 所在位置 -->
+        <div class="mb-15px">
+          <p class="text-14px text-[--text-color] mb-10px">{{ t('dynamic.list.modal.location_placeholder') }}</p>
+          <div class="flex items-center gap-10px">
+            <n-input
+              v-model:value="feedLocation"
+              :placeholder="t('dynamic.list.modal.location_placeholder')"
+              :maxlength="100"
+              :disabled="isLocating"
+              clearable
+              class="flex-1" />
+            <n-button size="small" :loading="isLocating" @click="handleLocate">
+              {{ t('dynamic.list.modal.locate_me') }}
+            </n-button>
+          </div>
+          <p v-if="locateError" class="mt-6px text-12px color-#d03050">{{ locateError }}</p>
+        </div>
+
+        <!-- 可见时间窗 -->
+        <div class="mb-15px">
+          <p class="text-14px text-[--text-color] mb-10px">{{ t('dynamic.list.modal.scope_label') }}</p>
+          <n-radio-group v-model:value="visibleScope" size="small">
+            <n-radio-button value="all">{{ t('dynamic.list.scope.all') }}</n-radio-button>
+            <n-radio-button value="halfYear">{{ t('dynamic.list.scope.half_year') }}</n-radio-button>
+            <n-radio-button value="threeDays">{{ t('dynamic.list.scope.three_days') }}</n-radio-button>
+          </n-radio-group>
+        </div>
+
         <!-- 选择用户列表 -->
         <div v-if="permission === 'partVisible' || permission === 'notAnyone'" class="mb-15px">
           <p class="text-14px text-[--text-color] mb-10px">
@@ -130,7 +207,7 @@
                 : t('dynamic.list.modal.select_hidden')
             }}
           </p>
-          <n-button @click="showUserSelectModal = true" size="small">
+          <n-button @click="openPermissionPicker" size="small">
             {{ t('dynamic.list.modal.selected_count', { count: selectedUsers.length }) }}
           </n-button>
           <div v-if="enrichedSelectedUsers.length > 0" class="mt-10px">
@@ -145,6 +222,24 @@
           </div>
         </div>
 
+        <!-- @提醒 -->
+        <div class="mb-15px">
+          <p class="text-14px text-[--text-color] mb-10px">{{ t('dynamic.list.modal.mention_label') }}</p>
+          <n-button size="small" @click="openMentionPicker">
+            {{ t('dynamic.list.modal.mention_select', { count: mentionUsers.length }) }}
+          </n-button>
+          <div v-if="mentionUsers.length > 0" class="mt-10px">
+            <n-tag
+              v-for="user in mentionUsers"
+              :key="user.uid"
+              closable
+              @close="removeMentionUser(user.uid)"
+              class="mr-5px mb-5px">
+              {{ groupStore.getUserInfo(user.uid)?.name || user.remark || user.uid }}
+            </n-tag>
+          </div>
+        </div>
+
         <!-- 操作按钮 -->
         <n-flex justify="end" :size="10">
           <n-button @click="handleCloseModal">{{ t('dynamic.list.buttons.cancel') }}</n-button>
@@ -152,14 +247,23 @@
             {{ t('dynamic.list.buttons.publish') }}
           </n-button>
         </n-flex>
+        <!-- 隐藏的文件选择控件 -->
+        <input ref="imageInputRef" type="file" accept="image/*" multiple class="hidden" @change="handleImageChange" />
+        <input ref="videoInputRef" type="file" accept="video/*" multiple class="hidden" @change="handleVideoChange" />
       </div>
     </n-modal>
 
-    <!-- 用户选择弹窗 -->
+    <!-- 用户选择弹窗（权限范围 / @提醒 共用） -->
     <n-modal v-model:show="showUserSelectModal" class="w-75vw border-rd-8px">
       <div class="bg-[--bg-popover] p-20px box-border flex flex-col">
         <div class="flex justify-between items-center mb-20px">
-          <h3 class="text-16px font-bold text-[--text-color]">{{ t('dynamic.list.modal.user_modal_title') }}</h3>
+          <h3 class="text-16px font-bold text-[--text-color]">
+            {{
+              mentionMode === 'mention'
+                ? t('dynamic.list.modal.mention_modal_title')
+                : t('dynamic.list.modal.user_modal_title')
+            }}
+          </h3>
           <n-button text @click="showUserSelectModal = false">
             <template #icon>
               <n-icon>
@@ -173,7 +277,7 @@
 
         <!-- 搜索框 -->
         <n-input
-          v-model:value="userSearchKeyword"
+          v-model:value="activeSearchKeyword"
           :placeholder="t('dynamic.list.modal.user_search_placeholder')"
           class="mb-15px"
           clearable>
@@ -188,10 +292,10 @@
 
         <!-- 用户列表 -->
         <n-scrollbar style="max-height: 400px">
-          <n-checkbox-group v-model:value="selectedUserIds">
+          <n-checkbox-group v-model:value="activeSelectedIds">
             <n-flex vertical :size="8">
               <div
-                v-for="user in filteredContactsList"
+                v-for="user in activeFilteredContacts"
                 :key="user.uid"
                 class="user-item p-10px rounded-6px hover:bg-[--hover-color]">
                 <n-checkbox :value="user.uid" class="w-full">
@@ -217,7 +321,7 @@
         <n-flex justify="end" :size="10" class="mt-15px">
           <n-button @click="showUserSelectModal = false">{{ t('dynamic.list.buttons.cancel') }}</n-button>
           <n-button type="primary" @click="confirmUserSelection">
-            {{ t('dynamic.list.buttons.confirm_with_count', { count: selectedUserIds.length }) }}
+            {{ t('dynamic.list.buttons.confirm_with_count', { count: activeSelectedIds.length }) }}
           </n-button>
         </n-flex>
       </div>
@@ -237,26 +341,38 @@
           </n-button>
         </div>
 
-        <!-- 评论列表 -->
+        <!-- 通知列表 -->
         <n-scrollbar style="max-height: 500px">
-          <div v-if="currentComments.length === 0" class="text-center text-gray-500 py-40px">
+          <div v-if="notifications.length === 0" class="text-center text-gray-500 py-40px">
             <div class="text-16px mb-10px">{{ t('dynamic.list.modal.comment_notice_empty_title') }}</div>
             <div class="text-12px">{{ t('dynamic.list.modal.comment_notice_empty_desc') }}</div>
           </div>
           <div v-else>
             <n-flex
               vertical
-              v-for="comment in currentComments"
-              :key="comment.id"
-              class="p-12px border-b border-[--line-color] hover:bg-[--hover-color] transition-colors">
+              v-for="item in notifications"
+              :key="item.id"
+              class="p-12px border-b border-[--line-color] hover:bg-[--hover-color] transition-colors cursor-pointer"
+              @click="handleNotificationClick(item)">
               <n-flex align="center">
-                <n-avatar :size="36" round :src="AvatarUtils.getAvatarUrl(comment.userAvatar)" />
+                <n-avatar :size="36" round :src="AvatarUtils.getAvatarUrl(item.operatorAvatar)" />
                 <div class="ml-10px flex-1">
-                  <p class="text-14px font-medium">{{ comment.userName }}</p>
-                  <p class="text-12px text-gray-500">{{ formatTime(comment.createTime) }}</p>
+                  <p class="text-14px font-medium">
+                    {{ item.operatorName }}
+                    <span class="text-12px text-gray-500 ml-6px">
+                      {{ item.type === 'like' ? t('dynamic.list.notice.liked') : t('dynamic.list.notice.commented') }}
+                    </span>
+                  </p>
+                  <p class="text-12px text-gray-500">{{ formatTime(item.createTime) }}</p>
                 </div>
+                <n-tag v-if="!item.isRead" size="small" type="error" round>{{ t('dynamic.list.notice.unread') }}</n-tag>
               </n-flex>
-              <p class="text-14px mt-8px text-[--text-color] break-words">{{ comment.content }}</p>
+              <p v-if="item.commentContent" class="text-14px mt-8px text-[--text-color] break-words">
+                {{ item.commentContent }}
+              </p>
+              <p v-else class="text-12px mt-8px text-[--text-color-3] break-words">
+                {{ t('dynamic.list.notice.feed_prefix') }}{{ item.feedContent }}
+              </p>
             </n-flex>
           </div>
         </n-scrollbar>
@@ -272,10 +388,16 @@ import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user.ts'
 import { useContactStore } from '@/stores/contacts.ts'
 import { useFeedStore } from '@/stores/feed.ts'
+import { useFeedNotificationStore } from '@/stores/feedNotification'
 import { useGroupStore } from '@/stores/group.ts'
 import { AvatarUtils } from '@/utils/AvatarUtils'
 import { formatTimestamp } from '@/utils/ComputedTime'
 import { isWindows } from '@/utils/PlatformConstants'
+import { useImageViewer } from '@/hooks/useImageViewer'
+import { useVideoViewer } from '@/hooks/useVideoViewer'
+import { useUpload } from '@/hooks/useUpload'
+import { reverseGeocode, transformCoordinates } from '@/services/mapApi'
+import { UploadSceneEnum, MsgEnum } from '@/enums'
 import type { FriendItem } from '@/services/types'
 import { storeToRefs } from 'pinia'
 import DynamicList from '@/components/common/DynamicList.vue'
@@ -288,6 +410,11 @@ const feedStore = useFeedStore()
 const groupStore = useGroupStore()
 
 const { unreadCount } = storeToRefs(feedStore)
+const feedNotificationStore = useFeedNotificationStore()
+const { notifications } = storeToRefs(feedNotificationStore)
+const { openImageViewer } = useImageViewer()
+const { openVideoViewer } = useVideoViewer()
+const { uploadFile, isUploading, progress } = useUpload()
 const actionBarStyle = computed(() => {
   if (isWindows()) {
     return {
@@ -314,19 +441,73 @@ const actionButtonsStyle = computed(() => {
 })
 
 const showCommentModal = ref(false)
-const currentComments = ref<CommentItem[]>([])
 
 // 添加动态相关状态
 const showAddFeedModal = ref(false)
 const newFeedContent = ref('')
 const isPublishing = ref(false)
 
-// 媒体类型: 固定为纯文本
-const mediaType = ref(0)
+// 媒体类型: 0-纯文本, 1-图片, 2-视频
+const feedMediaType = ref<0 | 1 | 2>(0)
+const imageUrls = ref<string[]>([])
+const videoUrls = ref<string[]>([])
+const visibleScope = ref<'all' | 'halfYear' | 'threeDays'>('all')
+
+// 所在位置：支持手动填写与一键定位
+const feedLocation = ref('')
+const isLocating = ref(false)
+const locateError = ref('')
+
+const handleLocate = async () => {
+  if (isLocating.value) return
+  locateError.value = ''
+  if (typeof navigator === 'undefined' || !navigator.geolocation) {
+    locateError.value = t('dynamic.list.modal.locate_unsupported')
+    return
+  }
+  isLocating.value = true
+  try {
+    // 外层硬超时兜底：避免拿不到回调时按钮一直停在加载态
+    const position = await Promise.race<GeolocationPosition>([
+      new Promise<GeolocationPosition>((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 60000
+        })
+      }),
+      new Promise<GeolocationPosition>((_, reject) => {
+        setTimeout(() => reject({ code: 3 }), 12000)
+      })
+    ])
+    const { latitude, longitude } = position.coords
+    const transformed = await transformCoordinates(latitude, longitude)
+    const geo = await reverseGeocode(transformed.lat, transformed.lng)
+    const address = geo?.formatted_addresses?.recommend || geo?.formatted_addresses?.rough || geo?.address || ''
+    if (!address) {
+      feedLocation.value = `${transformed.lat.toFixed(5)},${transformed.lng.toFixed(5)}`
+      window.$message?.info(t('dynamic.list.modal.locate_fallback'))
+    } else {
+      feedLocation.value = address
+    }
+  } catch (error: any) {
+    const code = error?.code
+    if (code === 1) locateError.value = t('dynamic.list.modal.locate_denied')
+    else if (code === 3) locateError.value = t('dynamic.list.modal.locate_timeout')
+    else locateError.value = t('dynamic.list.modal.locate_failed')
+  } finally {
+    isLocating.value = false
+  }
+}
+
+// 文件选择控件
+const imageInputRef = ref<HTMLInputElement | null>(null)
+const videoInputRef = ref<HTMLInputElement | null>(null)
 
 // 权限设置
-const permission = ref<'open' | 'partVisible' | 'notAnyone'>('open')
+const permission = ref<'privacy' | 'open' | 'partVisible' | 'notAnyone'>('open')
 const permissionOptions = computed(() => [
+  { label: t('dynamic.list.permission.privacy'), value: 'privacy' },
   { label: t('dynamic.list.permission.open'), value: 'open' },
   { label: t('dynamic.list.permission.part_visible'), value: 'partVisible' },
   { label: t('dynamic.list.permission.not_anyone'), value: 'notAnyone' }
@@ -337,6 +518,12 @@ const showUserSelectModal = ref(false)
 const selectedUserIds = ref<string[]>([])
 const selectedUsers = ref<FriendItem[]>([])
 const userSearchKeyword = ref('')
+
+// @提醒相关
+const mentionUids = ref<string[]>([])
+const mentionUsers = ref<FriendItem[]>([])
+const mentionSearchKeyword = ref('')
+const mentionMode = ref<'mention' | 'permission'>('permission')
 
 // const titleList = computed(() => [
 //   {
@@ -353,31 +540,39 @@ const userSearchKeyword = ref('')
 //   }
 // ])
 
-interface CommentItem {
-  id: string
-  content: string
-  createTime: number
-  userName: string
-  userAvatar: string
-}
-
-// 验证发布内容是否有效（只验证文本内容）
+// 验证发布内容是否有效（文字或素材至少有一项，且上传不在进行中）
 const isPublishValid = computed(() => {
-  return newFeedContent.value.trim().length > 0
+  if (isUploading.value) return false
+  const hasText = newFeedContent.value.trim().length > 0
+  const hasMedia = imageUrls.value.length > 0 || videoUrls.value.length > 0
+  return hasText || hasMedia
 })
 
-// 过滤后的联系人列表（排除 uid 为 1 的好友）
-const filteredContactsList = computed(() => {
-  // 先过滤掉 uid 为 1 的好友
-  const validContacts = contactStore.contactsList.filter((user) => user.uid !== '1')
-
-  if (!userSearchKeyword.value.trim()) {
-    return validContacts
+// 选人弹窗：当前模式下的搜索关键字
+const activeSearchKeyword = computed({
+  get: () => (mentionMode.value === 'mention' ? mentionSearchKeyword.value : userSearchKeyword.value),
+  set: (val: string) => {
+    if (mentionMode.value === 'mention') mentionSearchKeyword.value = val
+    else userSearchKeyword.value = val
   }
-  const keyword = userSearchKeyword.value.toLowerCase()
+})
+
+// 选人弹窗：当前模式下的已选ID
+const activeSelectedIds = computed({
+  get: () => (mentionMode.value === 'mention' ? mentionUids.value : selectedUserIds.value),
+  set: (val: string[]) => {
+    if (mentionMode.value === 'mention') mentionUids.value = val
+    else selectedUserIds.value = val
+  }
+})
+
+// 选人弹窗：当前模式下的联系人列表
+const activeFilteredContacts = computed(() => {
+  const keyword = activeSearchKeyword.value.trim().toLowerCase()
+  const validContacts = contactStore.contactsList.filter((user) => user.uid !== '1')
+  if (!keyword) return validContacts
   return validContacts.filter((user) => {
-    const userInfo = groupStore.getUserInfo(user.uid)
-    const name = userInfo?.name || user.remark || user.uid || ''
+    const name = groupStore.getUserInfo(user.uid)?.name || user.remark || user.uid || ''
     return name.toLowerCase().includes(keyword) || user.uid.toLowerCase().includes(keyword)
   })
 })
@@ -406,20 +601,25 @@ const loadMore = async () => {
 }
 
 // 图片预览
-const previewImage = (images: string[], index: number) => {
-  // 实现图片预览逻辑
-  console.log('预览图片:', images, index)
+const previewImage = async (images: string[], index: number) => {
+  if (!images || images.length === 0) return
+  await openImageViewer(images[index], [MsgEnum.IMAGE], images)
 }
 
 // 视频播放
-const handleVideoPlay = (url: string) => {
-  // 实现视频播放逻辑
-  console.log('播放视频:', url)
+const handleVideoPlay = async (url: string) => {
+  if (!url) return
+  await openVideoViewer(url, [MsgEnum.VIDEO], [url])
 }
 
 // 处理信息提示
 const handleInfoTip = () => {
   showCommentModal.value = true
+}
+
+// 处理发布动态入口
+const handleAddFeedClick = () => {
+  showAddFeedModal.value = true
 }
 
 // 处理刷新
@@ -450,11 +650,32 @@ const handlePermissionChange = (value: string) => {
   }
 }
 
-// 用户选择相关方法
+// 打开权限范围选人
+const openPermissionPicker = () => {
+  mentionMode.value = 'permission'
+  showUserSelectModal.value = true
+}
+
+// 打开@提醒选人
+const openMentionPicker = () => {
+  mentionMode.value = 'mention'
+  showUserSelectModal.value = true
+}
+
+// 用户选择确认（权限范围 / @提醒 共用）
 const confirmUserSelection = () => {
-  // 更新选中的用户列表
-  selectedUsers.value = contactStore.contactsList.filter((user) => selectedUserIds.value.includes(user.uid))
+  if (mentionMode.value === 'mention') {
+    mentionUsers.value = contactStore.contactsList.filter((user) => mentionUids.value.includes(user.uid))
+  } else {
+    selectedUsers.value = contactStore.contactsList.filter((user) => selectedUserIds.value.includes(user.uid))
+  }
   showUserSelectModal.value = false
+}
+
+// 移除@提醒的用户
+const removeMentionUser = (uid: string) => {
+  mentionUids.value = mentionUids.value.filter((item) => item !== uid)
+  mentionUsers.value = mentionUsers.value.filter((user) => user.uid !== uid)
 }
 
 const removeSelectedUser = (uid: string) => {
@@ -471,10 +692,126 @@ const handleCloseModal = () => {
   resetAddFeedForm()
 }
 
+// ==================== 媒体素材上传 ====================
+const MAX_IMAGES = 9
+const MAX_VIDEOS = 9
+
+// 触发图片选择
+const triggerImagePick = () => {
+  imageInputRef.value?.click()
+}
+
+// 触发视频选择
+const triggerVideoPick = () => {
+  videoInputRef.value?.click()
+}
+
+// 上传单个文件并返回下载地址
+const doUploadOne = async (file: File): Promise<string | null> => {
+  try {
+    const res: any = await uploadFile(file, { scene: UploadSceneEnum.CHAT })
+    const url = res?.downloadUrl || ''
+    if (!url) {
+      window.$message.error(t('dynamic.messages.upload_fail'))
+      return null
+    }
+    return url
+  } catch (error) {
+    console.error('上传文件失败:', error)
+    window.$message.error(t('dynamic.messages.upload_fail'))
+    return null
+  }
+}
+
+// 图片选择后处理
+const handleImageChange = async (event: Event) => {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files || [])
+  input.value = ''
+  if (files.length === 0) return
+
+  const remain = MAX_IMAGES - imageUrls.value.length
+  if (remain <= 0) {
+    window.$message.warning(t('dynamic.messages.image_limit', { count: MAX_IMAGES }))
+    return
+  }
+
+  const targets = files.slice(0, remain)
+  for (const file of targets) {
+    if (!file.type.startsWith('image/')) {
+      window.$message.warning(t('dynamic.messages.only_image'))
+      continue
+    }
+    // 上传中禁止并发，逐个上传
+    while (isUploading.value) {
+      await new Promise((resolve) => setTimeout(resolve, 200))
+    }
+    const url = await doUploadOne(file)
+    if (url) imageUrls.value.push(url)
+  }
+  syncMediaType()
+}
+
+// 视频选择后处理（支持一次选择多个）
+const handleVideoChange = async (event: Event) => {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files || [])
+  input.value = ''
+  if (files.length === 0) return
+
+  const remain = MAX_VIDEOS - videoUrls.value.length
+  if (remain <= 0) {
+    window.$message.warning(t('dynamic.messages.video_limit', { count: MAX_VIDEOS }))
+    return
+  }
+
+  const targets = files.slice(0, remain)
+  for (const file of targets) {
+    if (!file.type.startsWith('video/')) {
+      window.$message.warning(t('dynamic.messages.only_video'))
+      continue
+    }
+    while (isUploading.value) {
+      await new Promise((resolve) => setTimeout(resolve, 200))
+    }
+    const url = await doUploadOne(file)
+    if (url) videoUrls.value.push(url)
+  }
+  syncMediaType()
+}
+
+// 删除某张图片
+const removeImage = (index: number) => {
+  imageUrls.value.splice(index, 1)
+  syncMediaType()
+}
+
+// 删除某个视频
+const removeVideo = (index: number) => {
+  videoUrls.value.splice(index, 1)
+  syncMediaType()
+}
+
+// 根据已有素材同步媒体类型
+const syncMediaType = () => {
+  if (videoUrls.value.length > 0) {
+    feedMediaType.value = 2
+  } else if (imageUrls.value.length > 0) {
+    feedMediaType.value = 1
+  } else {
+    feedMediaType.value = 0
+  }
+}
+
 // 重置添加动态表单
 const resetAddFeedForm = () => {
   newFeedContent.value = ''
-  mediaType.value = 0
+  feedMediaType.value = 0
+  imageUrls.value = []
+  videoUrls.value = []
+  visibleScope.value = 'all'
+  feedLocation.value = ''
+  locateError.value = ''
   permission.value = 'open'
   selectedUserIds.value = []
   selectedUsers.value = []
@@ -483,9 +820,16 @@ const resetAddFeedForm = () => {
 
 // 发布动态
 const handlePublishFeed = async () => {
-  // 验证内容
-  if (!newFeedContent.value.trim()) {
+  // 验证内容：文字与素材至少一项
+  const hasText = newFeedContent.value.trim().length > 0
+  const hasMedia = imageUrls.value.length > 0 || videoUrls.value.length > 0
+  if (!hasText && !hasMedia) {
     window.$message.warning(t('dynamic.messages.publish_empty'))
+    return
+  }
+
+  if (isUploading.value) {
+    window.$message.warning(t('dynamic.messages.uploading_wait'))
     return
   }
 
@@ -503,35 +847,59 @@ const handlePublishFeed = async () => {
 
   try {
     const feedData: any = {
-      uid: userStore.userInfo?.uid, // 发布人id
       content: newFeedContent.value,
-      mediaType: mediaType.value, // 固定为 0 (纯文本)
-      permission: permission.value
+      mediaType: feedMediaType.value,
+      permission: permission.value,
+      visibleScope: visibleScope.value
     }
 
-    // 添加权限限制的用户ID列表
+    // 所在位置（选填）
+    if (feedLocation.value.trim()) {
+      feedData.location = feedLocation.value.trim()
+    }
+
+    // 素材：图片与视频可同时存在，统一提交（图片在前、视频在后）
+    const mediaList = [...imageUrls.value, ...videoUrls.value]
+    if (mediaList.length > 0) {
+      // urls 为完整素材列表；images 为兼容别名
+      feedData.urls = mediaList
+      feedData.images = mediaList
+      // 后端 videoUrl 为单值字段，有视频时取首条兼容
+      if (videoUrls.value.length > 0) {
+        feedData.videoUrl = videoUrls.value[0]
+      }
+    }
+
+    // @提醒
+    if (mentionUids.value.length > 0) {
+      feedData.mentionUids = mentionUids.value.map((uid) => Number(uid))
+    }
+
+    // 权限限制的用户ID列表
     if (permission.value === 'partVisible' || permission.value === 'notAnyone') {
       feedData.uidList = selectedUsers.value.map((user) => Number(user.uid))
     }
 
-    // 调用发布接口
-    const response = await feedStore.publishFeed(feedData)
-
-    // 后端会返回生成的朋友圈ID
-    console.log('发布成功，返回数据:', response)
+    await feedStore.publishFeed(feedData)
 
     window.$message.success(t('dynamic.messages.publish_success'))
 
-    // 关闭弹窗
     showAddFeedModal.value = false
-
-    // 重置表单
     resetAddFeedForm()
   } catch (error) {
     console.error('发布动态失败:', error)
     window.$message.error(t('dynamic.messages.publish_fail'))
   } finally {
     isPublishing.value = false
+  }
+}
+
+// 通知项点击：跳转对应动态详情并标记已读
+const handleNotificationClick = async (item: any) => {
+  feedNotificationStore.markAsRead(item.id)
+  showCommentModal.value = false
+  if (item.feedId) {
+    await router.push({ name: 'dynamicDetailWithId', params: { id: String(item.feedId) } })
   }
 }
 

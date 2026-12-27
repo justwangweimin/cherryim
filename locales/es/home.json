@@ -31,6 +31,10 @@
   "plugins": {
     "dynamic": "Momentos",
     "dynamic_short_title": "Momentos",
+    "moments": "Momentos de amigos",
+    "moments_short_title": "Momentos",
+    "live": "Transmisión en vivo",
+    "live_short_title": "En vivo",
     "chatbot": "ChatBot",
     "chatbot_short_title": "ChatBot",
     "status": {

@@ -440,6 +440,7 @@ pub enum ImUrl {
     DelFeed,
     EditFeed,
     GetFeedPermission,
+    FeedUserList,
     // 朋友圈点赞相关
     FeedLikeToggle,
     FeedLikeList,
@@ -712,6 +713,7 @@ impl ImUrl {
             ImUrl::EditFeed => (http::Method::POST, "im/feed/edit"),
             ImUrl::DelFeed => (http::Method::POST, "im/feed/del"),
             ImUrl::FeedDetail => (http::Method::GET, "im/feed/detail"),
+            ImUrl::FeedUserList => (http::Method::POST, "im/feed/userList"),
             // 朋友圈点赞相关
             ImUrl::FeedLikeToggle => (http::Method::POST, "im/feed/like/toggle"),
             ImUrl::FeedLikeList => (http::Method::GET, "im/feed/like/list"),
@@ -1009,6 +1011,7 @@ impl ImUrl {
             "delFeed" => Ok(ImUrl::DelFeed),
             "editFeed" => Ok(ImUrl::EditFeed),
             "getFeedPermission" => Ok(ImUrl::GetFeedPermission),
+            "feedUserList" => Ok(ImUrl::FeedUserList),
             // 朋友圈点赞相关
             "feedLikeToggle" => Ok(ImUrl::FeedLikeToggle),
             "feedLikeList" => Ok(ImUrl::FeedLikeList),

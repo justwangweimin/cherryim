@@ -25,7 +25,7 @@ export const useDownload = () => {
         }
       }
 
-      const response = await fetch(url)
+      const response = await fetch(url, { method: 'GET' })
       if (!response.ok) {
         return window.$message.error('下载失败')
       }

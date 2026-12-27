@@ -199,7 +199,11 @@ export enum StoresEnum {
   /** 缩略图缓存 */
   THUMBNAIL_CACHE = 'thumbnailCache',
   /** 初始化同步状态 */
-  INITIAL_SYNC = 'initialSync'
+  INITIAL_SYNC = 'initialSync',
+  /** 朋友圈主页（封面/签名） */
+  MOMENT = 'moment',
+  /** 直播间 */
+  LIVE = 'live'
 }
 
 /**
@@ -780,6 +784,8 @@ export enum ImUrlEnum {
   EDIT_FEED = 'editFeed',
   /** 获取朋友圈权限 */
   GET_FEED_PERMISSION = 'getFeedPermission',
+  /** 查看指定用户的朋友圈列表 */
+  FEED_USER_LIST = 'feedUserList',
 
   // 朋友圈点赞相关
   /** 点赞或取消点赞 */

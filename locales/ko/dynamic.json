@@ -26,7 +26,21 @@
     "permission": {
       "open": "전체 공개",
       "part_visible": "선택한 사람에게만 공개",
-      "not_anyone": "선택한 사람에게 비공개"
+      "not_anyone": "선택한 사람에게 비공개",
+      "privacy": "나만 보기",
+      "load_fail": "기존 공개 대상 목록을 불러오지 못했습니다. 새로고침 후 다시 시도해주세요"
+    },
+    "scope": {
+      "label": "공개 기간",
+      "all": "전체",
+      "half_year": "6개월 이내",
+      "three_days": "3일 이내"
+    },
+    "notice": {
+      "liked": "님이 회원님의 피드에 좋아요를 눌렀습니다",
+      "commented": "님이 회원님의 피드에 댓글을 남겼습니다",
+      "unread": "읽지 않음",
+      "feed_prefix": "피드: "
     },
     "modal": {
       "add_title": "피드 작성",
@@ -41,7 +55,24 @@
       "user_search_placeholder": "사용자 검색...",
       "comment_notice_title": "댓글 알림",
       "comment_notice_empty_title": "알림 없음",
-      "comment_notice_empty_desc": "아직 댓글이 없습니다"
+      "comment_notice_empty_desc": "아직 댓글이 없습니다",
+      "pick_image": "사진",
+      "pick_video": "동영상",
+      "unavailable_suffix": " (일시적으로 사용할 수 없음)",
+      "uploading": "업로드 중... {progress}%",
+      "location_placeholder": "위치",
+      "locate_me": "위치 찾기",
+      "locating": "위치 확인 중...",
+      "locate_unsupported": "이 기기는 위치 기능을 지원하지 않습니다",
+      "locate_denied": "위치 권한이 거부되었습니다. 시스템 설정에서 허용해 주세요",
+      "locate_timeout": "위치 확인 시간이 초과되었습니다. 다시 시도해 주세요",
+      "locate_failed": "위치 확인에 실패했습니다. 직접 입력할 수 있습니다",
+      "locate_fallback": "주소를 찾지 못해 좌표로 입력했습니다",
+      "scope_label": "공개 기간",
+      "mention_label": "{'@'}알림 대상",
+      "mention_select": "{'@'}알림 ({count})",
+      "mention_modal_title": "알림할 사람 선택",
+      "edit_title": "피드 수정"
     },
     "buttons": {
       "cancel": "취소",
@@ -55,7 +86,10 @@
     },
     "loading": "로딩 중...",
     "load_more": "더 보기",
-    "loaded_all": "모든 피드를 불러왔습니다"
+    "loaded_all": "모든 피드를 불러왔습니다",
+    "edit_success": "수정되었습니다",
+    "edit_fail": "수정에 실패했습니다, 다시 시도해주세요",
+    "user_feed_title": "{name}님의 피드"
   },
   "detail": {
     "content": {
@@ -76,7 +110,8 @@
     },
     "dropdown": {
       "report": "신고",
-      "delete": "피드 삭제"
+      "delete": "피드 삭제",
+      "edit": "수정"
     },
     "modal": {
       "title": "댓글 작성",
@@ -104,6 +139,12 @@
     "comment_fail": "댓글 등록에 실패했습니다, 다시 시도해주세요",
     "comment_delete_fail": "삭제에 실패했습니다, 다시 시도해주세요",
     "detail_missing": "피드를 찾을 수 없거나 삭제되었습니다",
-    "detail_fetch_fail": "피드 상세 정보를 불러오지 못했습니다"
+    "detail_fetch_fail": "피드 상세 정보를 불러오지 못했습니다",
+    "upload_fail": "업로드에 실패했습니다, 다시 시도해주세요",
+    "uploading_wait": "업로드 중입니다, 잠시만 기다려주세요",
+    "image_limit": "이미지는 최대 {count}장까지 선택할 수 있습니다",
+    "video_limit": "동영상은 최대 {count}개까지 선택할 수 있습니다",
+    "only_image": "이미지 파일을 선택해주세요",
+    "only_video": "동영상 파일을 선택해주세요"
   }
 }

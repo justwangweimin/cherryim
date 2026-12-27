@@ -26,7 +26,21 @@
     "permission": {
       "open": "Público",
       "part_visible": "Visible para los seleccionados",
-      "not_anyone": "Oculto para los seleccionados"
+      "not_anyone": "Oculto para los seleccionados",
+      "privacy": "Solo yo",
+      "load_fail": "No se pudo cargar la lista de visibilidad existente, actualiza y vuelve a intentarlo"
+    },
+    "scope": {
+      "label": "Rango de tiempo",
+      "all": "Todo",
+      "half_year": "Últimos 6 meses",
+      "three_days": "Últimos 3 días"
+    },
+    "notice": {
+      "liked": "le gustó tu publicación",
+      "commented": "comentó tu publicación",
+      "unread": "Sin leer",
+      "feed_prefix": "Publicación: "
     },
     "modal": {
       "add_title": "Nueva publicación",
@@ -41,7 +55,24 @@
       "user_search_placeholder": "Buscar usuarios...",
       "comment_notice_title": "Notificaciones de comentarios",
       "comment_notice_empty_title": "No hay notificaciones",
-      "comment_notice_empty_desc": "Aún no hay comentarios"
+      "comment_notice_empty_desc": "Aún no hay comentarios",
+      "pick_image": "Foto",
+      "pick_video": "Vídeo",
+      "unavailable_suffix": " (No disponible temporalmente)",
+      "uploading": "Subiendo... {progress}%",
+      "location_placeholder": "Ubicación",
+      "locate_me": "Ubicar",
+      "locating": "Ubicando...",
+      "locate_unsupported": "Este dispositivo no admite geolocalización",
+      "locate_denied": "Permiso de ubicación denegado, actívelo en los ajustes del sistema",
+      "locate_timeout": "Se agotó el tiempo de ubicación, inténtelo de nuevo",
+      "locate_failed": "No se pudo ubicar, puede escribir la ubicación manualmente",
+      "locate_fallback": "No se obtuvo la dirección, se completaron las coordenadas",
+      "scope_label": "Rango de tiempo",
+      "mention_label": "Mencionar",
+      "mention_select": "Mencionar ({count})",
+      "mention_modal_title": "Selecciona a quién mencionar",
+      "edit_title": "Editar publicación"
     },
     "buttons": {
       "cancel": "Cancelar",
@@ -55,7 +86,10 @@
     },
     "loading": "Cargando...",
     "load_more": "Cargar más",
-    "loaded_all": "Se han cargado todas las publicaciones"
+    "loaded_all": "Se han cargado todas las publicaciones",
+    "edit_success": "Actualizado",
+    "edit_fail": "No se pudo actualizar, inténtalo de nuevo",
+    "user_feed_title": "Publicaciones de {name}"
   },
   "detail": {
     "content": {
@@ -76,7 +110,8 @@
     },
     "dropdown": {
       "report": "Denunciar",
-      "delete": "Eliminar publicación"
+      "delete": "Eliminar publicación",
+      "edit": "Editar"
     },
     "modal": {
       "title": "Escribir un comentario",
@@ -104,6 +139,12 @@
     "comment_fail": "No se pudo publicar el comentario, inténtalo de nuevo",
     "comment_delete_fail": "No se pudo eliminar, inténtalo de nuevo",
     "detail_missing": "La publicación no existe o se ha eliminado",
-    "detail_fetch_fail": "No se pudieron obtener los detalles de la publicación"
+    "detail_fetch_fail": "No se pudieron obtener los detalles de la publicación",
+    "upload_fail": "No se pudo subir, inténtalo de nuevo",
+    "uploading_wait": "Subiendo, espera un momento",
+    "image_limit": "Puedes elegir hasta {count} imágenes",
+    "video_limit": "Puedes elegir hasta {count} vídeos",
+    "only_image": "Elige un archivo de imagen",
+    "only_video": "Elige un archivo de vídeo"
   }
 }

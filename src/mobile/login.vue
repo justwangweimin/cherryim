@@ -5,7 +5,7 @@
         <div class="h-full flex-col-center gap-40px">
           <div class="flex-center absolute top-13vh left-36px">
             <p class="text-(20px #333) dark:text-gray-400">{{ t('login.mobile.welcome_title') }}</p>
-            <img src="@/assets/mobile/2.svg" alt="" class="w-80px h-20px" />
+            <span class="ml-4px text-(20px #6BA18B) font-600 tracking-wide">CherryIM</span>
           </div>
 
           <!-- 选项卡导航 -->

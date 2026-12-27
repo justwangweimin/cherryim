@@ -26,7 +26,21 @@
     "permission": {
       "open": "Public",
       "part_visible": "Visible to selected",
-      "not_anyone": "Hidden from selected"
+      "not_anyone": "Hidden from selected",
+      "privacy": "Only me",
+      "load_fail": "Could not load the existing visibility list, please refresh and retry"
+    },
+    "scope": {
+      "label": "Time range",
+      "all": "All",
+      "half_year": "Last 6 months",
+      "three_days": "Last 3 days"
+    },
+    "notice": {
+      "liked": "liked your post",
+      "commented": "commented on your post",
+      "unread": "Unread",
+      "feed_prefix": "Post: "
     },
     "modal": {
       "add_title": "Post a feed",
@@ -41,7 +55,24 @@
       "user_search_placeholder": "Search users...",
       "comment_notice_title": "Comment notifications",
       "comment_notice_empty_title": "No notifications",
-      "comment_notice_empty_desc": "No comments yet"
+      "comment_notice_empty_desc": "No comments yet",
+      "pick_image": "Photo",
+      "pick_video": "Video",
+      "unavailable_suffix": " (Temporarily Unavailable)",
+      "uploading": "Uploading... {progress}%",
+      "location_placeholder": "Location",
+      "locate_me": "Locate",
+      "locating": "Locating...",
+      "locate_unsupported": "Geolocation is not supported on this device",
+      "locate_denied": "Location permission denied, please enable it in system settings",
+      "locate_timeout": "Locating timed out, please retry",
+      "locate_failed": "Locating failed, you can enter the location manually",
+      "locate_fallback": "Address not found, coordinates filled in",
+      "scope_label": "Time range",
+      "mention_label": "Mention",
+      "mention_select": "Mention ({count})",
+      "mention_modal_title": "Select people to mention",
+      "edit_title": "Edit post"
     },
     "buttons": {
       "cancel": "Cancel",
@@ -55,7 +86,10 @@
     },
     "loading": "loading...",
     "load_more": "Load more",
-    "loaded_all": "Loaded all feeds"
+    "loaded_all": "Loaded all feeds",
+    "edit_success": "Updated",
+    "edit_fail": "Update failed, please retry",
+    "user_feed_title": "{name}'s posts"
   },
   "detail": {
     "content": {
@@ -76,7 +110,8 @@
     },
     "dropdown": {
       "report": "Report",
-      "delete": "Delete feed"
+      "delete": "Delete feed",
+      "edit": "Edit"
     },
     "modal": {
       "title": "Post a comment",
@@ -104,6 +139,12 @@
     "comment_fail": "Comment failed, please retry",
     "comment_delete_fail": "Delete failed, please retry",
     "detail_missing": "Feed not found or removed",
-    "detail_fetch_fail": "Failed to fetch feed detail"
+    "detail_fetch_fail": "Failed to fetch feed detail",
+    "upload_fail": "Upload failed, please retry",
+    "uploading_wait": "Uploading, please wait",
+    "image_limit": "Up to {count} images",
+    "video_limit": "Up to {count} videos",
+    "only_image": "Please choose an image file",
+    "only_video": "Please choose a video file"
   }
 }

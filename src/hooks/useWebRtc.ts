@@ -92,7 +92,14 @@ const rtcCallBellUrl = '/sound/cherryim_bell.mp3'
  * webrtc 相关
  * @returns rtc 相关的状态和方法
  */
-export const useWebRtc = (roomId: string, remoteUserId: string, callType: CallTypeEnum, isReceiver: boolean) => {
+export const useWebRtc = (
+  roomId: string,
+  remoteUserId: string,
+  callType: CallTypeEnum,
+  isReceiver: boolean,
+  /** 设备/取流失败时是否自动挂断并关闭窗口（直播间传 false，避免无摄像头时窗口被关掉） */
+  autoHangupOnFailure = true
+) => {
   const { addListener } = useTauriListener()
 
   const router = useRouter()
@@ -256,6 +263,10 @@ export const useWebRtc = (roomId: string, remoteUserId: string, callType: CallTy
   const endCall = async () => {
     try {
       info('[收到通知] 结束通话')
+      if (!autoHangupOnFailure) {
+        // 直播间：只清理媒体与信令资源，窗口必须保留（由直播页自己决定退出）
+        return
+      }
       // 移动端router 回退
       if (!isMobile()) {
         await getCurrentWebviewWindow().close()
@@ -568,8 +579,12 @@ export const useWebRtc = (roomId: string, remoteUserId: string, callType: CallTy
         return false
       }
       clear() // 清理资源
-      if (!(await getDevices(type, endCall))) {
+      if (!(await getDevices(type, autoHangupOnFailure ? endCall : undefined))) {
         if (deviceAccessError.value === 'permission') {
+          return false
+        }
+        if (!autoHangupOnFailure) {
+          // 直播间：设备不可用不关窗，交由上层显示占位画面
           return false
         }
         window.$message.error('获取设备失败!')
@@ -595,11 +610,15 @@ export const useWebRtc = (roomId: string, remoteUserId: string, callType: CallTy
         }
       }, MAX_TIME_OUT_SECONDS * 1000)
 
-      if (!(await getLocalStream(type, endCall))) {
+      if (!(await getLocalStream(type, autoHangupOnFailure ? endCall : undefined))) {
         if (deviceAccessError.value === 'permission') {
           return false
         }
         clear()
+        if (!autoHangupOnFailure) {
+          // 直播间：取流失败不关窗，直播间继续以占位画面广播
+          return false
+        }
         // 获取本地媒体流失败时自动关闭窗口
         setTimeout(async () => {
           await endCall()

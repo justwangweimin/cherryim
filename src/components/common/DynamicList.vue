@@ -23,12 +23,14 @@
         @click="handleItemClick($event, item)">
         <!-- 用户信息 -->
         <div class="flex items-center gap-12px mb-12px">
-          <n-avatar :size="avatarSize" round :src="getUserAvatar(item)" />
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-6px">
-              <span class="text-15px font-bold text-[--text-color] truncate">
-                {{ getUserName(item) }}
-              </span>
+          <div class="flex items-center gap-12px min-w-0 cursor-pointer" @click.stop="openUserFeedModal(item.uid)">
+            <n-avatar :size="avatarSize" round :src="getUserAvatar(item)" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-6px">
+                <span class="text-15px font-bold text-[--text-color] truncate">
+                  {{ getUserName(item) }}
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -38,54 +40,44 @@
           {{ item.content }}
         </div>
 
-        <!-- 图片区域 -->
-        <div v-if="item.urls && item.urls.length > 0" class="mb-12px">
-          <!-- 单张图片 -->
-          <div v-if="item.urls.length === 1" class="inline-block max-w-full">
-            <n-image
-              :src="item.urls[0]"
-              :alt="t('dynamic.common.image_alt')"
-              :width="singleImageSize.width"
-              :height="singleImageSize.height"
-              :class="singleImageClass"
-              class="rounded-8px object-cover cursor-pointer"
-              @click.stop="handlePreviewImage(item.urls, 0)" />
-          </div>
-          <!-- 多张图片 - 九宫格布局 -->
-          <div
-            v-else
-            class="grid gap-4px"
-            :class="[item.urls.length === 2 ? 'grid-cols-2' : item.urls.length === 4 ? 'grid-cols-2' : 'grid-cols-3']"
-            :style="gridMaxWidth">
-            <n-image
-              v-for="(img, idx) in item.urls.slice(0, 9)"
-              :key="idx"
-              :src="img"
-              :alt="t('dynamic.common.image_alt')"
-              :width="gridImageSize.width"
-              :height="gridImageSize.height"
-              :class="gridImageClass"
-              class="rounded-8px object-cover cursor-pointer"
-              @click.stop="handlePreviewImage(item.urls, idx)" />
-          </div>
-        </div>
-
-        <!-- 视频区域 -->
-        <div v-else-if="item.videoUrl" class="mb-12px relative rounded-8px overflow-hidden">
-          <n-image
-            :src="item.videoUrl"
-            :alt="t('dynamic.common.video_alt')"
-            :width="videoSize.width"
-            :height="videoSize.height"
-            :class="videoClass"
-            class="object-cover cursor-pointer"
-            @click.stop="handleVideoPlay(item.videoUrl)" />
-          <!-- 播放图标 -->
-          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div :class="playIconSize" class="rounded-full bg-black/50 flex items-center justify-center">
-              <svg :class="playIconInnerSize" class="color-white">
-                <use href="#play"></use>
-              </svg>
+        <!-- 图片 + 视频统一区域：两者使用完全相同的格子结构与尺寸 -->
+        <div v-if="mediaList(item).length > 0" class="mb-12px media-item">
+          <div class="grid gap-4px" :class="mediaGridClass(mediaList(item).length)" :style="gridMaxWidth">
+            <div
+              v-for="(media, midx) in mediaList(item).slice(0, 9)"
+              :key="media.url + midx"
+              class="relative w-full aspect-square rounded-8px overflow-hidden cursor-pointer bg-#f5f5f5"
+              @click.stop="
+                media.type === 'image'
+                  ? handlePreviewImage(feedImages(item), feedImages(item).indexOf(media.url))
+                  : handleVideoPlay(media.url)
+              ">
+              <img
+                v-if="media.type === 'image'"
+                :src="media.url"
+                :alt="t('dynamic.common.image_alt')"
+                class="absolute inset-0 w-full h-full object-cover rounded-8px" />
+              <template v-else>
+                <img
+                  v-if="videoPosters[media.url]"
+                  :src="videoPosters[media.url]"
+                  alt=""
+                  class="absolute inset-0 w-full h-full object-cover rounded-8px" />
+                <video
+                  v-else
+                  :src="media.url"
+                  preload="metadata"
+                  muted
+                  playsinline
+                  class="absolute inset-0 w-full h-full object-cover rounded-8px pointer-events-none" />
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div :class="playIconSize" class="rounded-full bg-black/50 flex items-center justify-center">
+                    <svg :class="playIconInnerSize" class="color-white">
+                      <use href="#play"></use>
+                    </svg>
+                  </div>
+                </div>
+              </template>
             </div>
           </div>
         </div>
@@ -94,7 +86,13 @@
         <div class="mt-12px pt-8px border-t border-#f0f0f0">
           <!-- 操作按钮 - 固定高度防止闪烁 -->
           <div class="flex items-center justify-between gap-8px mb-8px h-28px">
-            <span class="text-12px text-#999 whitespace-nowrap">{{ formatTimestamp(item.createTime!) }}</span>
+            <span class="text-12px text-#999 whitespace-nowrap flex items-center gap-4px">
+              <span>{{ formatTimestamp(item.createTime!) }}</span>
+              <template v-if="item.location">
+                <svg class="size-12px"><use href="#local"></use></svg>
+                <span class="truncate max-w-160px">{{ item.location }}</span>
+              </template>
+            </span>
             <div class="flex items-center justify-end gap-8px">
               <!-- 点赞按钮 -->
               <div
@@ -214,11 +212,117 @@
         </div>
       </div>
     </n-modal>
+
+    <!-- 编辑动态 Modal -->
+    <n-modal
+      v-model:show="showEditModal"
+      preset="card"
+      :title="t('dynamic.list.modal.edit_title')"
+      style="width: 480px; max-width: 92vw"
+      :bordered="false">
+      <div class="flex flex-col gap-12px">
+        <n-input
+          v-model:value="editForm.content"
+          type="textarea"
+          :placeholder="t('dynamic.list.modal.content_placeholder')"
+          :rows="4"
+          :maxlength="2000"
+          show-count />
+        <div class="flex items-center gap-8px">
+          <svg class="size-16px color-#999"><use href="#local"></use></svg>
+          <n-input
+            v-model:value="editForm.location"
+            :placeholder="t('dynamic.list.modal.location_placeholder')"
+            :maxlength="100"
+            clearable />
+        </div>
+        <div class="flex items-center gap-8px">
+          <span class="text-13px text-#666 whitespace-nowrap">{{ t('dynamic.list.modal.visibility_label') }}</span>
+          <n-select
+            v-model:value="editForm.permission"
+            :options="permissionOptions"
+            size="small"
+            style="width: 180px" />
+        </div>
+        <div class="flex items-center gap-8px">
+          <span class="text-13px text-#666 whitespace-nowrap">{{ t('dynamic.list.modal.scope_label') }}</span>
+          <n-radio-group v-model:value="editForm.visibleScope" size="small">
+            <n-radio-button value="all">{{ t('dynamic.list.scope.all') }}</n-radio-button>
+            <n-radio-button value="halfYear">{{ t('dynamic.list.scope.half_year') }}</n-radio-button>
+            <n-radio-button value="threeDays">{{ t('dynamic.list.scope.three_days') }}</n-radio-button>
+          </n-radio-group>
+        </div>
+        <div class="flex gap-8px justify-end">
+          <n-button @click="showEditModal = false">{{ t('dynamic.detail.modal.cancel') }}</n-button>
+          <n-button type="primary" :loading="editLoading" @click="handleSubmitEdit">
+            {{ t('dynamic.list.buttons.confirm') }}
+          </n-button>
+        </div>
+      </div>
+    </n-modal>
+
+    <!-- 某人的朋友圈 Modal -->
+    <n-modal
+      v-model:show="showUserFeedModal"
+      preset="card"
+      :title="userFeedTitle"
+      style="width: 620px; max-width: 94vw; max-height: 80vh"
+      :bordered="false">
+      <n-spin :show="userFeedLoading">
+        <div class="max-h-60vh overflow-y-auto flex flex-col gap-12px">
+          <div v-if="userFeedList.length === 0 && !userFeedLoading" class="py-40px text-center text-13px text-#999">
+            {{ t('dynamic.list.empty') }}
+          </div>
+          <div v-for="uf in userFeedList" :key="uf.id" class="pb-12px border-b border-#f0f0f0 last:border-b-0">
+            <div class="text-14px text-[--text-color] leading-relaxed whitespace-pre-wrap break-words mb-8px">
+              {{ uf.content }}
+            </div>
+            <div v-if="feedImages(uf).length > 0" class="grid grid-cols-3 gap-4px mb-8px max-w-300px">
+              <n-image
+                v-for="(img, idx) in feedImages(uf).slice(0, 9)"
+                :key="idx"
+                :src="img"
+                class="w-full aspect-square rounded-6px object-cover cursor-pointer"
+                @click.stop="handlePreviewImage(feedImages(uf), idx)" />
+            </div>
+            <div v-if="feedVideos(uf).length > 0" class="grid grid-cols-3 gap-4px mb-8px max-w-300px">
+              <div
+                v-for="(video, vidx) in feedVideos(uf).slice(0, 9)"
+                :key="video + vidx"
+                class="relative rounded-6px overflow-hidden w-90px h-90px bg-#1f1f1f cursor-pointer"
+                @click.stop="handleVideoPlay(video)">
+                <video
+                  :src="video"
+                  preload="metadata"
+                  muted
+                  playsinline
+                  class="w-full h-full object-cover pointer-events-none" />
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <svg class="size-28px color-white"><use href="#play"></use></svg>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-6px text-12px text-#999">
+              <span>{{ formatTimestamp(uf.createTime!) }}</span>
+              <template v-if="uf.location">
+                <svg class="size-12px"><use href="#local"></use></svg>
+                <span class="truncate max-w-140px">{{ uf.location }}</span>
+              </template>
+            </div>
+          </div>
+          <div v-if="userFeedList.length > 0 && !userFeedIsLast" class="flex justify-center py-12px">
+            <n-button size="small" text type="primary" :loading="userFeedLoading" @click="loadMoreUserFeed">
+              {{ t('dynamic.list.load_more') }}
+            </n-button>
+          </div>
+        </div>
+      </n-spin>
+    </n-modal>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { storeToRefs } from 'pinia'
 import { useFeedStore, type FeedItem } from '@/stores/feed'
@@ -226,6 +330,8 @@ import { useUserStore } from '@/stores/user'
 import { useGroupStore } from '@/stores/group'
 import { AvatarUtils } from '@/utils/AvatarUtils'
 import { formatTimestamp } from '@/utils/ComputedTime'
+import { getFeedPermission } from '@/utils/ImRequestUtils'
+import { getVideoPoster, resolvePlayableVideoUrl } from '@/utils/VideoPoster'
 
 interface Props {
   mode?: 'pc' | 'mobile'
@@ -282,6 +388,96 @@ const commentContent = ref('')
 const commentLoading = ref(false)
 const currentCommentFeed = ref<FeedItem | null>(null)
 
+// ==================== 编辑动态 ====================
+const showEditModal = ref(false)
+const editLoading = ref(false)
+const editingFeed = ref<FeedItem | null>(null)
+const editForm = reactive<{
+  content: string
+  location: string
+  permission: NonNullable<FeedItem['permission']>
+  visibleScope: NonNullable<FeedItem['visibleScope']>
+  uidList: number[]
+}>({
+  content: '',
+  location: '',
+  permission: 'open',
+  visibleScope: 'all',
+  uidList: []
+})
+
+// 编辑时是否已取到原有限制名单（取不到就不允许提交，避免静默清空受众）
+const editPermLoaded = ref(true)
+
+const permissionOptions = computed(() => [
+  { label: t('dynamic.list.permission.open'), value: 'open' },
+  { label: t('dynamic.list.permission.part_visible'), value: 'partVisible' },
+  { label: t('dynamic.list.permission.not_anyone'), value: 'notAnyone' },
+  { label: t('dynamic.list.permission.privacy'), value: 'privacy' }
+])
+
+const openEditModal = (feed: FeedItem) => {
+  editingFeed.value = feed
+  editForm.content = feed.content || ''
+  editForm.location = feed.location || ''
+  editForm.permission = feed.permission || 'open'
+  editForm.visibleScope = feed.visibleScope || 'all'
+  editForm.uidList = []
+  // 部分可见 / 不给谁看 依赖受限名单；必须先取回原名单，否则提交会把受众清空
+  const needList = editForm.permission === 'partVisible' || editForm.permission === 'notAnyone'
+  editPermLoaded.value = !needList
+  showEditModal.value = true
+  if (needList) {
+    getFeedPermission({ feedId: String(feed.id) })
+      .then((res: any) => {
+        const data = res?.data || res || {}
+        editForm.uidList = (data.uidList || []).map((v: any) => Number(v))
+        editPermLoaded.value = true
+      })
+      .catch(() => {
+        editPermLoaded.value = false
+        window.$message.warning(t('dynamic.list.permission.load_fail'))
+      })
+  }
+}
+
+const handleSubmitEdit = async () => {
+  if (!editingFeed.value) return
+  if (!editForm.content.trim()) {
+    window.$message.warning(t('dynamic.messages.publish_empty'))
+    return
+  }
+  const needList = editForm.permission === 'partVisible' || editForm.permission === 'notAnyone'
+  if (needList && !editPermLoaded.value) {
+    window.$message.warning(t('dynamic.list.permission.load_fail'))
+    return
+  }
+  editLoading.value = true
+  try {
+    const urls = editingFeed.value.urls || undefined
+    await feedStore.updateFeed({
+      id: Number(editingFeed.value.id),
+      content: editForm.content.trim(),
+      mediaType: editingFeed.value.mediaType ?? 0,
+      urls,
+      videoUrl: editingFeed.value.videoUrl,
+      thumbUrl: editingFeed.value.thumbUrl,
+      permission: editForm.permission,
+      uidList: needList ? editForm.uidList : undefined,
+      location: editForm.location,
+      visibleScope: editForm.visibleScope,
+      mentionUids: (editingFeed.value.mentionList || []).map((m) => Number(m.uid))
+    })
+    showEditModal.value = false
+    window.$message.success(t('dynamic.list.edit_success'))
+  } catch (error) {
+    console.error('编辑动态失败:', error)
+    window.$message.error(t('dynamic.list.edit_fail'))
+  } finally {
+    editLoading.value = false
+  }
+}
+
 const getUserAvatar = (item: FeedItem) => {
   if (item.uid) {
     const userInfo = groupStore.getUserInfo(item.uid)
@@ -312,12 +508,70 @@ const getMoreOptions = (feed: FeedItem) => {
 
   if (feed.uid === userStore.userInfo?.uid) {
     options.unshift({
+      label: t('dynamic.detail.dropdown.edit'),
+      key: 'edit'
+    })
+    options.unshift({
       label: t('dynamic.detail.dropdown.delete'),
       key: 'delete'
     })
   }
 
   return options
+}
+
+// ==================== 某人的朋友圈 ====================
+const showUserFeedModal = ref(false)
+const userFeedLoading = ref(false)
+const userFeedList = ref<FeedItem[]>([])
+const userFeedIsLast = ref(false)
+const userFeedCursor = ref('')
+const userFeedUid = ref<string>('')
+
+const userFeedTitle = computed(() => t('dynamic.list.user_feed_title', { name: userFeedName.value }))
+
+const userFeedName = computed(() => {
+  if (!userFeedUid.value) return t('dynamic.common.unknown_user')
+  const info = groupStore.getUserInfo(userFeedUid.value)
+  return info?.name || info?.myName || t('dynamic.common.unknown_user')
+})
+
+const fetchUserFeed = async (isFresh: boolean) => {
+  if (!userFeedUid.value) return
+  if (!isFresh && (userFeedIsLast.value || userFeedLoading.value)) return
+  userFeedLoading.value = true
+  try {
+    const resp: any = await feedStore.getUserFeedList(
+      userFeedUid.value,
+      isFresh,
+      isFresh ? '' : userFeedCursor.value,
+      20
+    )
+    const list: FeedItem[] = resp?.list || []
+    if (isFresh) userFeedList.value = list
+    else userFeedList.value.push(...list)
+    userFeedCursor.value = resp?.cursor || ''
+    userFeedIsLast.value = !!resp?.isLast
+  } catch (error) {
+    console.error('获取用户朋友圈失败:', error)
+    window.$message.error(t('dynamic.messages.refresh_fail'))
+  } finally {
+    userFeedLoading.value = false
+  }
+}
+
+const openUserFeedModal = (uid: string) => {
+  if (!uid) return
+  userFeedUid.value = uid
+  userFeedList.value = []
+  userFeedCursor.value = ''
+  userFeedIsLast.value = false
+  showUserFeedModal.value = true
+  fetchUserFeed(true)
+}
+
+const loadMoreUserFeed = () => {
+  fetchUserFeed(false)
 }
 
 const handleMoreAction = async (feed: FeedItem, action: string) => {
@@ -331,18 +585,94 @@ const handleMoreAction = async (feed: FeedItem, action: string) => {
         window.$message.error(t('dynamic.messages.delete_fail'))
       }
       break
+    case 'edit':
+      openEditModal(feed)
+      break
     case 'report':
       window.$message.info(t('dynamic.messages.report_todo'))
       break
   }
 }
 
+const VIDEO_EXT_REG = /\.(mp4|mov|m4v|webm|avi|wmv|mpg|mpeg|flv|mkv|3gp|ts)(\?|#|$)/i
+
+const isVideoUrl = (url: string) => VIDEO_EXT_REG.test(url || '')
+
+// 图片 + 视频合并列表（保持 urls 原顺序），保证两者使用同一套网格尺寸
+const mediaList = (feed: FeedItem) => {
+  const list: { type: 'image' | 'video'; url: string }[] = []
+  const seen = new Set<string>()
+  ;(feed.urls || []).forEach((u) => {
+    if (!u || seen.has(u)) return
+    seen.add(u)
+    list.push({ type: isVideoUrl(u) ? 'video' : 'image', url: u })
+  })
+  if (!list.some((m) => m.type === 'video') && feed.videoUrl && !seen.has(feed.videoUrl)) {
+    list.push({ type: 'video', url: feed.videoUrl })
+  }
+  return list
+}
+
+// 多媒体网格列数：1 个占满一行，2/4 个两列，其余三列（图片与视频共用同一规则）
+const mediaGridClass = (count: number) => {
+  if (count === 1) return 'grid-cols-1'
+  if (count === 2 || count === 4) return 'grid-cols-2'
+  return 'grid-cols-3'
+}
+
+// 动态中的图片地址列表（剔除视频）
+const feedImages = (feed: FeedItem) => (feed.urls || []).filter((u) => !isVideoUrl(u))
+
+// 动态中的视频地址列表：以 urls 中的视频为准，urls 无视频时才回退到单值 videoUrl
+const feedVideos = (feed: FeedItem) => {
+  const list: string[] = []
+  ;(feed.urls || []).forEach((u) => {
+    if (isVideoUrl(u) && !list.includes(u)) list.push(u)
+  })
+  if (list.length === 0 && feed.videoUrl) list.push(feed.videoUrl)
+  return list
+}
+
 const handlePreviewImage = (images: string[], index: number) => {
   emit('previewImage', images, index)
 }
 
-const handleVideoPlay = (url: string) => {
-  emit('videoPlay', url)
+// 视频首帧封面：远程 mp4 直接放进 <video> 时部分设备不渲染首帧，统一抓帧后以图片展示
+const videoPosters = reactive<Record<string, string>>({})
+const posterRequested = new Set<string>()
+
+const requestPosters = () => {
+  const urls = new Set<string>()
+  ;(feedList.value || []).forEach((feed) => {
+    feedVideos(feed)
+      .slice(0, 9)
+      .forEach((url) => {
+        if (url) urls.add(url)
+      })
+  })
+  urls.forEach((url) => {
+    if (videoPosters[url] || posterRequested.has(url)) return
+    posterRequested.add(url)
+    getVideoPoster(url)
+      .then((dataUrl) => {
+        if (dataUrl) videoPosters[url] = dataUrl
+      })
+      .catch(() => {
+        // 取帧失败时保留原生 video 兜底
+      })
+  })
+}
+
+watch(
+  () => (feedList.value || []).map((feed) => feedVideos(feed).join('|')).join(','),
+  () => requestPosters(),
+  { immediate: true }
+)
+
+const handleVideoPlay = async (url: string) => {
+  // 播放统一走本地文件，避免部分设备直接播放远程 mp4 失败
+  const playable = await resolvePlayableVideoUrl(url)
+  emit('videoPlay', playable || url)
 }
 
 const handleLoadMore = () => {
@@ -351,10 +681,14 @@ const handleLoadMore = () => {
 
 const handleItemClick = (event: MouseEvent, feed: FeedItem) => {
   const target = event.target as HTMLElement
+  // 操作按钮、图片/视频、头像等各自有独立交互，不触发进入详情
   const isActionButton =
     target.closest('.action-button') ||
     target.closest('[class*="flex items-center justify-end"]') ||
-    (target.closest('svg') && target.closest('[class*="flex items-center justify-center"]'))
+    target.closest('.media-item') ||
+    target.closest('.n-image') ||
+    target.closest('video') ||
+    target.closest('.n-avatar')
 
   if (!isActionButton) {
     emit('itemClick', feed.id)

@@ -9,28 +9,31 @@
         <DynamicDetail :feed-id="feedId" mode="mobile" @preview-image="previewImage" @video-play="handleVideoPlay" />
       </template>
     </MobileScaffold>
+
+    <FeedMediaViewer ref="mediaViewerRef" />
   </MobileLayout>
 </template>
 
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
 import DynamicDetail from '@/components/common/DynamicDetail.vue'
+import FeedMediaViewer from '@/mobile/components/community/FeedMediaViewer.vue'
 
 const route = useRoute()
 
 // 获取动态ID（使用 computed 使其响应式）
 const feedId = computed(() => route.params.id as string)
 
+const mediaViewerRef = ref<InstanceType<typeof FeedMediaViewer> | null>(null)
+
 // 图片预览
 const previewImage = (images: string[], index: number) => {
-  console.log('预览图片:', images, index)
-  // TODO: 实现图片预览功能
+  mediaViewerRef.value?.openImage(images, index)
 }
 
 // 视频播放
 const handleVideoPlay = (url: string) => {
-  console.log('播放视频:', url)
-  // TODO: 实现视频播放功能
+  mediaViewerRef.value?.openVideo(url)
 }
 </script>
 

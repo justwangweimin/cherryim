@@ -3,17 +3,18 @@ import { ref, reactive } from 'vue'
 import { StoresEnum } from '@/enums'
 import {
   feedList as getFeedListApi,
+  feedUserList as getFeedUserListApi,
   feedDetail as getFeedDetailApi,
   pushFeed,
   delFeed,
   editFeed,
   feedLikeToggle,
-  feedLikeList,
+  feedLikeListSilent,
+  feedCommentAllSilent,
   feedLikeCount,
   feedLikeHasLiked,
   feedCommentAdd,
   feedCommentDelete,
-  feedCommentAll,
   feedCommentCount
 } from '@/utils/ImRequestUtils'
 
@@ -47,6 +48,7 @@ export interface FeedItem {
   content: string
   urls?: string[] | null // 图片URL列表
   videoUrl?: string
+  thumbUrl?: string // 视频封面URL
   createTime?: number
   createBy?: string // 创建者ID
   uid: string // 用户ID
@@ -59,6 +61,10 @@ export interface FeedItem {
   userName?: string
   userAvatar?: string
   permission?: 'privacy' | 'open' | 'partVisible' | 'notAnyone'
+  location?: string // 位置文案
+  visibleScope?: 'all' | 'halfYear' | 'threeDays' // 可见时间窗
+  mentionList?: LikeUser[] // 被@提醒的用户列表
+  mine?: boolean // 是否为自己发布的
 }
 
 // 发布动态参数
@@ -67,9 +73,13 @@ export interface PublishFeedParams {
   mediaType: 0 | 1 | 2
   urls?: string[]
   videoUrl?: string
+  thumbUrl?: string
   permission: 'privacy' | 'open' | 'partVisible' | 'notAnyone'
   uidList?: number[]
   targetIds?: number[]
+  location?: string
+  visibleScope?: 'all' | 'halfYear' | 'threeDays'
+  mentionUids?: number[]
 }
 
 // 编辑动态参数
@@ -79,9 +89,13 @@ export interface EditFeedParams {
   mediaType: 0 | 1 | 2
   urls?: string[]
   videoUrl?: string
+  thumbUrl?: string
   permission: 'privacy' | 'open' | 'partVisible' | 'notAnyone'
   uidList?: number[]
   targetIds?: number[]
+  location?: string
+  visibleScope?: 'all' | 'halfYear' | 'threeDays'
+  mentionUids?: number[]
 }
 
 export const useFeedStore = defineStore(
@@ -153,6 +167,27 @@ export const useFeedStore = defineStore(
         throw error
       } finally {
         feedOptions.isLoading = false
+      }
+    }
+
+    /**
+     * 获取指定用户的朋友圈列表（独立分页，不影响主列表）
+     * @param uid 目标用户
+     * @param isFresh 是否从头加载
+     * @param cursor 游标
+     * @param pageSize 每页数量
+     */
+    const getUserFeedList = async (uid: number | string, isFresh = true, cursor = '', pageSize = 20) => {
+      try {
+        const response = await getFeedUserListApi({
+          uid: Number(uid),
+          pageSize,
+          cursor: isFresh ? '' : cursor
+        })
+        return response
+      } catch (error) {
+        console.error('获取用户朋友圈列表失败:', error)
+        throw error
       }
     }
 
@@ -317,7 +352,7 @@ export const useFeedStore = defineStore(
      */
     const getLikeList = async (feedId: string) => {
       try {
-        return await feedLikeList({ feedId })
+        return await feedLikeListSilent({ feedId })
       } catch (error) {
         console.error('获取点赞列表失败:', error)
         throw error
@@ -402,7 +437,7 @@ export const useFeedStore = defineStore(
      */
     const getCommentList = async (feedId: string) => {
       try {
-        return await feedCommentAll({ feedId })
+        return await feedCommentAllSilent({ feedId })
       } catch (error) {
         console.error('获取评论列表失败:', error)
         throw error
@@ -465,6 +500,7 @@ export const useFeedStore = defineStore(
       unreadCount,
       feedUnreadStatus,
       getFeedList,
+      getUserFeedList,
       publishFeed,
       deleteFeed,
       updateFeed,

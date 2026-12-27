@@ -1,0 +1,55 @@
+{
+  "page": {
+    "title": "Momentos de amigos",
+    "mobile_title": "Momentos",
+    "cover_change": "Cambiar portada",
+    "cover_uploading": "Subiendo portada…",
+    "cover_success": "Portada actualizada",
+    "cover_fail": "No se pudo subir la portada",
+    "signature_empty": "Toca para añadir una firma",
+    "signature_placeholder": "Escribe tu firma",
+    "signature_save": "Guardar",
+    "signature_success": "Firma actualizada",
+    "signature_fail": "No se pudo actualizar la firma",
+    "publish": "Publicar",
+    "refresh": "Actualizar",
+    "new_moments": "{count} momentos nuevos",
+    "empty": "Todavía no hay momentos",
+    "empty_mine": "Aún no has publicado, pulsa Publicar arriba a la derecha",
+    "load_more": "Cargar más",
+    "loading": "Cargando…",
+    "loaded_all": "No hay más",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "permission": "Quién puede ver",
+    "visible_scope": "Periodo visible",
+    "entry": "Momentos"
+  },
+  "actions": {
+    "like": "Me gusta",
+    "comment": "Comentar",
+    "reply": "responder",
+    "send": "Enviar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "detail": "Ver detalles",
+    "edit": "Editar"
+  },
+  "common": {
+    "unknown_user": "Usuario desconocido",
+    "name_separator": ", "
+  },
+  "comments": {
+    "view_all": "Ver los {count} comentarios",
+    "placeholder": "Comentar",
+    "reply_placeholder": "Responder a {name}: ",
+    "empty": "Todavía no hay comentarios"
+  },
+  "messages": {
+    "like_fail": "No se pudo dar me gusta",
+    "comment_ok": "Comentario publicado",
+    "comment_fail": "No se pudo comentar",
+    "delete_ok": "Eliminado",
+    "delete_fail": "No se pudo eliminar"
+  }
+}

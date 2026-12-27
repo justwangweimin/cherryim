@@ -26,7 +26,21 @@
     "permission": {
       "open": "公开",
       "part_visible": "部分可见",
-      "not_anyone": "不给谁看"
+      "not_anyone": "不给谁看",
+      "privacy": "仅自己可见",
+      "load_fail": "未能读取原有的可见名单，请刷新后重试"
+    },
+    "scope": {
+      "label": "可见时间",
+      "all": "全部",
+      "half_year": "半年内",
+      "three_days": "三天内"
+    },
+    "notice": {
+      "liked": "赞了你的动态",
+      "commented": "评论了你的动态",
+      "unread": "未读",
+      "feed_prefix": "动态："
     },
     "modal": {
       "add_title": "发布动态",
@@ -41,7 +55,24 @@
       "user_search_placeholder": "搜索用户...",
       "comment_notice_title": "评论通知",
       "comment_notice_empty_title": "暂无评论通知",
-      "comment_notice_empty_desc": "暂无评论记录呢"
+      "comment_notice_empty_desc": "暂无评论记录呢",
+      "pick_image": "图片",
+      "pick_video": "视频",
+      "unavailable_suffix": "（暂不可用）",
+      "uploading": "上传中... {progress}%",
+      "location_placeholder": "所在位置",
+      "locate_me": "定位",
+      "locating": "定位中...",
+      "locate_unsupported": "当前设备不支持定位",
+      "locate_denied": "定位权限被拒绝，请在系统设置中开启",
+      "locate_timeout": "定位超时，请重试",
+      "locate_failed": "定位失败，可手动填写位置",
+      "locate_fallback": "未获取到地址名称，已填入坐标",
+      "scope_label": "可见时间",
+      "mention_label": "{'@'}提醒谁看",
+      "mention_select": "{'@'}提醒 ({count})",
+      "mention_modal_title": "选择要提醒的人",
+      "edit_title": "编辑动态"
     },
     "buttons": {
       "cancel": "取消",
@@ -55,7 +86,10 @@
     },
     "loading": "加载中...",
     "load_more": "加载更多",
-    "loaded_all": "已加载全部动态"
+    "loaded_all": "已加载全部动态",
+    "edit_success": "修改成功",
+    "edit_fail": "修改失败，请重试",
+    "user_feed_title": "{name} 的朋友圈"
   },
   "detail": {
     "content": {
@@ -76,7 +110,8 @@
     },
     "dropdown": {
       "report": "举报",
-      "delete": "删除动态"
+      "delete": "删除动态",
+      "edit": "编辑"
     },
     "modal": {
       "title": "发表评论",
@@ -104,6 +139,12 @@
     "comment_fail": "评论失败，请重试",
     "comment_delete_fail": "删除失败，请重试",
     "detail_missing": "动态不存在或已被删除",
-    "detail_fetch_fail": "获取动态详情失败"
+    "detail_fetch_fail": "获取动态详情失败",
+    "upload_fail": "上传失败，请重试",
+    "uploading_wait": "正在上传，请稍候",
+    "image_limit": "最多选择 {count} 张图片",
+    "video_limit": "最多选择 {count} 个视频",
+    "only_image": "请选择图片文件",
+    "only_video": "请选择视频文件"
   }
 }

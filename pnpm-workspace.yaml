@@ -1,6 +1,10 @@
 packages:
   - "."
 
+# pnpm 12 在 run script 前自动重装依赖会与本地 node_modules 冲突，
+# 依赖安装由显式 pnpm install 管理，脚本执行不再触发隐式安装
+verifyDepsBeforeRun: false
+
 allowBuilds:
   '@parcel/watcher': false
   '@vue-office/docx': true

@@ -28,6 +28,7 @@ import NoticeDetail from '#/views/chat-room/notice/NoticeDetail.vue'
 import NoticeEdit from '#/views/chat-room/notice/NoticeEdit.vue'
 import NoticeList from '#/views/chat-room/notice/NoticeList.vue'
 import MobileCommunity from '#/views/community/index.vue'
+import MobileMoments from '#/views/moments/index.vue'
 import DynamicDetailPage from '#/views/community/DynamicDetailPage.vue'
 import AddFriends from '#/views/friends/AddFriends.vue'
 import ConfirmAddFriend from '#/views/friends/ConfirmAddFriend.vue'
@@ -335,6 +336,16 @@ const getMobileRoutes = (): Array<RouteRecordRaw> => [
     name: 'mobileDynamicDetail',
     component: DynamicDetailPage,
     props: true
+  },
+  {
+    path: '/mobile/moments',
+    name: 'mobileMoments',
+    component: MobileMoments
+  },
+  {
+    path: '/mobile/live',
+    name: 'mobileLive',
+    component: () => import('#/views/live/index.vue')
   }
 ]
 
@@ -418,6 +429,16 @@ const getDesktopRoutes = (): Array<RouteRecordRaw> => [
     path: '/dynamicDetail',
     name: 'dynamicDetail',
     component: () => import('@/plugins/dynamic/detail.vue')
+  },
+  {
+    path: '/moments',
+    name: 'moments',
+    component: () => import('@/plugins/moments/index.vue')
+  },
+  {
+    path: '/live',
+    name: 'live',
+    component: () => import('@/plugins/live/index.vue')
   },
   {
     path: '/onlineStatus',

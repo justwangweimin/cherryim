@@ -53,6 +53,14 @@ export const usePluginsStore = defineStore(
             }
           : plugin
       })
+      // 版本升级后新增的内置插件：本地缓存里没有时自动补入，保证老账号也能看到
+      latest
+        .filter((p) => p.state === PluginEnum.BUILTIN)
+        .forEach((builtin) => {
+          if (!plugins.value.some((p) => p.url === builtin.url)) {
+            plugins.value.push({ ...builtin })
+          }
+        })
     }
 
     watch(pluginsList, (latest) => syncPluginsWithLocale(latest), { immediate: true })

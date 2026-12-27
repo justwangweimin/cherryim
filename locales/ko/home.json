@@ -31,6 +31,10 @@
   "plugins": {
     "dynamic": "모멘트",
     "dynamic_short_title": "모멘트",
+    "moments": "친구 모멘트",
+    "moments_short_title": "모멘트",
+    "live": "라이브 방송",
+    "live_short_title": "라이브",
     "chatbot": "챗봇",
     "chatbot_short_title": "챗봇",
     "status": {

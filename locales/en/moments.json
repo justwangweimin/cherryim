@@ -1,0 +1,55 @@
+{
+  "page": {
+    "title": "Friends' Moments",
+    "mobile_title": "Moments",
+    "cover_change": "Change cover",
+    "cover_uploading": "Uploading cover…",
+    "cover_success": "Cover updated",
+    "cover_fail": "Failed to upload cover",
+    "signature_empty": "Tap to add a signature",
+    "signature_placeholder": "Enter your signature",
+    "signature_save": "Save",
+    "signature_success": "Signature updated",
+    "signature_fail": "Failed to update signature",
+    "publish": "Post",
+    "refresh": "Refresh",
+    "new_moments": "{count} new moments",
+    "empty": "No moments yet",
+    "empty_mine": "No moments yet, tap Post at the top right",
+    "load_more": "Load more",
+    "loading": "Loading…",
+    "loaded_all": "No more moments",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "permission": "Who can see",
+    "visible_scope": "Visible period",
+    "entry": "Moments"
+  },
+  "actions": {
+    "like": "Like",
+    "comment": "Comment",
+    "reply": "reply",
+    "send": "Send",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "detail": "View details",
+    "edit": "Edit"
+  },
+  "common": {
+    "unknown_user": "Unknown user",
+    "name_separator": ", "
+  },
+  "comments": {
+    "view_all": "View all {count} comments",
+    "placeholder": "Comment",
+    "reply_placeholder": "Reply to {name}: ",
+    "empty": "No comments yet"
+  },
+  "messages": {
+    "like_fail": "Failed to like",
+    "comment_ok": "Comment posted",
+    "comment_fail": "Failed to comment",
+    "delete_ok": "Deleted",
+    "delete_fail": "Failed to delete"
+  }
+}

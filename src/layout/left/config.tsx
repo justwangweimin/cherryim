@@ -159,6 +159,44 @@ const basePluginsList: Array<Omit<STO.Plugins<PluginEnum>, 'title' | 'shortTitle
       resizable: true
     },
     miniShow: false
+  },
+  {
+    url: 'moments',
+    icon: 'xiangce',
+    iconAction: 'xiangce',
+    state: PluginEnum.BUILTIN,
+    isAdd: true,
+    dot: false,
+    progress: 0,
+    size: {
+      width: 600,
+      height: 900,
+      minWidth: 560,
+      minHeight: 600
+    },
+    window: {
+      resizable: true
+    },
+    miniShow: false
+  },
+  {
+    url: 'live',
+    icon: 'play',
+    iconAction: 'play-action',
+    state: PluginEnum.BUILTIN,
+    isAdd: true,
+    dot: false,
+    progress: 0,
+    size: {
+      width: 1100,
+      height: 720,
+      minWidth: 880,
+      minHeight: 600
+    },
+    window: {
+      resizable: true
+    },
+    miniShow: false
   }
   // {
   //   icon: 'Music',
@@ -238,6 +276,16 @@ const usePluginsList = () =>
         ...basePluginsList[1],
         title: t('home.plugins.chatbot'),
         shortTitle: t('home.plugins.chatbot_short_title')
+      },
+      {
+        ...basePluginsList[2],
+        title: t('home.plugins.moments'),
+        shortTitle: t('home.plugins.moments_short_title')
+      },
+      {
+        ...basePluginsList[3],
+        title: t('home.plugins.live'),
+        shortTitle: t('home.plugins.live_short_title')
       }
     ])
   })()

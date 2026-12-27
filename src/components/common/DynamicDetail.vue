@@ -52,16 +52,16 @@
         </div>
       </div>
 
-      <!-- 图片区域 -->
-      <div v-if="feedDetail.urls && feedDetail.urls.length > 0" class="mb-20px w-full max-w-full overflow-hidden">
+      <!-- 图片区域（urls 中剔除视频地址） -->
+      <div v-if="detailImages.length > 0" class="mb-20px w-full max-w-full overflow-hidden">
         <!-- 单张图片 -->
-        <div v-if="feedDetail.urls.length === 1" class="w-full max-w-full overflow-hidden group">
+        <div v-if="detailImages.length === 1" class="w-full max-w-full overflow-hidden group">
           <div class="relative rounded-12px overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300">
             <img
-              :src="feedDetail.urls[0]"
+              :src="detailImages[0]"
               :alt="t('dynamic.common.image_alt')"
               class="w-full max-w-full h-auto max-h-500px object-contain cursor-pointer bg-#e3e3e340 dark:bg-#303030 block transform group-hover:scale-105 transition-transform duration-300"
-              @click.stop="handlePreviewImage(feedDetail.urls, 0)" />
+              @click.stop="handlePreviewImage(detailImages, 0)" />
             <div
               class="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300 pointer-events-none"></div>
             <!-- 查看大图提示 -->
@@ -83,13 +83,13 @@
           v-else
           class="grid gap-8px w-full max-w-full"
           :class="[
-            feedDetail.urls.length === 2 ? 'grid-cols-2' : feedDetail.urls.length === 4 ? 'grid-cols-2' : 'grid-cols-3'
+            detailImages.length === 2 ? 'grid-cols-2' : detailImages.length === 4 ? 'grid-cols-2' : 'grid-cols-3'
           ]">
           <div
-            v-for="(img, idx) in feedDetail.urls.slice(0, 9)"
+            v-for="(img, idx) in detailImages.slice(0, 9)"
             :key="idx"
             class="aspect-square overflow-hidden rounded-8px bg-#e3e3e340 dark:bg-#303030 cursor-pointer w-full group relative shadow-md hover:shadow-lg transition-all duration-300"
-            @click.stop="handlePreviewImage(feedDetail.urls, idx)">
+            @click.stop="handlePreviewImage(detailImages, idx)">
             <img
               :src="img"
               :alt="t('dynamic.common.image_alt')"
@@ -104,40 +104,41 @@
         </div>
       </div>
 
-      <!-- 视频区域 -->
-      <div
-        v-else-if="feedDetail.videoUrl"
-        class="mb-20px relative rounded-12px overflow-hidden cursor-pointer bg-#e3e3e340 dark:bg-#303030 w-full max-w-full group shadow-lg hover:shadow-xl transition-all duration-300"
-        @click.stop="handleVideoPlay(feedDetail.videoUrl)">
-        <img
-          :src="feedDetail.videoUrl"
-          :alt="t('dynamic.common.video_alt')"
-          class="w-full max-w-full h-auto max-h-500px object-contain block transform group-hover:scale-105 transition-transform duration-300" />
-        <!-- 遮罩层 -->
-        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300"></div>
-        <!-- 播放图标 -->
-        <div class="absolute inset-0 flex items-center justify-center">
+      <!-- 视频区域（支持多条视频，可与图片同时展示） -->
+      <div v-if="detailVideos.length > 0" class="mb-20px w-full max-w-full">
+        <div
+          class="grid gap-8px w-full max-w-full"
+          :class="[
+            detailVideos.length === 2 ? 'grid-cols-2' : detailVideos.length === 4 ? 'grid-cols-2' : 'grid-cols-3'
+          ]">
           <div
-            class="w-72px h-72px rounded-full bg-#13987F/90 flex items-center justify-center backdrop-blur-md shadow-2xl transform group-hover:scale-110 transition-all duration-300 ring-4 ring-white/30">
-            <svg class="w-32px h-32px text-white ml-2px" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M8 5v14l11-7z" />
-            </svg>
+            v-for="(video, vidx) in detailVideos.slice(0, 9)"
+            :key="video + vidx"
+            class="relative aspect-square rounded-8px overflow-hidden cursor-pointer bg-#1f1f1f group shadow-md hover:shadow-lg transition-all duration-300"
+            @click.stop="handleVideoPlay(video)">
+            <img
+              v-if="videoPosters[video]"
+              :src="videoPosters[video]"
+              alt=""
+              class="w-full h-full object-cover pointer-events-none" />
+            <video
+              v-else
+              :src="video"
+              preload="metadata"
+              muted
+              playsinline
+              class="w-full h-full object-cover pointer-events-none" />
+            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300"></div>
+            <!-- 播放图标 -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div
+                class="w-56px h-56px rounded-full bg-#13987F/90 flex items-center justify-center backdrop-blur-md shadow-2xl transform group-hover:scale-110 transition-all duration-300 ring-4 ring-white/30">
+                <svg class="w-28px h-28px text-white ml-2px" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+            </div>
           </div>
-        </div>
-        <!-- 视频标签 -->
-        <div
-          class="absolute top-12px left-12px bg-black/60 text-white px-12px py-6px rounded-full text-12px font-500 backdrop-blur-sm flex items-center gap-6px">
-          <svg class="w-14px h-14px" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M4 4h16v12H4z" />
-            <path d="M8 20h8" />
-            <path d="M12 16v4" />
-          </svg>
-          {{ t('dynamic.detail.content.video_tag') }}
-        </div>
-        <!-- 播放提示 -->
-        <div
-          class="absolute bottom-12px right-12px bg-black/60 text-white px-12px py-6px rounded-full text-12px opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm">
-          {{ t('dynamic.detail.content.video_cta') }}
         </div>
       </div>
 
@@ -243,7 +244,7 @@
                     {{ t('dynamic.detail.actions.reply') }}
                   </span>
                   <span
-                    v-if="comment.uid === userStore.userInfo?.uid"
+                    v-if="canDeleteComment(comment)"
                     class="cursor-pointer hover:text-#ff6b6b"
                     @click="handleDeleteComment(comment.id)">
                     {{ t('dynamic.detail.actions.delete') }}
@@ -308,6 +309,7 @@ import { useUserStore } from '@/stores/user'
 import { useGroupStore } from '@/stores/group'
 import { formatTimestamp } from '@/utils/ComputedTime'
 import { AvatarUtils } from '@/utils/AvatarUtils'
+import { getVideoPoster, resolvePlayableVideoUrl } from '@/utils/VideoPoster'
 
 interface Props {
   feedId: string
@@ -384,12 +386,52 @@ const handleMoreAction = async (feed: FeedItem, action: string) => {
   }
 }
 
+const VIDEO_EXT_REG = /\.(mp4|mov|m4v|webm|avi|wmv|mpg|mpeg|flv|mkv|3gp|ts)(\?|#|$)/i
+
+const isVideoUrl = (url: string) => VIDEO_EXT_REG.test(url || '')
+
+// 图片地址列表（剔除视频）
+const detailImages = computed(() => ((feedDetail.value?.urls || []) as string[]).filter((u) => !isVideoUrl(u)))
+
+// 视频地址列表：以 urls 中的视频为准，urls 无视频时才回退到单值 videoUrl
+const detailVideos = computed(() => {
+  const feed = feedDetail.value
+  if (!feed) return [] as string[]
+  const list = ((feed.urls || []) as string[]).filter((u) => isVideoUrl(u))
+  if (list.length === 0 && feed.videoUrl) list.push(feed.videoUrl)
+  return list
+})
+
 const handlePreviewImage = (images: string[], index: number) => {
   emit('previewImage', images, index)
 }
 
-const handleVideoPlay = (url: string) => {
-  emit('videoPlay', url)
+// 视频首帧封面：远程 mp4 直接放进 <video> 在部分设备上不显示首帧，统一抓帧后以图片展示
+const videoPosters = reactive<Record<string, string>>({})
+const posterRequested = new Set<string>()
+
+watch(
+  detailVideos,
+  (list) => {
+    list.slice(0, 9).forEach((url) => {
+      if (!url || videoPosters[url] || posterRequested.has(url)) return
+      posterRequested.add(url)
+      getVideoPoster(url)
+        .then((dataUrl) => {
+          if (dataUrl) videoPosters[url] = dataUrl
+        })
+        .catch(() => {
+          // 取帧失败保留原生 video 兜底
+        })
+    })
+  },
+  { immediate: true }
+)
+
+const handleVideoPlay = async (url: string) => {
+  // 播放统一走本地文件，避免部分设备直接播放远程 mp4 失败
+  const playable = await resolvePlayableVideoUrl(url)
+  emit('videoPlay', playable || url)
 }
 
 const handleToggleLike = async () => {
@@ -473,6 +515,14 @@ const handleSubmitComment = async () => {
 const handleReplyComment = (comment: any) => {
   replyingComment.value = comment
   showCommentInput.value = true
+}
+
+// 评论作者本人、或该条动态的作者，都可以删除这条评论
+const canDeleteComment = (comment: any) => {
+  const myUid = userStore.userInfo?.uid
+  if (!myUid) return false
+  if (comment.uid === myUid) return true
+  return !!feedDetail.value && feedDetail.value.uid === myUid
 }
 
 const handleDeleteComment = async (commentId: string) => {

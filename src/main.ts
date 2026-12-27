@@ -10,6 +10,7 @@ import { pinia } from '@/stores'
 import { initializePlatform, isIOS, isMobile } from '@/utils/PlatformConstants'
 import { startWebVitalObserver } from '@/utils/WebVitalsObserver'
 import { invoke } from '@tauri-apps/api/core'
+import { info as infoLog } from '@tauri-apps/plugin-log'
 import App from '@/App.vue'
 
 initializePlatform()
@@ -82,10 +83,17 @@ void bootstrap().catch((error) => {
   console.error('[bootstrap] failed:', error)
 })
 
-app.config.errorHandler = (err) => {
+app.config.errorHandler = (err, _instance, info) => {
   if (err instanceof AppException) {
     window.$message.error(err.message)
     return
   }
-  throw err
+  const detail = err instanceof Error ? err.message : String(err)
+  const stack = err instanceof Error && err.stack ? err.stack : 'no-stack'
+  console.error('[vue-error]', detail, info, stack)
+  try {
+    infoLog('[vue-error] ' + detail + ' | ' + info + ' | ' + stack)
+  } catch {
+    /* ignore */
+  }
 }

@@ -34,6 +34,8 @@
       </div>
     </template>
   </MobileScaffold>
+  <!-- 图片/视频预览浮层必须挂在页面顶层：MobileScaffold 只渲染具名插槽，放入其中不会被挂载 -->
+  <FeedMediaViewer ref="mediaViewerRef" />
 </template>
 <script setup lang="ts">
 import PersonalInfo from '#/components/my/PersonalInfo.vue'
@@ -41,6 +43,7 @@ import Settings from '#/components/my/Settings.vue'
 import router from '@/router'
 import { useFeedStore } from '@/stores/feed'
 import DynamicList from '@/components/common/DynamicList.vue'
+import FeedMediaViewer from '@/mobile/components/community/FeedMediaViewer.vue'
 import { useSwipe } from '@vueuse/core'
 
 const feedStore = useFeedStore()
@@ -53,16 +56,16 @@ const loadMore = async () => {
   await feedStore.loadMore()
 }
 
+const mediaViewerRef = ref<InstanceType<typeof FeedMediaViewer> | null>(null)
+
 // 图片预览
 const previewImage = (images: string[], index: number) => {
-  console.log('预览图片:', images, index)
-  // TODO: 实现图片预览功能
+  mediaViewerRef.value?.openImage(images, index)
 }
 
 // 视频播放
 const handleVideoPlay = (url: string) => {
-  console.log('播放视频:', url)
-  // TODO: 实现视频播放功能
+  mediaViewerRef.value?.openVideo(url)
 }
 
 // 处理动态项点击

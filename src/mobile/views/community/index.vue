@@ -52,6 +52,27 @@
           <div class="flex h-95% w-full relative">
             <img class="w-full h-full object-contain bg-#90909048 dark:bg-#111" src="/cherryim.png" alt="" />
           </div>
+          <!-- 右上角朋友圈入口 -->
+          <div
+            class="absolute right-16px flex items-center gap-4px h-30px px-12px rounded-full bg-#00000047 color-white text-13px cursor-pointer"
+            :style="{ top: 'calc(env(safe-area-inset-top, 0px) + 10px)' }"
+            @click="goMoments">
+            <svg class="size-15px color-white"><use href="#xiangce"></use></svg>
+            <span>{{ t('moments.page.entry') }}</span>
+            <span
+              v-if="feedStore.unreadCount > 0"
+              class="ml-2px min-w-16px h-16px px-4px rounded-full bg-#ff5b5b text-white text-10px flex-center">
+              {{ feedStore.unreadCount > 99 ? '99+' : feedStore.unreadCount }}
+            </span>
+          </div>
+          <!-- 右上角直播入口 -->
+          <div
+            class="absolute right-16px flex items-center gap-4px h-30px px-12px rounded-full bg-#ff4d6d color-white text-13px cursor-pointer"
+            :style="{ top: 'calc(env(safe-area-inset-top, 0px) + 48px)' }"
+            @click="goLive">
+            <svg class="size-15px color-white"><use href="#video-one"></use></svg>
+            <span>{{ t('live.entry') }}</span>
+          </div>
           <!-- 左上角通知按钮 -->
           <Transition name="header-fade">
             <div v-if="!isHeaderFixed" class="absolute left-24px" style="top: env(safe-area-inset-top, 0px)">
@@ -101,6 +122,9 @@
 
     <!-- 通知弹窗 -->
     <FeedNotificationPopup ref="notificationPopupRef" />
+
+    <!-- 图片/视频查看 -->
+    <FeedMediaViewer ref="mediaViewerRef" />
   </div>
 </template>
 
@@ -114,6 +138,7 @@ import { AvatarUtils } from '@/utils/AvatarUtils'
 import { useDebounceFn, useThrottleFn } from '@vueuse/core'
 import DynamicList from '@/components/common/DynamicList.vue'
 import FeedNotificationPopup from '@/components/common/FeedNotificationPopup.vue'
+import FeedMediaViewer from '@/mobile/components/community/FeedMediaViewer.vue'
 import { useMitt } from '@/hooks/useMitt'
 import { WsResponseMessageType } from '@/services/wsType'
 import { useI18n } from 'vue-i18n'
@@ -126,6 +151,7 @@ const feedNotificationStore = useFeedNotificationStore()
 
 const { feedOptions } = storeToRefs(feedStore)
 const notificationPopupRef = ref()
+const mediaViewerRef = ref<InstanceType<typeof FeedMediaViewer> | null>(null)
 
 const loading = ref(false)
 const isEnablePullRefresh = ref(true) // 是否启用下拉刷新，现在设置为滚动到顶才启用
@@ -143,14 +169,12 @@ const disablePullRefresh = useThrottleFn(() => {
 
 // 图片预览
 const previewImage = (images: string[], index: number) => {
-  console.log('预览图片:', images, index)
-  // TODO: 实现图片预览功能
+  mediaViewerRef.value?.openImage(images, index)
 }
 
 // 视频播放
 const handleVideoPlay = (url: string) => {
-  console.log('播放视频:', url)
-  // TODO: 实现视频播放功能
+  mediaViewerRef.value?.openVideo(url)
 }
 
 // 下拉刷新
@@ -215,6 +239,16 @@ const handleItemClick = (feedId: string) => {
 // 打开通知弹窗
 const openNotificationPopup = () => {
   notificationPopupRef.value?.openPopup()
+}
+
+// 进入朋友圈
+const goMoments = () => {
+  router.push({ name: 'mobileMoments' })
+}
+
+// 进入视频直播
+const goLive = () => {
+  router.push({ name: 'mobileLive' })
 }
 
 // 监听朋友圈消息推送

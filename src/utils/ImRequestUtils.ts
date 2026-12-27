@@ -682,9 +682,13 @@ export async function pushFeed(data: {
   mediaType: 0 | 1 | 2 // 媒体类型, 0-纯文本内容,1-图片加内容,2-视频加内容
   urls?: string[] // 图片URL列表
   videoUrl?: string // 视频URL
+  thumbUrl?: string // 视频封面URL
   permission: 'privacy' | 'open' | 'partVisible' | 'notAnyone' // 可见性权限
   uidList?: number[] // 权限限制的用户ID列表
   targetIds?: number[] // 权限限制的标签ID列表
+  location?: string // 位置文案
+  visibleScope?: 'all' | 'halfYear' | 'threeDays' // 可见时间窗
+  mentionUids?: number[] // @提醒的用户ID列表
 }) {
   return await imRequest({
     url: ImUrlEnum.PUSH_FEED,
@@ -705,12 +709,24 @@ export async function editFeed(data: {
   mediaType: 0 | 1 | 2 // 媒体类型
   urls?: string[] // 图片URL列表
   videoUrl?: string // 视频URL
+  thumbUrl?: string // 视频封面URL
   permission: 'privacy' | 'open' | 'partVisible' | 'notAnyone' // 可见性权限
   uidList?: number[] // 权限限制的用户ID列表
   targetIds?: number[] // 权限限制的标签ID列表
+  location?: string // 位置文案
+  visibleScope?: 'all' | 'halfYear' | 'threeDays' // 可见时间窗
+  mentionUids?: number[] // @提醒的用户ID列表
 }) {
   return await imRequest({
     url: ImUrlEnum.EDIT_FEED,
+    body: data
+  })
+}
+
+// 查看指定用户的朋友圈列表
+export async function feedUserList(data: { uid: number; pageSize?: number; cursor?: string }) {
+  return await imRequest({
+    url: ImUrlEnum.FEED_USER_LIST,
     body: data
   })
 }
@@ -736,6 +752,22 @@ export async function feedLikeList(params: { feedId: string }) {
     url: ImUrlEnum.FEED_LIKE_LIST,
     params
   })
+}
+
+/**
+ * 获取点赞用户列表（静默版）
+ *
+ * 点赞人列表属于展示增强信息，失败不应打断用户操作，
+ * 因此不弹出全局错误提示，调用方按空列表降级处理即可。
+ */
+export async function feedLikeListSilent(params: { feedId: string }) {
+  return await imRequest(
+    {
+      url: ImUrlEnum.FEED_LIKE_LIST,
+      params
+    },
+    { showError: false }
+  )
 }
 
 export async function feedLikeCount(params: { feedId: string }) {
@@ -792,6 +824,22 @@ export async function feedCommentAll(params: { feedId: string }) {
     url: ImUrlEnum.FEED_COMMENT_ALL,
     params
   })
+}
+
+/**
+ * 获取全部评论列表（静默版）
+ *
+ * 评论列表属于展示增强信息，失败时由调用方保留本地已有数据，
+ * 不弹出全局错误提示打扰用户。
+ */
+export async function feedCommentAllSilent(params: { feedId: string }) {
+  return await imRequest(
+    {
+      url: ImUrlEnum.FEED_COMMENT_ALL,
+      params
+    },
+    { showError: false }
+  )
 }
 
 /**

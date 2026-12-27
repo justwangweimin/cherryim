@@ -223,8 +223,8 @@ export const useFileDownloadStore = defineStore(
         const downloadsDir = await userStore.getUserRoomDir()
         const filePath = await join(downloadsDir, fileName)
 
-        // 下载文件
-        const response = await fetch(fileUrl)
+        // 下载文件（使用标准 fetch；实测 Android 端 plugin-http 的流式读取会挂起，不可用）
+        const response = await fetch(fileUrl, { method: 'GET' })
         if (!response.ok) {
           throw new Error(`下载失败: ${response.status} ${response.statusText}`)
         }

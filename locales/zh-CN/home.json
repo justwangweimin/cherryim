@@ -31,6 +31,10 @@
   "plugins": {
     "dynamic": "动态列表",
     "dynamic_short_title": "动态",
+    "moments": "朋友圈",
+    "moments_short_title": "朋友圈",
+    "live": "视频直播",
+    "live_short_title": "直播",
     "chatbot": "ChatBot",
     "chatbot_short_title": "ChatBot",
     "status": {
