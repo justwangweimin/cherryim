@@ -171,7 +171,15 @@
         "shield": "Block user",
         "delete_history": "Delete chat history",
         "delete_friend": "Remove friend",
-        "report": "Harassed? Report this user"
+        "report": "Harassed? Report this user",
+        "e2ee_title": "End-to-end encryption safety code",
+        "e2ee_hint": "Compare the 6 digits with your contact, then mark as verified. The code changes if either identity key changes",
+        "e2ee_no_session": "No encrypted session yet; send the first message to enable verification",
+        "e2ee_verified": "Verified",
+        "e2ee_mark_verified": "Mark verified",
+        "e2ee_cancel_verified": "Unverify",
+        "e2ee_mismatch": "Safety code changed; please re-verify with your contact",
+        "e2ee_load_failed": "Failed to load safety code"
       },
       "group": {
         "name_placeholder": "Enter group name (max 12 chars)",

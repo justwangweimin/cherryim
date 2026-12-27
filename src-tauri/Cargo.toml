@@ -8,11 +8,12 @@ repository = ""
 version = "3.0.10"
 
 [workspace]
-members = [".", "entity", "migration"]
+members = [".", "entity", "migration", "e2ee-core"]
 resolver = "3"
 
 [workspace.dependencies]
 entity = { path = "entity" }
+e2ee-core = { path = "e2ee-core" }
 
 [profile.dev]
 debug = true
@@ -114,6 +115,9 @@ reqwest = { version = "0.12", default-features = false, features = [
 rodio = "0.22.2"
 thiserror = "2.0.18"
 
+# E2EE 密码学核心（P0 单聊端到端加密）
+e2ee-core = { workspace = true }
+
 # WebSocket 相关依赖
 futures-util = "0.3.32"
 libsqlite3-sys = { version = "0.30.1", features = ["bundled"] }
@@ -145,6 +149,7 @@ libc = "0.2"
 
 # 不兼容移动端的依赖
 [target."cfg(not(any(target_os = \"android\", target_os = \"ios\")))".dependencies]
+keyring = "3"
 screenshots = "0.8.10"
 tauri-plugin-autostart = "2"
 tauri-plugin-single-instance = "2.3.6"

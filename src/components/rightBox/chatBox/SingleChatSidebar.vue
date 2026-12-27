@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { NotificationTypeEnum, RoomActEnum } from '@/enums'
+import { NotificationTypeEnum, RoomActEnum, TauriCommand } from '@/enums'
 import type { SessionItem } from '@/services/types'
+import { invokeSilently, invokeWithErrorHandler } from '@/utils/TauriInvokeHandler'
 
 const { t } = useI18n()
 
-defineProps<{
+const props = defineProps<{
   activeItem: Omit<SessionItem, 'roomId'> | null
   isBotUser: boolean
 }>()
@@ -16,6 +17,49 @@ const emit = defineEmits<{
   shield: [value: boolean]
   delete: [type: RoomActEnum]
 }>()
+
+const safetyCode = ref<string | null>(null)
+const safetyVerified = ref(false)
+const formattedCode = computed(() =>
+  safetyCode.value ? `${safetyCode.value.slice(0, 3)} ${safetyCode.value.slice(3)}` : ''
+)
+
+const loadSafetyCode = async () => {
+  const peerUid = props.activeItem?.detailId
+  safetyCode.value = null
+  safetyVerified.value = false
+  if (!peerUid || props.isBotUser) return
+  const info = await invokeSilently<{ code: string | null; verified: boolean }>(TauriCommand.E2EE_SAFETY_CODE, {
+    peerUid
+  })
+  if (info) {
+    safetyCode.value = info.code
+    safetyVerified.value = info.verified
+  }
+}
+
+watch(() => [props.activeItem?.detailId, props.isBotUser], loadSafetyCode, { immediate: true })
+
+const toggleVerified = async () => {
+  const peerUid = props.activeItem?.detailId
+  if (!peerUid || !safetyCode.value) return
+  const next = !safetyVerified.value
+  try {
+    await invokeWithErrorHandler(
+      TauriCommand.E2EE_SET_SAFETY_VERIFIED,
+      { peerUid, code: safetyCode.value, verified: next },
+      { showError: false }
+    )
+    safetyVerified.value = next
+    window.$message?.success(
+      next
+        ? t('home.chat_header.sidebar.single.e2ee_verified')
+        : t('home.chat_header.sidebar.single.e2ee_cancel_verified')
+    )
+  } catch {
+    window.$message?.warning(t('home.chat_header.sidebar.single.e2ee_mismatch'))
+  }
+}
 </script>
 
 <template>
@@ -33,6 +77,32 @@ const emit = defineEmits<{
         :value="activeItem?.muteNotification === NotificationTypeEnum.NOT_DISTURB"
         @update:value="emit('notification', $event)" />
     </div>
+  </div>
+
+  <!-- 端到端加密安全码核验 -->
+  <div v-if="!isBotUser" class="box-item">
+    <div class="flex-between-center">
+      <p>{{ t('home.chat_header.sidebar.single.e2ee_title') }}</p>
+      <span v-if="safetyVerified" class="text-(11px #13987f)">
+        {{ t('home.chat_header.sidebar.single.e2ee_verified') }}
+      </span>
+    </div>
+    <div v-if="safetyCode" class="text-(22px bold [--text-color]) tracking-4px mt-8px select-all">
+      {{ formattedCode }}
+    </div>
+    <p v-else class="text-(12px #808080) mt-8px">
+      {{ t('home.chat_header.sidebar.single.e2ee_no_session') }}
+    </p>
+    <p class="text-(11px #808080) mt-6px leading-16px">
+      {{ t('home.chat_header.sidebar.single.e2ee_hint') }}
+    </p>
+    <n-button v-if="safetyCode" size="tiny" secondary class="mt-10px" @click="toggleVerified">
+      {{
+        safetyVerified
+          ? t('home.chat_header.sidebar.single.e2ee_cancel_verified')
+          : t('home.chat_header.sidebar.single.e2ee_mark_verified')
+      }}
+    </n-button>
   </div>
 
   <!-- 屏蔽消息 -->

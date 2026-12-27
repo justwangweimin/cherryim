@@ -280,10 +280,20 @@ class RustWebSocketClient {
     // 消息相关事件
     const listenerIndex = this.listenerController.size
     this.listenerController.add(
-      await listen('ws-receive-message', (event: any) => {
-        info(`[ws]收到消息[监听器${listenerIndex}]: ${JSON.stringify(event.payload)}`)
+      await listen('ws-receive-message', async (event: any) => {
+        const payload = event.payload
+        const body = payload?.message?.body
+        const senderUid = payload?.fromUser?.uid ?? payload?.message?.fromUid
+        if (senderUid && body) {
+          try {
+            payload.message.body = await invoke('e2ee_decrypt_message', { body, senderUid })
+          } catch (e) {
+            error(`[e2ee] 解密失败: ${e}`)
+          }
+        }
+        info(`[ws]收到消息[监听器${listenerIndex}]: ${JSON.stringify(payload)}`)
         // debugger
-        useMitt.emit(WsResponseMessageType.RECEIVE_MESSAGE, event.payload)
+        useMitt.emit(WsResponseMessageType.RECEIVE_MESSAGE, payload)
       })
     )
 

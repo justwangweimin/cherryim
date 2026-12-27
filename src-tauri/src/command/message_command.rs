@@ -3,12 +3,14 @@ use crate::command::token_helper::{
     capture_token_snapshot_arc, capture_token_snapshot_direct, persist_token_if_refreshed_arc,
     persist_token_if_refreshed_direct,
 };
+use crate::e2ee::session::E2eeSessionManager;
 use crate::error::CommonError;
 use crate::im_request_client::{ImRequestClient, ImUrl};
 use crate::pojo::common::{CursorPageParam, CursorPageResp};
 use crate::repository::im_message_repository::MessageWithThumbnail;
 use crate::repository::{im_message_repository, im_user_repository};
 use crate::vo::vo::ChatMessageReq;
+use e2ee_core::envelope::E2eeEnvelope;
 
 use entity::im_user::Entity as ImUserEntity;
 use entity::{im_message, im_user};
@@ -611,23 +613,47 @@ pub async fn send_msg(
     let current_time = chrono::Utc::now().timestamp_millis();
 
     // 先克隆data以避免所有权问题
-    let send_data = data.clone();
+    let mut send_data = data.clone();
 
-    // 序列化消息体
+    // 序列化消息体（本地展示使用明文，仅出站 body 替换为 E2EE 信封）
     let body_json = data
         .body
         .as_ref()
         .and_then(|body| serde_json::to_string(body).ok());
+
+    // P0 单聊 E2EE：对方未初始化预密钥时直接失败，绝不降级明文
+    if data.is_direct.unwrap_or(false) {
+        let peer_uid = data.peer_uid.clone().ok_or_else(|| {
+            let _ = error_channel.send(data.id.clone());
+            "E2EE_MISSING_PEER_UID".to_string()
+        })?;
+        let body_value = data.body.as_ref().ok_or_else(|| {
+            let _ = error_channel.send(data.id.clone());
+            "E2EE_MISSING_BODY".to_string()
+        })?;
+        let plaintext =
+            serde_json::to_string(body_value).map_err(|e| format!("e2ee serialize body: {e}"))?;
+        let envelope = {
+            let db = state.db_conn.read().await;
+            let mut rc = state.rc.lock().await;
+            let mut mgr = E2eeSessionManager::new(&db, &mut rc, login_uid.clone()).await?;
+            mgr.encrypt_for_peer(&peer_uid, &plaintext).await?
+        };
+        // 服务端 TextMsgHandler 要求 body.content 非空，信封置于 content 字段内（仍是密文）
+        send_data.body =
+            Some(serde_json::json!({ "content": envelope.to_json().map_err(|e| e.to_string())? }));
+    }
     let thumbnail_path = extract_thumbnail_path_from_body(&data.body);
 
     // 创建消息模型
+    let original_body = body_json;
     let message_model = im_message::Model {
         id: data.id.clone(),
         uid: login_uid.clone(),
         nickname,
         room_id: data.room_id.unwrap_or_default(),
         message_type: data.msg_type,
-        body: body_json,
+        body: original_body.clone(),
         message_marks: None,
         send_time: Some(current_time),
         create_time: Some(current_time),
@@ -694,6 +720,10 @@ pub async fn send_msg(
                         serde_json::to_string(body).ok()
                     }
                 });
+                // E2EE：服务端回传的是密文信封，本地展示保持原始明文
+                if let Some(plain) = &original_body {
+                    record_for_send.message.body = Some(plain.clone());
+                }
                 if let Some(path) = extract_thumbnail_path_from_body(&resp.message.body) {
                     record_for_send.thumbnail_path = Some(path);
                 }
@@ -727,8 +757,65 @@ pub async fn send_msg(
     Ok(())
 }
 
+/// 若消息体为 E2EE 信封则解密为展示用 JSON；非信封消息原样返回。
+async fn decrypt_body_if_encrypted(
+    body: Option<serde_json::Value>,
+    sender_uid: &str,
+    state: &AppData,
+) -> Option<serde_json::Value> {
+    let envelope_str = match &body {
+        Some(serde_json::Value::String(s)) if E2eeEnvelope::is_e2ee_envelope(s) => Some(s.clone()),
+        Some(serde_json::Value::Object(map)) => match map.get("content") {
+            Some(serde_json::Value::String(s)) if E2eeEnvelope::is_e2ee_envelope(s) => {
+                Some(s.clone())
+            }
+            _ => None,
+        },
+        _ => None,
+    };
+    let raw = match envelope_str {
+        Some(s) => s,
+        None => return body,
+    };
+    let env = match E2eeEnvelope::from_json(&raw) {
+        Ok(e) => e,
+        Err(_) => return Some(serde_json::Value::String(raw)),
+    };
+    let decrypted = {
+        let db = state.db_conn.read().await;
+        let mut rc = state.rc.lock().await;
+        let uid = state.user_info.lock().await.uid.clone();
+        match E2eeSessionManager::new(&db, &mut rc, uid).await {
+            Ok(mut mgr) => mgr.decrypt_from_peer(sender_uid, &env).await,
+            Err(e) => Err(e),
+        }
+    };
+    match decrypted {
+        Ok(plain) => serde_json::from_str(&plain)
+            .ok()
+            .or_else(|| Some(serde_json::Value::String(plain))),
+        Err(e) => {
+            error!("[e2ee] decrypt failed from {}: {}", sender_uid, e);
+            Some(serde_json::json!({ "content": "[无法解密的加密消息]" }))
+        }
+    }
+}
+
 #[tauri::command]
-pub async fn save_msg(data: MessageResp, state: State<'_, AppData>) -> Result<(), String> {
+pub async fn e2ee_decrypt_message(
+    body: serde_json::Value,
+    sender_uid: String,
+    state: State<'_, AppData>,
+) -> Result<serde_json::Value, String> {
+    Ok(decrypt_body_if_encrypted(Some(body), &sender_uid, &state)
+        .await
+        .unwrap_or(serde_json::Value::Null))
+}
+
+#[tauri::command]
+pub async fn save_msg(mut data: MessageResp, state: State<'_, AppData>) -> Result<(), String> {
+    let sender_uid = data.from_user.uid.clone();
+    data.message.body = decrypt_body_if_encrypted(data.message.body, &sender_uid, &state).await;
     // 创建 im_message::Model
     let record = convert_resp_to_record_for_fetch(data, state.user_info.lock().await.uid.clone());
 

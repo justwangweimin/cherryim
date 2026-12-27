@@ -168,7 +168,15 @@
         "shield": "屏蔽此人",
         "delete_history": "删除聊天记录",
         "delete_friend": "删除好友",
-        "report": "被骚扰了？举报该用户"
+        "report": "被骚扰了？举报该用户",
+        "e2ee_title": "端到端加密安全码",
+        "e2ee_hint": "请与对方核对 6 位数字，一致后点击核验；身份密钥变更时安全码会改变",
+        "e2ee_no_session": "尚未建立加密会话，发送首条消息后可核验",
+        "e2ee_verified": "已核验",
+        "e2ee_mark_verified": "标记已核验",
+        "e2ee_cancel_verified": "取消核验",
+        "e2ee_mismatch": "安全码已变更，请重新与对方核对",
+        "e2ee_load_failed": "读取安全码失败"
       },
       "group": {
         "name_placeholder": "请输入群名称(最多12字)",

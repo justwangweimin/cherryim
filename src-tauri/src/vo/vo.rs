@@ -19,6 +19,12 @@ pub struct ChatMessageReq {
     pub skip: Option<bool>,
     pub is_temp: Option<bool>,
     pub is_push_message: Option<bool>,
+    /// 前端标记：单聊消息走端到端加密
+    #[serde(default)]
+    pub is_direct: Option<bool>,
+    /// 前端标记：单聊对端 uid（用于拉取对方预密钥包）
+    #[serde(default)]
+    pub peer_uid: Option<String>,
 }
 
 #[derive(Serialize, Deserialize, Clone)]

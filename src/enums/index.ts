@@ -579,7 +579,11 @@ export enum TauriCommand {
   /** 通过 Rust 端 PUT 上传本地文件 */
   UPLOAD_FILE_PUT = 'upload_file_put',
   /** 通过 Rust 端七牛分片上传本地文件 */
-  QINIU_UPLOAD_RESUMABLE = 'qiniu_upload_resumable'
+  QINIU_UPLOAD_RESUMABLE = 'qiniu_upload_resumable',
+  /** 查询单聊安全码与核验状态 */
+  E2EE_SAFETY_CODE = 'e2ee_safety_code',
+  /** 标记/取消单聊安全码核验 */
+  E2EE_SET_SAFETY_VERIFIED = 'e2ee_set_safety_verified'
 }
 
 // 通话状态枚举
