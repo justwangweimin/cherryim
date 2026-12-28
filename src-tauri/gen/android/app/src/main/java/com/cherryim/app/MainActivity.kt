@@ -182,10 +182,12 @@ class MainActivity : TauriActivity() {
             return
         }
         try {
+            // compileSdk 36 stub 中 ScreenCaptureCallback 已改为接口（API 34/35 为抽象类），
+            // 本机 AVD 为 android-36，接口语法与运行时一致。
             registerScreenCaptureCallback(
                 java.util.concurrent.Executors.newSingleThreadExecutor(),
-                object : Activity.ScreenCaptureCallback() {
-                    override fun onScreenCapture() {
+                object : Activity.ScreenCaptureCallback {
+                    override fun onScreenCaptured() {
                         android.util.Log.i("CherryGuard", "screen_capture_detected")
                         try {
                             currentWebView?.evaluateJavascript(

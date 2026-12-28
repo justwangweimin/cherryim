@@ -16,6 +16,12 @@ open class BuildTask : DefaultTask() {
 
     @TaskAction
     fun assemble() {
+        // CHERRYIM_SKIP_RUST_BUILD=1 时跳过 tauri CLI 重入（本机无符号链接权限，
+        // cargo 产物已由外部构建流程直接放入 jniLibs），仅做 gradle 打包。
+        if (System.getenv("CHERRYIM_SKIP_RUST_BUILD") == "1") {
+            project.logger.lifecycle("CherryIm: CHERRYIM_SKIP_RUST_BUILD=1, skip tauri CLI re-entry")
+            return
+        }
         val executable = """pnpm""";
         try {
             runTauriCli(executable)

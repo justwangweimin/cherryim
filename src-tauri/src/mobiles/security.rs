@@ -103,7 +103,7 @@ mod platform {
 
         let _ = activity.into_raw();
 
-        result.map(|v| v.z() != 0).map_err(|err| {
+        result.and_then(|v| v.z()).map_err(|err| {
             if env.exception_check().unwrap_or(false) {
                 let _ = env.exception_describe();
                 let _ = env.exception_clear();

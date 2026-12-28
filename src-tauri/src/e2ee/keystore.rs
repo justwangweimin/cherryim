@@ -51,24 +51,32 @@ fn android_master_key_path() -> Result<std::path::PathBuf, String> {
         objects::{JObject, JString},
     };
 
-    fn inner() -> Result<String, jni::errors::Error> {
+    fn inner() -> Result<String, String> {
         let ctx = ndk_context::android_context();
-        let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) }?;
-        let mut env = vm.attach_current_thread()?;
+        let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) }.map_err(|e| format!("jvm: {e}"))?;
+        let mut env = vm
+            .attach_current_thread()
+            .map_err(|e| format!("attach: {e}"))?;
         let activity = unsafe { JObject::from_raw(ctx.context() as jni::sys::jobject) };
 
-        let result = (|| -> Result<String, jni::errors::Error> {
+        let result = (|| -> Result<String, String> {
             let files_dir = env
-                .call_method(&activity, "getFilesDir", "()Ljava/io/File;", &[])?
-                .l()?;
+                .call_method(&activity, "getFilesDir", "()Ljava/io/File;", &[])
+                .map_err(|e| format!("getFilesDir: {e}"))?
+                .l()
+                .map_err(|e| format!("getFilesDir value: {e}"))?;
             if files_dir.is_null() {
-                return Err(jni::errors::Error::JavaNullPtr);
+                return Err("getFilesDir returned null".to_string());
             }
             let abs = env
-                .call_method(&files_dir, "getAbsolutePath", "()Ljava/lang/String;", &[])?
-                .l()?;
+                .call_method(&files_dir, "getAbsolutePath", "()Ljava/lang/String;", &[])
+                .map_err(|e| format!("getAbsolutePath: {e}"))?
+                .l()
+                .map_err(|e| format!("getAbsolutePath value: {e}"))?;
             let jstr = JString::from(abs);
-            let java_str = env.get_string(&jstr)?;
+            let java_str = env
+                .get_string(&jstr)
+                .map_err(|e| format!("get_string: {e}"))?;
             Ok(String::from(java_str))
         })();
 
