@@ -1,5 +1,6 @@
 //! 窗口级防截屏：Windows 使用 SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE)，
-//! Android（P3）经 JNI 使用 FLAG_SECURE。
+//! Android（P3）经 JNI 使用 FLAG_SECURE，iOS（P4）经 ObjC++ 桥使用
+//! secureTextEntry 遮蔽（iOS 无窗口级防截屏 API，这是业界标准等效方案）。
 //! 其余平台与设计文档 §6 一致，只能检测 + 焚毁 + 水印，不能系统级阻止。
 
 use tauri::{AppHandle, Manager};
@@ -51,7 +52,14 @@ pub fn set_guard(app: &AppHandle, enabled: bool) -> Result<bool, String> {
         crate::mobiles::security::set_secure(enabled);
         Ok(true)
     }
-    #[cfg(not(any(target_os = "windows", target_os = "android")))]
+    #[cfg(target_os = "ios")]
+    {
+        // P4：经 ObjC++ C ABI 桥调 CherryGuardBridge —— secureTextEntry 遮蔽。
+        let _ = app;
+        crate::mobiles::security::set_secure(enabled);
+        Ok(true)
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "android", target_os = "ios")))]
     {
         let _ = (app, enabled);
         Ok(false)

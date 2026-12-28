@@ -81,14 +81,25 @@ mod platform {
         let remote_ok = unsafe { CheckRemoteDebuggerPresent(-1isize, &mut remote) } != 0;
         local || (remote_ok && remote != 0)
     }
+
+    /// 桌面端录音防护走进程名单轮询（warn_processes），无原生会话检测。
+    pub fn recording_detected() -> bool {
+        false
+    }
 }
 
 #[cfg(target_os = "android")]
 mod platform {
-    /// P3 诚实降级：Android 10+ 无第三方进程枚举权限，block/warn 进程名单在
-    /// 移动端不产生 findings（管理端策略照发，客户端无感）。不伪造能力。
+    /// Android 10+ 无第三方进程枚举权限，block/warn 进程名单在移动端
+    /// 不产生 findings（管理端策略照发，客户端无感）。不伪造能力。
     pub fn list_process_names() -> Vec<String> {
         vec![]
+    }
+
+    /// P4 录音检测升级：Android 10+ 无第三方进程枚举权限，但 AudioService
+    /// 的活跃录音配置可以经 JNI 查询（其他应用正在录音 → Recorder finding）。
+    pub fn recording_detected() -> bool {
+        crate::mobiles::security::recording_active()
     }
 
     /// 调试器附加检测：经 JNI 调 android.os.Debug.isDebuggerConnected/waitingForDebugger。
@@ -97,10 +108,32 @@ mod platform {
     }
 }
 
-#[cfg(not(any(target_os = "windows", target_os = "android")))]
+#[cfg(target_os = "ios")]
+mod platform {
+    /// iOS 沙箱无进程枚举能力，名单恒空。
+    pub fn list_process_names() -> Vec<String> {
+        vec![]
+    }
+
+    /// P4 iOS：调试器检测走 Rust 原生 sysctl（mobiles::security），
+    /// 录音检测为沙箱诚实降级（录屏由 ObjC++ 层 UIScreen 事件链覆盖）。
+    pub fn recording_detected() -> bool {
+        crate::mobiles::security::recording_active()
+    }
+
+    pub fn debugger_detected() -> bool {
+        crate::mobiles::security::debugger_connected()
+    }
+}
+
+#[cfg(not(any(target_os = "windows", target_os = "android", target_os = "ios")))]
 mod platform {
     pub fn list_process_names() -> Vec<String> {
         vec![]
+    }
+
+    pub fn recording_detected() -> bool {
+        false
     }
 
     pub fn debugger_detected() -> bool {
@@ -134,13 +167,21 @@ impl EnvGuardPolicyReq {
     }
 }
 
-/// 环境扫描裁决：进程 + 调试器 → findings → assess。
+/// 环境扫描裁决：进程 + 调试器 + 原生录音会话 → findings → assess。
 pub fn scan(policy: &EnvGuardPolicyReq) -> EnvVerdict {
     let mut findings = Vec::new();
     if platform::debugger_detected() {
         findings.push(EnvFinding {
             kind: FindingKind::Debugger,
             name: "IsDebuggerPresent/CheckRemoteDebuggerPresent".to_string(),
+        });
+    }
+    // P4：移动端原生录音会话检测（Android AudioService / iOS 沙箱降级）。
+    // 未命中名单时由 assess 类别默认处置降级为 WARN。
+    if platform::recording_detected() {
+        findings.push(EnvFinding {
+            kind: FindingKind::Recorder,
+            name: "audio-recording-session".to_string(),
         });
     }
     let core_policy = policy.to_core_policy();
@@ -169,9 +210,13 @@ pub fn scan(policy: &EnvGuardPolicyReq) -> EnvVerdict {
     assess(&findings, &core_policy)
 }
 
+/// 原生录音会话 finding 的固定标记（Android 检测到外部录音会话时使用）。
+pub const RECORDING_SESSION_NAME: &str = "audio-recording-session";
+
 /// 仅扫描 warn 名单（录音轮询用），返回命中的进程名。
+/// P4：移动端额外叠加原生录音会话标记（检测到外部录音会话时推送告警）。
 pub fn scan_warn_hits(policy: &EnvGuardPolicyReq) -> Vec<String> {
-    platform::list_process_names()
+    let mut hits: Vec<String> = platform::list_process_names()
         .into_iter()
         .filter(|name| {
             policy
@@ -179,7 +224,11 @@ pub fn scan_warn_hits(policy: &EnvGuardPolicyReq) -> Vec<String> {
                 .iter()
                 .any(|p| e2ee_core::env_guard::matches_process(p, name))
         })
-        .collect()
+        .collect();
+    if platform::recording_detected() && !hits.iter().any(|h| h == RECORDING_SESSION_NAME) {
+        hits.push(RECORDING_SESSION_NAME.to_string());
+    }
+    hits
 }
 
 /// 剪贴板清空代次：每次 arm 递增，过期任务检查代次后自动放弃。
@@ -197,14 +246,14 @@ pub fn arm_clipboard_clear(seconds: u64) {
 }
 
 /// 立即清空剪贴板（退出高敏会话时调用）。
-/// 桌面端用 arboard；Android 端经 JNI 调 MainActivity.clearClipboard（arboard 无 Android 实现）。
+/// 桌面端用 arboard；移动端经原生桥（arboard 无移动实现）。
 pub fn clear_clipboard() -> Result<(), String> {
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_os = "ios"))]
     {
         crate::mobiles::security::clear_clipboard();
         Ok(())
     }
-    #[cfg(not(target_os = "android"))]
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
     {
         let mut cb = arboard::Clipboard::new().map_err(|e| format!("clipboard: {e}"))?;
         match cb.clear() {

@@ -172,6 +172,29 @@ class MainActivity : TauriActivity() {
     }
 
     /**
+     * P4 原生录音会话检测：查询系统 AudioService 的活跃录音配置。
+     * 注意：AudioRecordingConfiguration.getClientUid/getClientPackageName 为 SystemApi
+     * （compileSdk 36 公开 stub 中不可见），无法按 uid 区分自己，因此语义为
+     * 「存在任何活跃录音会话即告警（WARN 级）」。本应用自身录制语音消息期间
+     * 会出现短暂 WARN 提示，属可接受噪声；失败 fail-open。
+     */
+    @Suppress("unused")
+    fun recordingActive(): Boolean {
+        return try {
+            val am = getSystemService(android.content.Context.AUDIO_SERVICE) as android.media.AudioManager
+            val configs = am.activeRecordingConfigurations
+            if (configs.isNotEmpty()) {
+                val sources = configs.joinToString(",") { it.clientAudioSource.toString() }
+                android.util.Log.i("CherryGuard", "recording_session_detected count=${configs.size} sources=[$sources]")
+            }
+            configs.isNotEmpty()
+        } catch (t: Throwable) {
+            android.util.Log.w("CherryGuard", "recordingActive failed: ${t.message}")
+            false
+        }
+    }
+
+    /**
      * API 34+ 系统截屏回调：截屏发生后通知前端（window.__cherryScreenCapture），
      * 走与桌面端 security-screen-capture 事件相同的焚毁 + 上报 + 重锁链路。
      * minSdk 26 < 34 时仅保留 FLAG_SECURE 阻止能力，无事件回调（设计文档 §4 已标注）。
