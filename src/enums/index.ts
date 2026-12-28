@@ -595,7 +595,29 @@ export enum TauriCommand {
   /** 本地物理销毁（WS 删除指令/离线兜底） */
   LIFECYCLE_PURGE_LOCAL = 'lifecycle_purge_local',
   /** 本地阅后即焚清扫 */
-  LIFECYCLE_SWEEP_BURNED = 'lifecycle_sweep_burned'
+  LIFECYCLE_SWEEP_BURNED = 'lifecycle_sweep_burned',
+  /** P1 隐私保险箱状态 */
+  PRIVACY_VAULT_STATUS = 'privacy_vault_status',
+  /** P1 设置隐私密码 */
+  PRIVACY_VAULT_SETUP = 'privacy_vault_setup',
+  /** P1 隐私密码解锁 */
+  PRIVACY_VAULT_UNLOCK = 'privacy_vault_unlock',
+  /** P1 立即重锁 */
+  PRIVACY_VAULT_LOCK = 'privacy_vault_lock',
+  /** P1 保险箱记录加密封存 */
+  PRIVACY_VAULT_SEAL_RECORD = 'privacy_vault_seal_record',
+  /** P1 保险箱记录解密读取 */
+  PRIVACY_VAULT_OPEN_RECORD = 'privacy_vault_open_record',
+  /** P1 标记/取消隐私会话 */
+  PRIVACY_MARK_SESSION = 'privacy_mark_session',
+  /** P1 获取隐私会话列表 */
+  PRIVACY_LIST_ROOMS = 'privacy_list_rooms',
+  /** P1 移动端屏内手势入口 */
+  PRIVACY_EMIT_TOUCH_GESTURE = 'privacy_emit_touch_gesture',
+  /** P1 窗口级防截屏开关 */
+  PRIVACY_SET_SCREENSHOT_GUARD = 'privacy_set_screenshot_guard',
+  /** P1 安全事件签名上报 */
+  PRIVACY_REPORT_SECURITY_EVENT = 'privacy_report_security_event'
 }
 
 // 通话状态枚举

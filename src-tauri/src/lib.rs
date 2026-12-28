@@ -58,6 +58,7 @@ mod im_request_client;
 pub mod lifecycle;
 pub mod pojo;
 pub mod repository;
+pub mod security;
 pub mod timeout_config;
 pub mod utils;
 mod vo;
@@ -106,6 +107,8 @@ pub struct AppData {
     pub write_lock: Arc<Mutex<()>>,
     /// 记录正在进行的 AI 流式任务
     pub stream_tasks: Arc<Mutex<std::collections::HashMap<String, tokio::task::JoinHandle<()>>>>,
+    /// P1 隐私保险箱运行时（KEK 仅在解锁期间驻留内存，重锁即零化）
+    pub privacy_vault: Arc<Mutex<Option<e2ee_core::privacy_vault::PrivacyVault>>>,
 }
 
 pub(crate) static APP_STATE_READY: AtomicBool = AtomicBool::new(false);
@@ -135,6 +138,12 @@ use crate::command::message_command::update_message_recall_status;
 use crate::command::message_mark_command::save_message_mark;
 use crate::command::oauth_command::OauthServerState;
 use crate::command::oauth_command::start_oauth_server;
+use crate::command::privacy_command::{
+    privacy_emit_touch_gesture, privacy_list_rooms, privacy_mark_session,
+    privacy_report_security_event, privacy_set_screenshot_guard, privacy_vault_lock,
+    privacy_vault_open_record, privacy_vault_seal_record, privacy_vault_setup,
+    privacy_vault_status, privacy_vault_unlock,
+};
 
 use tauri::AppHandle;
 use tauri::Emitter;
@@ -456,7 +465,17 @@ fn common_setup(app_handle: AppHandle) -> Result<(), Box<dyn std::error::Error>>
                 backend_task: Mutex::new(true),
                 write_lock: Arc::new(Mutex::new(())),
                 stream_tasks: Arc::new(Mutex::new(std::collections::HashMap::new())),
+                privacy_vault: Arc::new(Mutex::new(None)),
             });
+            #[cfg(desktop)]
+            {
+                if let Err(e) = crate::security::gesture::register_desktop_gesture(&app_handle) {
+                    tracing::warn!("register privacy gesture failed: {e}");
+                }
+                if let Err(e) = crate::security::screen_guard::set_guard(&app_handle, true) {
+                    tracing::warn!("enable screenshot guard failed: {e}");
+                }
+            }
             app_handle.manage(OauthServerState::default());
             APP_STATE_READY.store(true, Ordering::SeqCst);
             if let Err(e) = app_handle.emit("app-state-ready", ()) {
@@ -565,6 +584,17 @@ fn get_invoke_handlers() -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Se
         e2ee_safety_code,
         e2ee_set_safety_verified,
         e2ee_group_refresh,
+        privacy_vault_status,
+        privacy_vault_setup,
+        privacy_vault_unlock,
+        privacy_vault_lock,
+        privacy_vault_seal_record,
+        privacy_vault_open_record,
+        privacy_mark_session,
+        privacy_list_rooms,
+        privacy_emit_touch_gesture,
+        privacy_set_screenshot_guard,
+        privacy_report_security_event,
         delete_message,
         delete_room_messages,
         update_message_recall_status,

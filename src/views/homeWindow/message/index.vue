@@ -172,6 +172,8 @@ import { useGlobalStore } from '@/stores/global.ts'
 import { useGroupStore } from '@/stores/group.ts'
 import { useSettingStore } from '@/stores/setting'
 import { useBotStore } from '@/stores/bot'
+import { usePrivacyStore } from '@/stores/privacy'
+import { filterPrivateRooms } from '@/utils/privacyGuard'
 import { useNetworkStatus } from '@/hooks/useNetworkStatus'
 import { AvatarUtils } from '@/utils/AvatarUtils'
 import { formatTimestamp } from '@/utils/ComputedTime.ts'
@@ -181,6 +183,7 @@ const { t } = useI18n()
 const route = useRoute()
 const appWindow = WebviewWindow.getCurrent()
 const chatStore = useChatStore()
+const privacy = usePrivacyStore()
 const globalStore = useGlobalStore()
 const groupStore = useGroupStore()
 const settingStore = useSettingStore()
@@ -226,8 +229,9 @@ const sessionList = computed(() => {
   // 依赖 refreshKey，确保外部缓存失效时触发重算
   sessionCacheRefreshKey.value
 
+  const visibleSessions = filterPrivateRooms(chatStore.sessionList, privacy.privateRoomIdSet, privacy.unlocked)
   return (
-    chatStore.sessionList
+    visibleSessions
       .map((item) => {
         // 获取最新的头像
         let latestAvatar = item.avatar

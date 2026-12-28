@@ -3,9 +3,19 @@
     <NaiveProvider :message-max="3" :notific-max="3" class="h-full">
       <div v-if="!isLock" class="h-full">
         <router-view />
+        <DynamicWatermark
+          v-if="showPrivacyWatermark"
+          :account="userStore.userInfo?.account || ''"
+          device-short="DESKTOP"
+          :opacity="0.1" />
       </div>
       <!-- 锁屏页面 -->
       <LockScreen v-else />
+      <NeutralAuthModal
+        :visible="privacy.neutralPromptVisible"
+        :mode="privacy.promptMode"
+        @cancel="privacy.closeNeutralPrompt()"
+        @done="privacy.closeNeutralPrompt()" />
     </NaiveProvider>
     <!-- 内存监控组件（仅开发环境 + PC home 窗口） -->
     <MemoryMonitor v-if="isDev && showMemoryMonitor && isHomeDesktopWindow" />
@@ -27,6 +37,10 @@ import { useSettingStore } from '@/stores/setting.ts'
 import { isDesktop, isIOS, isMobile, isWindows10 } from '@/utils/PlatformConstants'
 import LockScreen from '@/views/LockScreen.vue'
 import MemoryMonitor from '@/components/common/MemoryMonitor.vue'
+import DynamicWatermark from '@/components/privacy/DynamicWatermark.vue'
+import NeutralAuthModal from '@/components/privacy/NeutralAuthModal.vue'
+import { usePrivacyGuard } from '@/hooks/usePrivacyGuard'
+import { usePrivacyStore } from '@/stores/privacy'
 import { unreadCountManager } from '@/utils/UnreadCountManager'
 import {
   type LoginSuccessResType,
@@ -56,6 +70,11 @@ const showMemoryMonitor = ref(true)
 const isHomeDesktopWindow = computed(() => isDesktop() && appWindow.label === 'home')
 
 const userStore = useUserStore()
+const privacy = usePrivacyStore()
+const showPrivacyWatermark = computed(
+  () => privacy.unlocked && privacy.privateRoomIdSet.has(String(globalStore.currentSessionRoomId ?? ''))
+)
+usePrivacyGuard()
 const contactStore = useContactStore()
 const announcementStore = useAnnouncementStore()
 const feedStore = useFeedStore()

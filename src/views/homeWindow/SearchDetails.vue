@@ -5,7 +5,9 @@
       <!-- 搜索建议 -->
       <p class="text-(12px #909090)">{{ t('home.search_suggestions') }}</p>
       <n-flex align="center" class="text-(12px #909090)">
-        <p class="p-6px bg-[--search-color] rounded-8px cursor-pointer" @click="applySearchTerm('cherryim')">cherryim</p>
+        <p class="p-6px bg-[--search-color] rounded-8px cursor-pointer" @click="applySearchTerm('cherryim')">
+          cherryim
+        </p>
       </n-flex>
 
       <span :class="{ 'mb-10px': historyList.length > 0 }" class="w-full h-1px bg-[--line-color]"></span>
@@ -73,6 +75,8 @@ import { MittEnum, RoomTypeEnum } from '@/enums'
 import { useCommon } from '@/hooks/useCommon.ts'
 import { useMitt } from '@/hooks/useMitt'
 import { useChatStore } from '@/stores/chat.ts'
+import { usePrivacyStore } from '@/stores/privacy'
+import { filterPrivateRooms } from '@/utils/privacyGuard'
 import { AvatarUtils } from '@/utils/AvatarUtils'
 import { useI18n } from 'vue-i18n'
 
@@ -97,6 +101,7 @@ type HistoryItem = {
 const { t } = useI18n()
 const router = useRouter()
 const chatStore = useChatStore()
+const privacy = usePrivacyStore()
 const { openMsgSession } = useCommon()
 // 从路由参数或共享状态中获取搜索查询
 const searchQuery = ref('')
@@ -119,11 +124,13 @@ const handleSearch = (value: string) => {
     return
   }
   // 根据名称和最后一条消息内容进行搜索匹配
-  searchResults.value = chatStore.sessionList.filter((session) => {
-    // 在名称中搜索
-    const nameMatch = session.name.toLowerCase().includes(value.toLowerCase())
-    return nameMatch
-  })
+  searchResults.value = filterPrivateRooms(chatStore.sessionList, privacy.privateRoomIdSet, privacy.unlocked).filter(
+    (session) => {
+      // 在名称中搜索
+      const nameMatch = session.name.toLowerCase().includes(value.toLowerCase())
+      return nameMatch
+    }
+  )
   // 如果有搜索关键词，这里可以保存到关键词历史记录（当前实现还不保存搜索关键词）
   if (value) {
     saveToHistory(value)

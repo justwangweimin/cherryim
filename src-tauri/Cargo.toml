@@ -117,6 +117,7 @@ thiserror = "2.0.18"
 
 # E2EE 密码学核心（P0 单聊端到端加密）
 e2ee-core = { workspace = true }
+rand_core = { version = "0.6", features = ["getrandom"] }
 
 # WebSocket 相关依赖
 futures-util = "0.3.32"
