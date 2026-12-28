@@ -617,7 +617,18 @@ export enum TauriCommand {
   /** P1 窗口级防截屏开关 */
   PRIVACY_SET_SCREENSHOT_GUARD = 'privacy_set_screenshot_guard',
   /** P1 安全事件签名上报 */
-  PRIVACY_REPORT_SECURITY_EVENT = 'privacy_report_security_event'
+  PRIVACY_REPORT_SECURITY_EVENT = 'privacy_report_security_event',
+
+  /** P2 环境对抗：扫描（进程名单 + 调试器） */
+  SECURITY_ENV_SCAN = 'security_env_scan',
+  /** P2 会话前预检 */
+  SECURITY_PRELIGHT = 'security_prelight',
+  /** P2 剪贴板隔离：复制内容 N 秒后自动清空 */
+  SECURITY_CLIPBOARD_ARM_CLEAR = 'security_clipboard_arm_clear',
+  SECURITY_CLIPBOARD_CLEAR_NOW = 'security_clipboard_clear_now',
+  /** P2 录音软件轮询 */
+  SECURITY_RECORDER_WATCH_START = 'security_recorder_watch_start',
+  SECURITY_RECORDER_WATCH_STOP = 'security_recorder_watch_stop'
 }
 
 // 通话状态枚举

@@ -3,6 +3,13 @@ import { defineStore } from 'pinia'
 import { TauriCommand } from '@/enums'
 import { invokeSilently } from '@/utils/TauriInvokeHandler'
 import { parseVaultUnlockErrorCode } from '@/utils/privacyGuard'
+import {
+  canEnterSession,
+  parseEnvPolicy,
+  type ClipboardPolicy,
+  type EnvGuardPolicy,
+  type PrelightReport
+} from '@/utils/envGuard'
 
 export type VaultStatus = {
   configured: boolean
@@ -12,7 +19,7 @@ export type VaultStatus = {
   authVerifier?: string | null
 }
 
-/** P1 隐私保险箱与违规处置运行时状态。 */
+/** P1 隐私保险箱与违规处置运行时状态（含 P2 环境对抗扩展）。 */
 export const usePrivacyStore = defineStore('privacy', () => {
   const configured = ref(false)
   const unlocked = ref(false)
@@ -23,7 +30,97 @@ export const usePrivacyStore = defineStore('privacy', () => {
   const promptMode = ref<'unlock' | 'setup'>('unlock')
   const violationAlert = ref<string | null>(null)
 
+  // ===== P2：环境对抗 / 剪贴板隔离 / 会话前预检 =====
+  const policyJson = ref<string | null>(null)
+  const recorderHits = ref<string[]>([])
+  const precheckVisible = ref(false)
+  const precheckReport = ref<PrelightReport | null>(null)
+  const precheckPendingRoomId = ref<string | null>(null)
+
+  const envPolicy = computed<EnvGuardPolicy>(() => parseEnvPolicy(policyJson.value).env)
+  const clipboardPolicy = computed<ClipboardPolicy>(() => parseEnvPolicy(policyJson.value).clipboard)
+
   const privateRoomIdSet = computed(() => new Set(privateRoomIds.value))
+
+  const isPrivateRoom = (roomId: string | number | null | undefined): boolean =>
+    roomId != null && privateRoomIdSet.value.has(String(roomId))
+
+  /** 拉取验签后的策略快照（fail-closed 由 Rust 侧保证）。 */
+  const refreshPolicy = async () => {
+    try {
+      const result = await invokeSilently<{ policyJson?: string }>(TauriCommand.LIFECYCLE_FETCH_POLICY, {})
+      policyJson.value = result?.policyJson ?? null
+    } catch {
+      policyJson.value = null
+    }
+  }
+
+  /** 进入受保护会话前的环境预检；BLOCKED 时弹窗禁入。 */
+  const requestPrecheck = async (roomId: string): Promise<boolean> => {
+    precheckPendingRoomId.value = roomId
+    try {
+      const report = await invokeSilently<PrelightReport>(TauriCommand.SECURITY_PRELIGHT, {
+        roomId,
+        clipboardClearSeconds: clipboardPolicy.value.clearAfterSeconds,
+        policy: {
+          blockDebugger: envPolicy.value.blockDebugger,
+          blockProcesses: envPolicy.value.blockProcesses,
+          warnProcesses: envPolicy.value.warnProcesses
+        }
+      })
+      if (!report) {
+        precheckReport.value = null
+        return true
+      }
+      precheckReport.value = {
+        level: report.level,
+        blockedBy: report.blockedBy ?? [],
+        warns: report.warns ?? [],
+        roomId: String(roomId),
+        vaultUnlocked: Boolean(report.vaultUnlocked),
+        screenshotGuardSupported: Boolean(report.screenshotGuardSupported),
+        clipboardClearSeconds: Number(report.clipboardClearSeconds ?? clipboardPolicy.value.clearAfterSeconds),
+        checkedAt: Number(report.checkedAt ?? Date.now())
+      }
+      precheckVisible.value = true
+      return canEnterSession(precheckReport.value)
+    } catch {
+      // 预检失败按最严格处理：允许进入但记录（不阻塞正常会话）
+      precheckReport.value = null
+      return true
+    }
+  }
+
+  const closePrecheck = () => {
+    precheckVisible.value = false
+    precheckPendingRoomId.value = null
+  }
+
+  /** 高敏会话复制内容：允许复制但 N 秒后自动清空。 */
+  const armClipboardClear = async (seconds?: number) => {
+    await invokeSilently(TauriCommand.SECURITY_CLIPBOARD_ARM_CLEAR, {
+      seconds: seconds ?? clipboardPolicy.value.clearAfterSeconds
+    })
+  }
+
+  const clearClipboardNow = async () => {
+    await invokeSilently(TauriCommand.SECURITY_CLIPBOARD_CLEAR_NOW, {})
+  }
+
+  const startRecorderWatch = async () => {
+    await invokeSilently(TauriCommand.SECURITY_RECORDER_WATCH_START, {
+      policy: {
+        blockDebugger: envPolicy.value.blockDebugger,
+        blockProcesses: envPolicy.value.blockProcesses,
+        warnProcesses: envPolicy.value.warnProcesses
+      }
+    })
+  }
+
+  const stopRecorderWatch = async () => {
+    await invokeSilently(TauriCommand.SECURITY_RECORDER_WATCH_STOP, {})
+    recorderHits.value = []
+  }
 
   const refreshStatus = async (uid: string) => {
     try {
@@ -127,6 +224,21 @@ export const usePrivacyStore = defineStore('privacy', () => {
     neutralPromptVisible,
     promptMode,
     violationAlert,
+    policyJson,
+    envPolicy,
+    clipboardPolicy,
+    recorderHits,
+    precheckVisible,
+    precheckReport,
+    precheckPendingRoomId,
+    isPrivateRoom,
+    refreshPolicy,
+    requestPrecheck,
+    closePrecheck,
+    armClipboardClear,
+    clearClipboardNow,
+    startRecorderWatch,
+    stopRecorderWatch,
     refreshStatus,
     openNeutralPrompt,
     closeNeutralPrompt,

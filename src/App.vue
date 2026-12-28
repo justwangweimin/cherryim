@@ -16,6 +16,8 @@
         :mode="privacy.promptMode"
         @cancel="privacy.closeNeutralPrompt()"
         @done="privacy.closeNeutralPrompt()" />
+      <!-- P2 会话前预检：环境检测报告，BLOCKED 禁入 -->
+      <PrecheckDialog :visible="privacy.precheckVisible" :on-enter="openPrecheckRoom" />
     </NaiveProvider>
     <!-- 内存监控组件（仅开发环境 + PC home 窗口） -->
     <MemoryMonitor v-if="isDev && showMemoryMonitor && isHomeDesktopWindow" />
@@ -39,6 +41,7 @@ import LockScreen from '@/views/LockScreen.vue'
 import MemoryMonitor from '@/components/common/MemoryMonitor.vue'
 import DynamicWatermark from '@/components/privacy/DynamicWatermark.vue'
 import NeutralAuthModal from '@/components/privacy/NeutralAuthModal.vue'
+import PrecheckDialog from '@/components/privacy/PrecheckDialog.vue'
 import { usePrivacyGuard } from '@/hooks/usePrivacyGuard'
 import { usePrivacyStore } from '@/stores/privacy'
 import { unreadCountManager } from '@/utils/UnreadCountManager'
@@ -70,6 +73,11 @@ const showMemoryMonitor = ref(true)
 const isHomeDesktopWindow = computed(() => isDesktop() && appWindow.label === 'home')
 
 const userStore = useUserStore()
+
+/** P2 预检 WARN 确认后打开会话（由消息列表监听执行） */
+const openPrecheckRoom = (roomId: string) => {
+  useMitt.emit('privacy-open-session', { roomId })
+}
 const privacy = usePrivacyStore()
 const showPrivacyWatermark = computed(
   () => privacy.unlocked && privacy.privateRoomIdSet.has(String(globalStore.currentSessionRoomId ?? ''))

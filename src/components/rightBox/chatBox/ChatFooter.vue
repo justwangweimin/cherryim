@@ -233,6 +233,7 @@ import { useGlobalStore } from '@/stores/global.ts'
 import { useHistoryStore } from '@/stores/history'
 import { useSettingStore } from '@/stores/setting'
 import { useEmojiStore } from '@/stores/emoji'
+import { usePrivacyStore } from '@/stores/privacy'
 import FileUtil from '@/utils/FileUtil'
 import { extractFileName, getMimeTypeFromExtension } from '@/utils/Formatting'
 import { isMac, isMobile } from '@/utils/PlatformConstants'
@@ -261,6 +262,7 @@ const historyStore = useHistoryStore()
 const chatStore = useChatStore()
 const settingStore = useSettingStore()
 const emojiStore = useEmojiStore()
+const privacy = usePrivacyStore()
 const { handleScreenshot } = useGlobalShortcut()
 const MsgInputRef = ref()
 const msgInputDom = ref<HTMLInputElement | null>(null)
@@ -598,6 +600,11 @@ const updateRecentEmojis = (emoji: string) => {
 }
 
 const handleVoiceRecord = () => {
+  // P2 高敏会话策略：禁用语音（录音软件不可控，防止内容外录）
+  if (privacy.isPrivateRoom(globalStore.currentSessionRoomId)) {
+    window.$message?.warning?.('受保护会话已禁用语音消息')
+    return
+  }
   // 触发录音模式切换事件
   useMitt.emit(MittEnum.VOICE_RECORD_TOGGLE)
 }

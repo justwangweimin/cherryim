@@ -1058,6 +1058,7 @@ name = "cherryim"
 version = "3.0.10"
 dependencies = [
  "anyhow",
+ "arboard",
  "async-walkdir",
  "base64 0.22.1",
  "block2",

@@ -16,6 +16,7 @@ pub mod oauth_command;
 pub mod privacy_command;
 pub mod request_command;
 pub mod room_member_command;
+pub mod security_command;
 pub mod setting_command;
 pub mod token_helper;
 pub mod upload_command;

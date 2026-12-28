@@ -144,6 +144,10 @@ use crate::command::privacy_command::{
     privacy_vault_open_record, privacy_vault_seal_record, privacy_vault_setup,
     privacy_vault_status, privacy_vault_unlock,
 };
+use crate::command::security_command::{
+    security_clipboard_arm_clear, security_clipboard_clear_now, security_env_scan,
+    security_prelight, security_recorder_watch_start, security_recorder_watch_stop,
+};
 
 use tauri::AppHandle;
 use tauri::Emitter;
@@ -595,6 +599,12 @@ fn get_invoke_handlers() -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Se
         privacy_emit_touch_gesture,
         privacy_set_screenshot_guard,
         privacy_report_security_event,
+        security_env_scan,
+        security_prelight,
+        security_clipboard_arm_clear,
+        security_clipboard_clear_now,
+        security_recorder_watch_start,
+        security_recorder_watch_stop,
         delete_message,
         delete_room_messages,
         update_message_recall_status,

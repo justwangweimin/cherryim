@@ -1,19 +1,21 @@
-import { onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, watch } from 'vue'
 import { listen } from '@tauri-apps/api/event'
 import { TauriCommand } from '@/enums'
 import { usePrivacyStore } from '@/stores/privacy'
 import { useGlobalStore } from '@/stores/global'
 import { useUserStore } from '@/stores/user'
 import { invokeSilently } from '@/utils/TauriInvokeHandler'
+import { recorderWarningText } from '@/utils/envGuard'
 
 const AUTO_LOCK_MS = 30_000
 
 /**
- * P1 全局隐私守卫：
+ * P1/P2 全局隐私守卫：
  * - 原生手势/全局热键 → 中性身份验证弹窗；
  * - 截屏/录屏事件 → 焚毁当前高敏消息 + 合规警示 + 签名事件上报；
  * - 后台/锁屏超时 → 自动重锁并清零内存 KEK；
- * - 移动端屏内三指上滑手势。
+ * - 移动端屏内三指上滑手势；
+ * - P2：高敏会话剪贴板隔离（复制 N 秒自动清空、退出立即清空）、录音软件轮询警示。
  */
 export const usePrivacyGuard = () => {
   const privacy = usePrivacyStore()
@@ -92,9 +94,28 @@ export const usePrivacyGuard = () => {
     }
   }
 
+  /** P2：高敏会话内复制/剪切 → 允许操作但 N 秒后自动清空剪贴板。 */
+  const onClipboardCopy = () => {
+    if (privacy.isPrivateRoom(globalStore.currentSessionRoomId)) {
+      void privacy.armClipboardClear()
+    }
+  }
+
+  /** P2：离开高敏会话或重锁时立即清空剪贴板。 */
+  const clearClipboardIfLeavingPrivate = async (roomId: string | null) => {
+    if (!privacy.isPrivateRoom(roomId)) {
+      await privacy.clearClipboardNow().catch(() => {})
+    }
+  }
+
   onMounted(async () => {
     const uid = String(userStore.userInfo?.uid ?? '')
     if (uid) await privacy.refreshStatus(uid)
+    await privacy.refreshPolicy()
+    // P2 录音软件轮询（策略 warn 名单，3s 间隔）
+    if (privacy.envPolicy.warnProcesses.length > 0) {
+      await privacy.startRecorderWatch().catch(() => {})
+    }
 
     unlisteners.push(
       await listen('privacy-gesture', () => {
@@ -108,18 +129,51 @@ export const usePrivacyGuard = () => {
         void handleViolation(e.payload?.eventType ?? 'SCREENSHOT_DETECTED')
       })
     )
+    // P2 录音命中警示（不自动焚毁，仅提示 + SUSPECTED 上报）
+    unlisteners.push(
+      await listen<{ processes?: string[] }>('security-recorder', (e) => {
+        const hits = (e.payload?.processes ?? []).map(String)
+        privacy.recorderHits = hits
+        const text = recorderWarningText(hits)
+        if (text) {
+          window.$message?.warning?.(text)
+          void privacy
+            .reportViolation(
+              'RECORDING_SUSPECTED',
+              'SUSPECTED',
+              String(globalStore.currentSessionRoomId ?? ''),
+              JSON.stringify({ processes: hits })
+            )
+            .catch(() => {})
+        }
+      })
+    )
     document.addEventListener('visibilitychange', onVisibilityChange)
     window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('copy', onClipboardCopy, true)
+    window.addEventListener('cut', onClipboardCopy, true)
     window.addEventListener('touchstart', onTouchStart, { passive: true })
     window.addEventListener('touchend', onTouchEnd, { passive: true })
     unlisteners.push(() => {
       document.removeEventListener('visibilitychange', onVisibilityChange)
       window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('copy', onClipboardCopy, true)
+      window.removeEventListener('cut', onClipboardCopy, true)
       window.removeEventListener('touchstart', onTouchStart)
       window.removeEventListener('touchend', onTouchEnd)
     })
     const timer = window.setInterval(onAutoLockTick, 5000)
     unlisteners.push(() => window.clearInterval(timer))
+
+    // 离开高敏会话 → 立即清空剪贴板
+    unlisteners.push(
+      watch(
+        () => globalStore.currentSessionRoomId,
+        (_next, prev) => {
+          void clearClipboardIfLeavingPrivate(prev ?? null)
+        }
+      )
+    )
   })
 
   onUnmounted(() => {
@@ -130,5 +184,6 @@ export const usePrivacyGuard = () => {
         /* ignore */
       }
     }
+    void privacy.stopRecorderWatch().catch(() => {})
   })
 }

@@ -57,6 +57,8 @@ tauri-plugin-clipboard-manager = "2"
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
 tauri-plugin-global-shortcut = "2"
+# P2 剪贴板隔离：复制内容 30s 自动清空
+arboard = "3"
 tauri-plugin-http = { version = "2", features = [
   "unsafe-headers",
   "rustls-tls",

@@ -26,7 +26,7 @@
         :special-menu="visibleSpecialMenu(item)"
         :content="item"
         class="msg-box w-full h-75px mb-5px"
-        @click="handleMsgClick(item)"
+        @click="openSession(item)"
         @dblclick="handleMsgDblclick(item)"
         @select="$event.click(item)"
         @menu-show="handleMenuShow(item.roomId, $event)">
@@ -196,6 +196,18 @@ const { checkRoomAtMe, getMessageSenderName, formatMessageContent } = useReplace
 const { openMsgSession } = useCommon()
 const msgScrollbar = useTemplateRef<HTMLElement>('msg-scrollbar')
 const { handleMsgClick, handleMsgDelete, handleMsgDblclick, visibleMenu, visibleSpecialMenu } = useMessage()
+
+// P2 会话前预检：受保护会话点击 → 环境检测报告，BLOCKED 禁入
+const openSession = async (item: SessionItem) => {
+  if (privacy.isPrivateRoom(item.roomId)) {
+    const allowed = await privacy.requestPrecheck(String(item.roomId))
+    if (!allowed) return // 预检弹窗已弹出且「仍要进入」按钮被禁用
+    // WARN 级确认后由预检弹窗回调触发 privacy-open-session
+    if (privacy.precheckVisible) return
+  }
+  await handleMsgClick(item)
+}
+
 // 跟踪当前显示右键菜单的会话ID
 const activeContextMenuRoomId = ref<string | null>(null)
 const networkStatus = useNetworkStatus()
@@ -407,6 +419,11 @@ onBeforeMount(async () => {
 })
 
 onMounted(async () => {
+  // P2 预检 WARN 确认后打开受保护会话
+  useMitt.on('privacy-open-session', async (e: { roomId: string }) => {
+    const item = chatStore.sessionList.find((s) => String(s.roomId) === String(e.roomId))
+    if (item) await handleMsgClick(item)
+  })
   // TODO: 待完善
   // SysNTF
 
