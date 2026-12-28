@@ -3,6 +3,7 @@ use crate::command::token_helper::{
     capture_token_snapshot_arc, capture_token_snapshot_direct, persist_token_if_refreshed_arc,
     persist_token_if_refreshed_direct,
 };
+use crate::e2ee::group::E2eeGroupManager;
 use crate::e2ee::session::E2eeSessionManager;
 use crate::error::CommonError;
 use crate::im_request_client::{ImRequestClient, ImUrl};
@@ -11,6 +12,7 @@ use crate::repository::im_message_repository::MessageWithThumbnail;
 use crate::repository::{im_message_repository, im_user_repository};
 use crate::vo::vo::ChatMessageReq;
 use e2ee_core::envelope::E2eeEnvelope;
+use e2ee_core::group::GroupEnvelope;
 
 use entity::im_user::Entity as ImUserEntity;
 use entity::{im_message, im_user};
@@ -636,27 +638,41 @@ pub async fn send_msg(
         .as_ref()
         .and_then(|body| serde_json::to_string(body).ok());
 
-    // P0 单聊 E2EE：对方未初始化预密钥时直接失败，绝不降级明文
-    if data.is_direct.unwrap_or(false) {
-        let peer_uid = data.peer_uid.clone().ok_or_else(|| {
-            let _ = error_channel.send(data.id.clone());
-            "E2EE_MISSING_PEER_UID".to_string()
-        })?;
+    // P0/P0.5 全量 E2EE：单聊 X3DH+DR，群聊 Sender Keys；任一成员未初始化则失败，绝不降级明文
+    {
         let body_value = data.body.as_ref().ok_or_else(|| {
             let _ = error_channel.send(data.id.clone());
             "E2EE_MISSING_BODY".to_string()
         })?;
         let plaintext =
             serde_json::to_string(body_value).map_err(|e| format!("e2ee serialize body: {e}"))?;
-        let envelope = {
+        let envelope_json = if data.is_direct.unwrap_or(false) {
+            let peer_uid = data.peer_uid.clone().ok_or_else(|| {
+                let _ = error_channel.send(data.id.clone());
+                "E2EE_MISSING_PEER_UID".to_string()
+            })?;
             let db = state.db_conn.read().await;
             let mut rc = state.rc.lock().await;
             let mut mgr = E2eeSessionManager::new(&db, &mut rc, login_uid.clone()).await?;
-            mgr.encrypt_for_peer(&peer_uid, &plaintext).await?
+            mgr.encrypt_for_peer(&peer_uid, &plaintext)
+                .await?
+                .to_json()
+                .map_err(|e| e.to_string())?
+        } else {
+            let room_id = data.room_id.clone().ok_or_else(|| {
+                let _ = error_channel.send(data.id.clone());
+                "E2EE_MISSING_ROOM_ID".to_string()
+            })?;
+            let db = state.db_conn.read().await;
+            let mut rc = state.rc.lock().await;
+            let mut mgr = E2eeGroupManager::new(&db, &mut rc, login_uid.clone()).await?;
+            mgr.encrypt_for_group(&room_id, &plaintext)
+                .await?
+                .to_json()
+                .map_err(|e| e.to_string())?
         };
         // 服务端 TextMsgHandler 要求 body.content 非空，信封置于 content 字段内（仍是密文）
-        send_data.body =
-            Some(serde_json::json!({ "content": envelope.to_json().map_err(|e| e.to_string())? }));
+        send_data.body = Some(serde_json::json!({ "content": envelope_json }));
     }
     let thumbnail_path = extract_thumbnail_path_from_body(&data.body);
 
@@ -795,18 +811,42 @@ async fn decrypt_body_if_encrypted(
         Some(s) => s,
         None => return body,
     };
+    let db = state.db_conn.read().await;
+    let mut rc = state.rc.lock().await;
+    let uid = state.user_info.lock().await.uid.clone();
+
+    // P0.5 群聊信封（v=2，Sender Keys）
+    if GroupEnvelope::is_group_envelope(&raw) {
+        let env = match GroupEnvelope::from_json(&raw) {
+            Ok(e) => e,
+            Err(_) => return Some(serde_json::Value::String(raw)),
+        };
+        let decrypted = match E2eeGroupManager::new(&db, &mut rc, uid).await {
+            Ok(mut mgr) => mgr.decrypt_from_group(&env).await,
+            Err(e) => Err(e),
+        };
+        return match decrypted {
+            Ok(plain) => serde_json::from_str(&plain)
+                .ok()
+                .or_else(|| Some(serde_json::Value::String(plain))),
+            Err(e) => {
+                error!(
+                    "[e2ee-group] decrypt failed from {} in {}: {}",
+                    sender_uid, env.room_id, e
+                );
+                Some(serde_json::json!({ "content": "[无法解密的加密消息]" }))
+            }
+        };
+    }
+
+    // P0 单聊信封（v=1，X3DH + Double Ratchet）
     let env = match E2eeEnvelope::from_json(&raw) {
         Ok(e) => e,
         Err(_) => return Some(serde_json::Value::String(raw)),
     };
-    let decrypted = {
-        let db = state.db_conn.read().await;
-        let mut rc = state.rc.lock().await;
-        let uid = state.user_info.lock().await.uid.clone();
-        match E2eeSessionManager::new(&db, &mut rc, uid).await {
-            Ok(mut mgr) => mgr.decrypt_from_peer(sender_uid, &env).await,
-            Err(e) => Err(e),
-        }
+    let decrypted = match E2eeSessionManager::new(&db, &mut rc, uid).await {
+        Ok(mut mgr) => mgr.decrypt_from_peer(sender_uid, &env).await,
+        Err(e) => Err(e),
     };
     match decrypted {
         Ok(plain) => serde_json::from_str(&plain)

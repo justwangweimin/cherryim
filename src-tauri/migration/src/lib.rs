@@ -9,6 +9,7 @@ mod m20261227_000003_e2ee_identity;
 mod m20261227_000004_e2ee_session;
 mod m20261227_000005_e2ee_safety;
 mod m20261227_000006_lifecycle;
+mod m20261228_000001_group_e2ee;
 
 pub struct Migrator;
 
@@ -25,6 +26,7 @@ impl MigratorTrait for Migrator {
             Box::new(m20261227_000004_e2ee_session::Migration),
             Box::new(m20261227_000005_e2ee_safety::Migration),
             Box::new(m20261227_000006_lifecycle::Migration),
+            Box::new(m20261228_000001_group_e2ee::Migration),
         ]
     }
 }

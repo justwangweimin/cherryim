@@ -731,6 +731,10 @@ impl WebSocketClient {
                 info!("Policy push received");
                 let _ = app_handle.emit_to("home", "ws-policy-push", data);
             }
+            "senderKeyEpoch" => {
+                info!("Group sender key epoch push received");
+                let _ = app_handle.emit_to("home", "ws-sender-key-epoch", data);
+            }
             "msgMarkItem" => {
                 info!("Message liked/disliked");
                 let _ = app_handle.emit_to("home", "ws-msg-mark-item", data);

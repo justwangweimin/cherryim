@@ -114,7 +114,9 @@ use crate::command::chat_history_command::query_chat_history;
 use crate::command::contact_command::hide_contact_command;
 use crate::command::contact_command::list_contacts_command;
 use crate::command::database_command::switch_user_database;
-use crate::command::e2ee_command::{e2ee_safety_code, e2ee_set_safety_verified};
+use crate::command::e2ee_command::{
+    e2ee_group_refresh, e2ee_safety_code, e2ee_set_safety_verified,
+};
 use crate::command::file_manager_command::debug_message_stats;
 use crate::command::file_manager_command::get_navigation_items;
 use crate::command::file_manager_command::query_files;
@@ -562,6 +564,7 @@ fn get_invoke_handlers() -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Se
         lifecycle_sweep_burned,
         e2ee_safety_code,
         e2ee_set_safety_verified,
+        e2ee_group_refresh,
         delete_message,
         delete_room_messages,
         update_message_recall_status,

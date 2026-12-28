@@ -328,6 +328,23 @@ class RustWebSocketClient {
     )
 
     this.listenerController.add(
+      await listen('ws-sender-key-epoch', async (event: any) => {
+        info(`[ws]群聊密钥纪元变更: ${JSON.stringify(event.payload)}`)
+        const data = event.payload?.data ?? event.payload
+        if (data?.roomId && data?.epoch) {
+          try {
+            await invoke('e2ee_group_refresh', {
+              roomId: String(data.roomId),
+              epoch: Number(data.epoch)
+            })
+          } catch (e) {
+            error(`[e2ee-group] 拉取新纪元分发包失败: ${e}`)
+          }
+        }
+      })
+    )
+
+    this.listenerController.add(
       await listen('ws-msg-mark-item', (event: any) => {
         info(`消息标记: ${JSON.stringify(event.payload)}`)
         useMitt.emit(WsResponseMessageType.MSG_MARK_ITEM, event.payload)

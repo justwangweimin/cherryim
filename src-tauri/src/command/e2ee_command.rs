@@ -1,7 +1,7 @@
 use serde::Serialize;
 use tauri::State;
 
-use crate::{AppData, e2ee::session};
+use crate::{AppData, e2ee::group::E2eeGroupManager, e2ee::session};
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -43,4 +43,18 @@ pub async fn e2ee_set_safety_verified(
         return Err("E2EE_SAFETY_CODE_MISMATCH".to_string());
     }
     session::set_safety_verified(&db, &uid, &peer_uid, &actual, verified).await
+}
+
+/// 群成员变更后主动拉取并导入当前 epoch 的群聊 Sender Key 分发包。
+#[tauri::command]
+pub async fn e2ee_group_refresh(
+    room_id: String,
+    epoch: i64,
+    state: State<'_, AppData>,
+) -> Result<usize, String> {
+    let uid = state.user_info.lock().await.uid.clone();
+    let db = state.db_conn.read().await;
+    let mut rc = state.rc.lock().await;
+    let mut mgr = E2eeGroupManager::new(&db, &mut rc, uid).await?;
+    mgr.pull_and_import(&room_id, epoch).await
 }
