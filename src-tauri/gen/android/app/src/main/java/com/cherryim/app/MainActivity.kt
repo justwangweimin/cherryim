@@ -189,13 +189,15 @@ class MainActivity : TauriActivity() {
                 object : Activity.ScreenCaptureCallback {
                     override fun onScreenCaptured() {
                         android.util.Log.i("CherryGuard", "screen_capture_detected")
-                        try {
-                            currentWebView?.evaluateJavascript(
-                                "window.__cherryScreenCapture&&window.__cherryScreenCapture()",
-                                null
-                            )
-                        } catch (t: Throwable) {
-                            android.util.Log.e("CherryGuard", "notify webview failed", t)
+                        runOnUiThread {
+                            try {
+                                currentWebView?.evaluateJavascript(
+                                    "window.__cherryScreenCapture&&window.__cherryScreenCapture()",
+                                    null
+                                )
+                            } catch (t: Throwable) {
+                                android.util.Log.e("CherryGuard", "notify webview failed", t)
+                            }
                         }
                     }
                 }

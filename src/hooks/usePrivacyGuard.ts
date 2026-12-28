@@ -5,7 +5,7 @@ import { usePrivacyStore } from '@/stores/privacy'
 import { useGlobalStore } from '@/stores/global'
 import { useUserStore } from '@/stores/user'
 import { invokeSilently } from '@/utils/TauriInvokeHandler'
-import { recorderWarningText } from '@/utils/envGuard'
+import { recorderWarningText, parseEnvPolicy } from '@/utils/envGuard'
 
 const AUTO_LOCK_MS = 30_000
 
@@ -108,10 +108,31 @@ export const usePrivacyGuard = () => {
     }
   }
 
+  /** P3：按策略快照驱动窗口级防截屏（Windows WDA / Android FLAG_SECURE）。 */
+  const applyScreenshotGuard = async () => {
+    try {
+      await invokeSilently(TauriCommand.PRIVACY_SET_SCREENSHOT_GUARD, {
+        enabled: parseEnvPolicy(privacy.policyJson).screenshot.prevent
+      })
+    } catch {
+      // 窗口缺失等场景静默忽略（桌面端已有启动兜底）
+    }
+  }
+
   onMounted(async () => {
     const uid = String(userStore.userInfo?.uid ?? '')
     if (uid) await privacy.refreshStatus(uid)
     await privacy.refreshPolicy()
+    // P3：策略加载/变更时同步防截屏开关（Android 上是唯一的触发路径）
+    await applyScreenshotGuard()
+    unlisteners.push(
+      watch(
+        () => privacy.policyJson,
+        () => {
+          void applyScreenshotGuard()
+        }
+      )
+    )
     // P2 录音软件轮询（策略 warn 名单，3s 间隔）
     if (privacy.envPolicy.warnProcesses.length > 0) {
       await privacy.startRecorderWatch().catch(() => {})

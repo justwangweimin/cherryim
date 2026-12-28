@@ -10,6 +10,11 @@ export type ClipboardPolicy = {
   clearAfterSeconds: number
 }
 
+export type ScreenshotPolicy = {
+  /** 防截屏开关（Windows WDA / Android FLAG_SECURE 由策略驱动）。 */
+  prevent: boolean
+}
+
 export type EnvVerdictReport = {
   level: 'CLEAN' | 'WARN' | 'BLOCKED'
   blockedBy: string[]
@@ -28,16 +33,20 @@ export type PrelightReport = EnvVerdictReport & {
 export function parseEnvPolicy(policyJson: string | null | undefined): {
   env: EnvGuardPolicy
   clipboard: ClipboardPolicy
+  screenshot: ScreenshotPolicy
 } {
-  const fallback: { env: EnvGuardPolicy; clipboard: ClipboardPolicy } = {
+  const fallback: { env: EnvGuardPolicy; clipboard: ClipboardPolicy; screenshot: ScreenshotPolicy } = {
     env: { blockDebugger: true, blockProcesses: [], warnProcesses: [] },
-    clipboard: { clearAfterSeconds: 30 }
+    clipboard: { clearAfterSeconds: 30 },
+    // 策略缺失时保持与桌面端启动默认一致：防截屏开启
+    screenshot: { prevent: true }
   }
   if (!policyJson) return fallback
   try {
     const root = JSON.parse(policyJson)
     const envNode = root?.envGuard ?? {}
     const clipNode = root?.clipboard ?? {}
+    const shotNode = root?.screenshot ?? {}
     return {
       env: {
         blockDebugger: envNode.blockDebugger ?? true,
@@ -48,6 +57,9 @@ export function parseEnvPolicy(policyJson: string | null | undefined): {
         clearAfterSeconds: Number.isFinite(Number(clipNode.clearAfterSeconds))
           ? Math.max(1, Number(clipNode.clearAfterSeconds))
           : 30
+      },
+      screenshot: {
+        prevent: shotNode.prevent ?? true
       }
     }
   } catch {
