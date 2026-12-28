@@ -1,6 +1,7 @@
 ﻿package com.cherryim.app
 
 import android.Manifest
+import android.app.Activity
 import android.os.Bundle
 import android.view.View
 import android.webkit.WebView
@@ -123,6 +124,72 @@ class MainActivity : TauriActivity() {
         }
     }
 
+    // ===== P3 隐私安全：原生防护（由 Rust 经 JNI 调用） =====
+
+    /**
+     * FLAG_SECURE 系统级防截屏：开启后本 Activity 不出现在系统截屏/录屏/最近任务缩略图中。
+     * 由策略驱动开合，与 Windows 端 SetWindowDisplayAffinity 等效。
+     */
+    @Suppress("unused")
+    fun setSecure(enabled: Boolean) {
+        runOnUiThread {
+            try {
+                if (enabled) {
+                    window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+                } else {
+                    window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+                }
+                android.util.Log.i("CherryGuard", "FLAG_SECURE -> $enabled")
+            } catch (t: Throwable) {
+                android.util.Log.e("CherryGuard", "setSecure failed", t)
+            }
+        }
+    }
+
+    /** 调试器附加检测：本地调试器连接或等待附加中。与 PC 端 IsDebuggerPresent 等效。 */
+    @Suppress("unused")
+    fun debuggerConnected(): Boolean {
+        return try {
+            android.os.Debug.isDebuggerConnected() || android.os.Debug.waitingForDebugger()
+        } catch (t: Throwable) {
+            android.util.Log.e("CherryGuard", "debuggerConnected failed", t)
+            false
+        }
+    }
+
+    /**
+     * API 34+ 系统截屏回调：截屏发生后通知前端（window.__cherryScreenCapture），
+     * 走与桌面端 security-screen-capture 事件相同的焚毁 + 上报 + 重锁链路。
+     * minSdk 26 < 34 时仅保留 FLAG_SECURE 阻止能力，无事件回调（设计文档 §4 已标注）。
+     */
+    private fun registerScreenCaptureGuard() {
+        if (android.os.Build.VERSION.SDK_INT < 34) {
+            android.util.Log.i("CherryGuard", "ScreenCaptureCallback requires API 34+, skip (api=${android.os.Build.VERSION.SDK_INT})")
+            return
+        }
+        try {
+            registerScreenCaptureCallback(
+                java.util.concurrent.Executors.newSingleThreadExecutor(),
+                object : Activity.ScreenCaptureCallback() {
+                    override fun onScreenCapture() {
+                        android.util.Log.i("CherryGuard", "screen_capture_detected")
+                        try {
+                            currentWebView?.evaluateJavascript(
+                                "window.__cherryScreenCapture&&window.__cherryScreenCapture()",
+                                null
+                            )
+                        } catch (t: Throwable) {
+                            android.util.Log.e("CherryGuard", "notify webview failed", t)
+                        }
+                    }
+                }
+            )
+            android.util.Log.i("CherryGuard", "ScreenCaptureCallback registered")
+        } catch (t: Throwable) {
+            android.util.Log.e("CherryGuard", "registerScreenCaptureCallback failed", t)
+        }
+    }
+
     private val requestPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
             permissions.entries.forEach { entry ->
@@ -180,6 +247,8 @@ class MainActivity : TauriActivity() {
         webView.setBackgroundColor(0x00000000)
         window.setBackgroundDrawableResource(R.drawable.launch_screen)
         splashHidden = false
+
+        registerScreenCaptureGuard()
 
         android.util.Log.i("MainActivity", "WebView created, waiting for Rust hide() call...")
     }

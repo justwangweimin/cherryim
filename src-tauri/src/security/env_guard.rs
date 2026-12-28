@@ -8,9 +8,7 @@ pub const RECORDER_EVENT: &str = "security-recorder";
 pub const RECORDER_INTERVAL_MS: u64 = 3000;
 
 #[cfg(target_os = "windows")]
-mod win32 {
-    use std::ffi::c_void;
-
+mod platform {
     const TH32CS_SNAPPROCESS: u32 = 0x0000_0002;
 
     #[repr(C)]
@@ -85,8 +83,22 @@ mod win32 {
     }
 }
 
-#[cfg(not(target_os = "windows"))]
-mod win32 {
+#[cfg(target_os = "android")]
+mod platform {
+    /// P3 诚实降级：Android 10+ 无第三方进程枚举权限，block/warn 进程名单在
+    /// 移动端不产生 findings（管理端策略照发，客户端无感）。不伪造能力。
+    pub fn list_process_names() -> Vec<String> {
+        vec![]
+    }
+
+    /// 调试器附加检测：经 JNI 调 android.os.Debug.isDebuggerConnected/waitingForDebugger。
+    pub fn debugger_detected() -> bool {
+        crate::mobiles::security::debugger_connected()
+    }
+}
+
+#[cfg(not(any(target_os = "windows", target_os = "android")))]
+mod platform {
     pub fn list_process_names() -> Vec<String> {
         vec![]
     }
@@ -125,14 +137,14 @@ impl EnvGuardPolicyReq {
 /// 环境扫描裁决：进程 + 调试器 → findings → assess。
 pub fn scan(policy: &EnvGuardPolicyReq) -> EnvVerdict {
     let mut findings = Vec::new();
-    if win32::debugger_detected() {
+    if platform::debugger_detected() {
         findings.push(EnvFinding {
             kind: FindingKind::Debugger,
             name: "IsDebuggerPresent/CheckRemoteDebuggerPresent".to_string(),
         });
     }
     let core_policy = policy.to_core_policy();
-    for name in win32::list_process_names() {
+    for name in platform::list_process_names() {
         // 名单命中才生成 finding；未命中进程不参与裁决（防误报）
         let in_block = policy
             .block_processes
@@ -159,7 +171,7 @@ pub fn scan(policy: &EnvGuardPolicyReq) -> EnvVerdict {
 
 /// 仅扫描 warn 名单（录音轮询用），返回命中的进程名。
 pub fn scan_warn_hits(policy: &EnvGuardPolicyReq) -> Vec<String> {
-    win32::list_process_names()
+    platform::list_process_names()
         .into_iter()
         .filter(|name| {
             policy

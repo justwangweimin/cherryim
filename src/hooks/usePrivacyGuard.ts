@@ -129,6 +129,15 @@ export const usePrivacyGuard = () => {
         void handleViolation(e.payload?.eventType ?? 'SCREENSHOT_DETECTED')
       })
     )
+    // P3 Android：原生 ScreenCaptureCallback（API 34+）截屏后经 evaluateJavascript
+    // 调用此钩子，与桌面端 security-screen-capture 事件走同一焚毁+上报+重锁链路。
+    let captureHookFiredAt = 0
+    ;(window as unknown as Record<string, unknown>).__cherryScreenCapture = () => {
+      const now = Date.now()
+      if (now - captureHookFiredAt < 1000) return
+      captureHookFiredAt = now
+      void handleViolation('SCREENSHOT_DETECTED')
+    }
     // P2 录音命中警示（不自动焚毁，仅提示 + SUSPECTED 上报）
     unlisteners.push(
       await listen<{ processes?: string[] }>('security-recorder', (e) => {

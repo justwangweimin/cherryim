@@ -1,5 +1,6 @@
-//! 窗口级防截屏：Windows 使用 SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE)。
-//! 其他平台与设计文档 §6 一致，只能检测 + 焚毁 + 水印，不能系统级阻止。
+//! 窗口级防截屏：Windows 使用 SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE)，
+//! Android（P3）经 JNI 使用 FLAG_SECURE。
+//! 其余平台与设计文档 §6 一致，只能检测 + 焚毁 + 水印，不能系统级阻止。
 
 use tauri::{AppHandle, Manager};
 
@@ -30,7 +31,8 @@ mod win32 {
     }
 }
 
-/// 对主窗口启用/关闭窗口级防截屏。非 Windows 平台返回 false（由检测与水印兜底）。
+/// 对主窗口启用/关闭窗口级防截屏。Windows 用 WDA_EXCLUDEFROMCAPTURE，Android 用 FLAG_SECURE。
+/// 其余平台返回 false（由检测与水印兜底）。
 pub fn set_guard(app: &AppHandle, enabled: bool) -> Result<bool, String> {
     #[cfg(target_os = "windows")]
     {
@@ -42,7 +44,14 @@ pub fn set_guard(app: &AppHandle, enabled: bool) -> Result<bool, String> {
         win32::set_exclude_from_capture(hwnd.0, enabled)?;
         Ok(true)
     }
-    #[cfg(not(target_os = "windows"))]
+    #[cfg(target_os = "android")]
+    {
+        // P3：经 JNI 调 MainActivity.setSecure —— FLAG_SECURE 系统级防截屏。
+        let _ = app;
+        crate::mobiles::security::set_secure(enabled);
+        Ok(true)
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "android")))]
     {
         let _ = (app, enabled);
         Ok(false)
