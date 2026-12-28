@@ -3,6 +3,7 @@ use e2ee_core::{
     identity::{IdentityKeys, SignedPreKey},
     vault::{open, random_bytes32, seal},
 };
+#[cfg(not(target_os = "android"))]
 use keyring::Entry;
 use sea_orm::{ConnectionTrait, DatabaseConnection, Statement};
 
@@ -22,6 +23,74 @@ const UPSERT_SQL: &str = "INSERT INTO im_e2ee_identity \
 
 /// 主密钥仅存操作系统凭据库（Windows Credential Manager / macOS Keychain / Linux Secret Service）。
 /// 若凭据库不可用则直接失败，绝不降级为明文或硬编码密钥。
+/// Android（P3）无 OS 凭据库（keyring 桌面专属），降级为应用沙箱 filesDir 文件：
+/// 沙箱内文件仅本应用 UID 可读写，与 keyring 的信任边界差异已在验收报告标注。
+#[cfg(target_os = "android")]
+pub fn get_or_create_master_key() -> Result<[u8; 32], String> {
+    let path = android_master_key_path()?;
+    if path.exists() {
+        let b64 = std::fs::read_to_string(&path).map_err(|e| format!("master key read: {e}"))?;
+        let bytes = B64
+            .decode(b64.trim())
+            .map_err(|e| format!("master key decode: {e}"))?;
+        bytes
+            .try_into()
+            .map_err(|_| "master key must be 32 bytes".to_string())
+    } else {
+        let key = random_bytes32();
+        std::fs::write(&path, B64.encode(key)).map_err(|e| format!("master key save: {e}"))?;
+        Ok(key)
+    }
+}
+
+/// 经 JNI 取 MainActivity.getFilesDir().getAbsolutePath() —— 应用沙箱目录。
+#[cfg(target_os = "android")]
+fn android_master_key_path() -> Result<std::path::PathBuf, String> {
+    use jni::{
+        JavaVM,
+        objects::{JObject, JString},
+    };
+
+    fn inner() -> Result<String, jni::errors::Error> {
+        let ctx = ndk_context::android_context();
+        let vm = unsafe { JavaVM::from_raw(ctx.vm().cast()) }?;
+        let mut env = vm.attach_current_thread()?;
+        let activity = unsafe { JObject::from_raw(ctx.context() as jni::sys::jobject) };
+
+        let result = (|| -> Result<String, jni::errors::Error> {
+            let files_dir = env
+                .call_method(&activity, "getFilesDir", "()Ljava/io/File;", &[])?
+                .l()?;
+            if files_dir.is_null() {
+                return Err(jni::errors::Error::JavaNullPtr);
+            }
+            let abs = env
+                .call_method(&files_dir, "getAbsolutePath", "()Ljava/lang/String;", &[])?
+                .l()?;
+            let jstr = JString::from(abs);
+            let java_str = env.get_string(&jstr)?;
+            Ok(String::from(java_str))
+        })();
+
+        let _ = activity.into_raw();
+
+        result.map_err(|err| {
+            if env.exception_check().unwrap_or(false) {
+                let _ = env.exception_describe();
+                let _ = env.exception_clear();
+            }
+            err
+        })
+    }
+
+    match std::panic::catch_unwind(inner) {
+        Ok(Ok(p)) => Ok(std::path::PathBuf::from(p).join("e2ee_master.key")),
+        Ok(Err(e)) => Err(format!("files_dir jni: {e}")),
+        Err(_) => Err("files_dir jni panicked".to_string()),
+    }
+}
+
+#[cfg(not(target_os = "android"))]
 pub fn get_or_create_master_key() -> Result<[u8; 32], String> {
     let entry =
         Entry::new(SERVICE, MASTER_KEY_ACCOUNT).map_err(|e| format!("keyring entry: {e}"))?;

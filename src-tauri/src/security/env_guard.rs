@@ -197,12 +197,21 @@ pub fn arm_clipboard_clear(seconds: u64) {
 }
 
 /// 立即清空剪贴板（退出高敏会话时调用）。
+/// 桌面端用 arboard；Android 端经 JNI 调 MainActivity.clearClipboard（arboard 无 Android 实现）。
 pub fn clear_clipboard() -> Result<(), String> {
-    let mut cb = arboard::Clipboard::new().map_err(|e| format!("clipboard: {e}"))?;
-    match cb.clear() {
-        Ok(()) => Ok(()),
-        // 部分平台 clear 不支持，回退为空文本覆盖
-        Err(_) => cb.set_text("").map_err(|e| format!("clipboard clear: {e}")),
+    #[cfg(target_os = "android")]
+    {
+        crate::mobiles::security::clear_clipboard();
+        Ok(())
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        let mut cb = arboard::Clipboard::new().map_err(|e| format!("clipboard: {e}"))?;
+        match cb.clear() {
+            Ok(()) => Ok(()),
+            // 部分平台 clear 不支持，回退为空文本覆盖
+            Err(_) => cb.set_text("").map_err(|e| format!("clipboard clear: {e}")),
+        }
     }
 }
 

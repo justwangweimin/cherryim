@@ -146,6 +146,20 @@ class MainActivity : TauriActivity() {
         }
     }
 
+    /** 清空系统剪贴板：P2 剪贴板隔离在 Android 端的落地（arboard 无 Android 实现）。 */
+    @Suppress("unused")
+    fun clearClipboard() {
+        runOnUiThread {
+            try {
+                val cm = getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("", ""))
+                android.util.Log.i("CherryGuard", "clipboard cleared")
+            } catch (t: Throwable) {
+                android.util.Log.e("CherryGuard", "clearClipboard failed", t)
+            }
+        }
+    }
+
     /** 调试器附加检测：本地调试器连接或等待附加中。与 PC 端 IsDebuggerPresent 等效。 */
     @Suppress("unused")
     fun debuggerConnected(): Boolean {
